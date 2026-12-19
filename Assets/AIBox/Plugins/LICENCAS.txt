@@ -1,0 +1,11 @@
+Bibliotecas de terceiros usadas pelo "servidor Ponte" (compilador JavaScript dos chamados):
+
+Jint 4.18.2 (interpretador JavaScript para .NET)
+  Licença: BSD 2-Clause. Autor: Sébastien Ros e colaboradores.
+  https://github.com/sebastienros/jint
+
+Acornima 1.9.1 (analisador de JavaScript usado pelo Jint)
+  Licença: BSD 3-Clause. Autor: Adam Simon e colaboradores (derivado do acorn, MIT).
+  https://github.com/adams85/acornima
+
+Antes de distribuir o jogo, copie aqui o texto completo das licenças (arquivos LICENSE dos repositórios acima).
