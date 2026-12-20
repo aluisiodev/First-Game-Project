@@ -93,6 +93,53 @@ namespace AIBox
             go.GetComponent<InputSystemUIInputModule>().AssignDefaultActions();
         }
 
+        static readonly System.Collections.Generic.Dictionary<int, Sprite> arredondados = new System.Collections.Generic.Dictionary<int, Sprite>();
+
+        /// <summary>Sprite fatiado (9-slice) com cantos arredondados em degraus de pixel. Gerado uma vez por raio.</summary>
+        public static Sprite SpriteArredondado(int raio)
+        {
+            if (arredondados.TryGetValue(raio, out var s) && s != null) return s;
+            int lado = raio * 2 + 2;
+            var tex = new Texture2D(lado, lado, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp, name = "Arredondado_" + raio };
+            var px = new Color32[lado * lado];
+            for (int y = 0; y < lado; y++)
+                for (int x = 0; x < lado; x++)
+                {
+                    float cx = x < raio ? raio - 0.5f : (x >= lado - raio ? lado - raio - 0.5f : x);
+                    float cy = y < raio ? raio - 0.5f : (y >= lado - raio ? lado - raio - 0.5f : y);
+                    float dx = x - cx, dy = y - cy;
+                    bool dentro = dx * dx + dy * dy <= (raio - 0.25f) * (raio - 0.25f) + 0.01f || (x >= raio && x < lado - raio) || (y >= raio && y < lado - raio);
+                    px[y * lado + x] = dentro ? new Color32(255, 255, 255, 255) : new Color32(255, 255, 255, 0);
+                }
+            tex.SetPixels32(px);
+            tex.Apply(false);
+            s = Sprite.Create(tex, new Rect(0, 0, lado, lado), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect, new Vector4(raio, raio, raio, raio));
+            arredondados[raio] = s;
+            return s;
+        }
+
+        /// <summary>Cantos arredondados numa Image (o painel continua com a mesma cor).</summary>
+        public static Image Arredondar(Component alvo, int raio)
+        {
+            var img = alvo.GetComponent<Image>();
+            if (img == null || raio <= 0) return img;
+            img.sprite = SpriteArredondado(raio);
+            img.type = Image.Type.Sliced;
+            img.pixelsPerUnitMultiplier = 1f;
+            return img;
+        }
+
+        /// <summary>Sombra dura, sem desfoque (6 px para baixo e para a direita, preto 20%).</summary>
+        public static void SombraDura(Component alvo, float distancia = 6f, float alfa = 0.2f)
+        {
+            var g = alvo.GetComponent<Graphic>();
+            if (g == null) return;
+            var s = g.gameObject.AddComponent<Shadow>();
+            s.effectColor = new Color(0f, 0f, 0f, alfa);
+            s.effectDistance = new Vector2(distancia, -distancia);
+            s.useGraphicAlpha = false;
+        }
+
         public static RectTransform CriarCanvas(string nome, int ordem, out GameObject raiz)
         {
             raiz = new GameObject(nome, typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));

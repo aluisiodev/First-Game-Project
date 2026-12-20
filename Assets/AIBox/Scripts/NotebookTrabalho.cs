@@ -7,12 +7,13 @@ using UnityEngine.UI;
 namespace AIBox
 {
     /// <summary>
-    /// Notebook do trabalho (NA REDE). Abre o "Ponte", app inventado de trabalho remoto:
+    /// Notebook do trabalho (NA REDE), com o SO "Panteão" (área de trabalho, dock, janelas; ver NotebookPanteao.cs).
+    /// O app de trabalho é o Concord (a empresa chama o servidor de "Ponte"):
     /// 1) antes da daily: tela de espera; 2) a daily: chamada de vídeo com UM colega (estilo Papers, Please);
     /// 3) depois da daily: chat da equipe, chamados (puzzles no modo normal; JavaScript compilado de verdade no DEV mode),
     ///    o assistente da empresa (que recusa) e um navegador com sites inventados.
     /// </summary>
-    public class NotebookTrabalho : Interagivel
+    public partial class NotebookTrabalho : Interagivel
     {
         public Transform pontoVista;
         public EstadoJogo estado;
@@ -30,19 +31,17 @@ namespace AIBox
         [Tooltip("Mesa de trabalho: com ela, o notebook abre junto com o terminal da IA (lado a lado).")]
         public MesaTrabalho mesa;
 
-        // ---------- cores (paleta "Noite azul") ----------
-        // Paleta do aluOS (o "sistema" do portfólio): janelas bege com relevo, barra de título azul, área de trabalho à noite.
+        // ---------- cores: SO "Panteão" (claro e limpo, inspirado no elementary OS) ----------
         Color corFundo => UIKit.Cor("ffffff");
-        Color corJanela => UIKit.Cor("ece9d8");
-        Color corLateral => UIKit.Cor("d6dff5");
-        Color corBotao => UIKit.Cor("f4f3ee");
-        Color corTexto => UIKit.Cor("1b1426");
-        Color corApagado => UIKit.Cor("6b6552");
-        Color corDestaque => UIKit.Cor("2f6bff");
-        Color corVerde => UIKit.Cor("b6e3a1");
-        Color corVermelho => UIKit.Cor("f0b2a8");
-        Color corPrincipal => UIKit.Cor("bcd2ff");
-        Color corTitulo => UIKit.Cor("0b5fa5");
+        Color corJanela => UIKit.Cor("fafafa");
+        Color corLateral => UIKit.Cor("eef0f3");
+        Color corBotao => UIKit.Cor("ffffff");
+        Color corTexto => UIKit.Cor("333333");
+        Color corApagado => UIKit.Cor("7e8087");
+        Color corDestaque => UIKit.Cor("3689e6");
+        Color corVerde => UIKit.Cor("d1f0b9");
+        Color corVermelho => UIKit.Cor("fbd3cf");
+        Color corPrincipal => UIKit.Cor("d4e6fb");
         Color corConsole => UIKit.Cor("cfe8d0");
 
         ControlePrimeiraPessoa jogador;
@@ -95,7 +94,6 @@ namespace AIBox
         readonly List<Text> opcoesPuzzle = new List<Text>();
         // navegador
         GameObject painelNavegador;
-        Image fundoAbaNavegador;
         Text enderecoSite;
         RectTransform conteudoSite, acoesSite;
         ScrollRect rolagemSite;
@@ -275,7 +273,8 @@ namespace AIBox
             telaSemRede.SetActive(false);
             telaTrabalho.SetActive(true);
             try { MostrarAba(0); } catch (System.Exception) { }
-            if (textoRelogio != null) textoRelogio.text = "09:58   ·   Esc: levantar";
+            AbrirApp(App.Concord);
+            if (textoRelogio != null) textoRelogio.text = "quarta-feira  ·  09:58";
             DesenharNovasMensagens();
             UIKit.MarcarPrevia(raizUI);
             UIKit.ApagarVidro(telaMundo, true);
@@ -346,7 +345,8 @@ namespace AIBox
             AtualizarTelaMundo();
             if (raizUI == null || !raizUI.activeSelf) return;
 
-            if (textoRelogio != null && estado != null) textoRelogio.text = estado.Hora + (naMesa ? "   ·   Esc: levantar" : "   ·   Esc: fechar");
+
+            AtualizarPanteao();
             DesenharNovasMensagens();
             if (telaChamada.activeSelf) AtualizarChamada();
         }
@@ -415,6 +415,7 @@ namespace AIBox
                 MostrarAba(aba);
                 AtualizarSprint();
             }
+            AtualizarTelaPanteao(t);
         }
 
         Texture Retrato(string chave, bool falando = false) => chave switch
@@ -582,12 +583,9 @@ namespace AIBox
             painelChat.SetActive(qual == 0);
             painelChamados.SetActive(qual == 1);
             painelAssistente.SetActive(qual == 2);
-            painelNavegador.SetActive(qual == 3);
             fundoAbaChat.color = qual == 0 ? corBotao : corLateral;
             fundoAbaChamados.color = qual == 1 ? corBotao : corLateral;
             fundoAbaAssistente.color = qual == 2 ? corBotao : corLateral;
-            fundoAbaNavegador.color = qual == 3 ? corBotao : corLateral;
-            if (qual == 3) AbrirSite(site, false);
             if (qual == 0) naoLidas = 0;
             AtualizarAbas();
             if (qual == 1)
@@ -907,6 +905,11 @@ namespace AIBox
         {
             site = qual;
             if (cobrarTempo && estado != null) estado.AvancarTempo(5f, true);
+            enderecoSite.text = "https://" + RoteiroSites.Enderecos[qual];
+            MarcarAbaSite(qual);
+            if (qual == RoteiroSites.SitePortal) { MostrarPortal(); return; }
+            if (qual == RoteiroSites.SiteForum) { MostrarDesligados(); return; }
+            MostrarSiteGenerico();
             acoesDoSite.Clear();
             string texto = RoteiroSites.Pagina(estado, qual, acoesDoSite);
             enderecoSite.text = "https://" + RoteiroSites.Enderecos[qual];
@@ -934,86 +937,42 @@ namespace AIBox
             var raiz = UIKit.CriarCanvas("UI_Notebook", 50, out raizUI);
             escurecerUI = UIKit.Painel(raiz, "Escurecer", new Color(0f, 0f, 0f, 0.6f)).gameObject;
 
-            // Tela do notebook = área de trabalho do aluOS (o sistema do portfólio): papel de parede, janela da Ponte maximizada
-            // e barra de tarefas embaixo.
-            var janela = UIKit.Painel(raiz, "Janela", UIKit.Cor("071a3d"));
+            // Tela do notebook = área de trabalho do Panteão: papel de parede, barra superior, pastas, widget do ar,
+            // dock e as janelas dos apps (só uma aberta por vez). Ver NotebookPanteao.cs.
+            var janela = UIKit.Painel(raiz, "Janela", UIKit.Cor("9fb8d9"));
             UIKit.Centro(janela, 1040f, 620f);
             janelaUI = janela;
-            var parede = Resources.Load<Texture2D>("aluos_wallpaper");
-            if (parede != null)
-            {
-                parede.filterMode = FilterMode.Point;
-                UIKit.Imagem(janela, "Papel_de_Parede", parede);
-            }
-
-            var app = UIKit.Painel(janela, "App_Ponte", corJanela);
-            UIKit.Posicionar(app, 0f, 0f, 1040f, 592f);
-            var barra = UIKit.Painel(app, "Barra_Titulo", corTitulo);
-            UIKit.Posicionar(barra, 0f, 0f, 1040f, 26f);
-            var brilho = UIKit.Painel(barra, "Brilho", new Color(1f, 1f, 1f, 0.16f));
-            UIKit.Posicionar(brilho, 0f, 0f, 1040f, 9f);
-            brilho.GetComponent<Image>().raycastTarget = false;
-            var icone = UIKit.Painel(barra, "Icone", UIKit.Cor("e3a21a"));
-            UIKit.Posicionar(icone, 8f, 6f, 14f, 14f);
-            UIKit.Relevo(icone.GetComponent<Image>(), false, 1f);
-            var titulo = UIKit.Texto(barra, fonte, "<b>Ponte</b>  ·  espaço de trabalho remoto  ·  conectado", 15, Color.white, TextAnchor.MiddleLeft);
-            UIKit.Ancorar(titulo.rectTransform, Vector2.zero, Vector2.one, new Vector2(30, 0), new Vector2(-90, 0));
-            string[] simbolos = { "_", "□", "×" };
-            for (int i = 0; i < 3; i++)
-            {
-                var caixa = UIKit.Painel(barra, "Botao_Janela_" + i, i == 2 ? UIKit.Cor("d9452b") : UIKit.Cor("2f6bff"));
-                UIKit.Posicionar(caixa, 1040f - 26f * (3 - i) - 4f, 3f, 21f, 20f);
-                UIKit.Relevo(caixa.GetComponent<Image>(), false, 1f);
-                UIKit.Texto(caixa, fonte, "<b>" + simbolos[i] + "</b>", 14, Color.white, TextAnchor.MiddleCenter);
-            }
-
-            var area = UIKit.Painel(app, "Area", corJanela);
-            UIKit.Posicionar(area, 0f, 26f, 1040f, 566f);
+            var area = MontarAreaDeTrabalho(janela);
 
             telaBloqueio = MontarBloqueio(area);
             telaTocando = MontarTocando(area);
             telaChamada = MontarChamada(area);
             telaTrabalho = MontarTrabalho(area);
 
-            var semRedeRt = UIKit.Painel(area, "SemRede", new Color(0.93f, 0.91f, 0.85f, 0.96f));
-            UIKit.Texto(semRedeRt, fonte, "<b>SEM CONEXÃO COM A PONTE</b>\n\nreconectando...", 22, corApagado, TextAnchor.MiddleCenter);
+            var semRedeRt = UIKit.Painel(area, "SemRede", new Color(0.98f, 0.98f, 0.98f, 0.96f));
+            UIKit.Texto(semRedeRt, fonte, "<b>SEM CONEXÃO COM O CONCORD</b>\n\nreconectando...", 22, corApagado, TextAnchor.MiddleCenter);
             telaSemRede = semRedeRt.gameObject;
 
-            // Barra de tarefas
-            var tarefas = UIKit.Painel(janela, "Barra_Tarefas", UIKit.Cor("245edb"));
-            UIKit.Posicionar(tarefas, 0f, 592f, 1040f, 28f);
-            var iniciar = UIKit.Painel(tarefas, "Iniciar", UIKit.Cor("3c8d2f"));
-            UIKit.Posicionar(iniciar, 0f, 0f, 92f, 28f);
-            var rotuloIniciar = UIKit.Texto(iniciar, fonte, "<b>aluOS</b>", 17, Color.white, TextAnchor.MiddleCenter);
-            rotuloIniciar.fontStyle = FontStyle.Italic;
-            var tarefa = UIKit.Painel(tarefas, "Tarefa_Ponte", UIKit.Cor("1a4fbf"));
-            UIKit.Posicionar(tarefa, 100f, 3f, 170f, 22f);
-            UIKit.Relevo(tarefa.GetComponent<Image>(), true, 1f);
-            UIKit.Texto(tarefa, fonte, "Ponte", 14, Color.white, TextAnchor.MiddleCenter);
-            var bandeja = UIKit.Painel(tarefas, "Bandeja", UIKit.Cor("0f8ff0"));
-            UIKit.Posicionar(bandeja, 830f, 0f, 210f, 28f);
-            textoRelogio = UIKit.Texto(bandeja, fonte, "", 14, Color.white, TextAnchor.MiddleRight);
-            UIKit.Ancorar(textoRelogio.rectTransform, Vector2.zero, Vector2.one, new Vector2(8, 0), new Vector2(-10, 0));
+            MontarAppsPanteao();
+            AbrirApp(App.Concord);
 
             Relevos(raiz);
         }
 
-        /// <summary>Botões ganham relevo; campos e áreas roláveis ficam afundados (janelas antigas do aluOS).</summary>
+        /// <summary>No Panteão os controles são planos: botões e campos ganham só cantos arredondados.</summary>
         static void Relevos(Transform raiz)
         {
             if (raiz == null) return;
             foreach (var b in raiz.GetComponentsInChildren<Button>(true))
-                if (b.targetGraphic != null && b.GetComponent<Shadow>() == null) UIKit.Relevo(b.targetGraphic, false, 1.5f);
+                if (b.targetGraphic is Image i && i.sprite == null) UIKit.Arredondar(i, 4);
             foreach (var c in raiz.GetComponentsInChildren<InputField>(true))
-                if (c.GetComponent<Shadow>() == null && c.GetComponent<Image>() != null) UIKit.Relevo(c.GetComponent<Image>(), true, 1.5f);
-            foreach (var r in raiz.GetComponentsInChildren<ScrollRect>(true))
-                if (r.GetComponent<Shadow>() == null && r.GetComponent<Image>() != null) UIKit.Relevo(r.GetComponent<Image>(), true, 1.5f);
+                if (c.GetComponent<Image>() is Image i && i.sprite == null) UIKit.Arredondar(i, 4);
         }
 
         GameObject MontarBloqueio(RectTransform area)
         {
             var p = UIKit.Painel(area, "Bloqueio", corFundo);
-            var t = UIKit.Texto(p, fonte, "<b>PONTE</b>\n\n<color=#6b7d94>Daily da Sprint 14 às 09:00.\nO chat e os chamados liberam depois da daily.</color>",
+            var t = UIKit.Texto(p, fonte, "<b>Concord</b>\n\n<color=#7e8087>Daily da Sprint 14 às 09:00.\nO chat e os chamados liberam depois da daily.</color>",
                 20, corTexto, TextAnchor.MiddleCenter);
             t.rectTransform.offsetMin = new Vector2(0, 120);
             var b = UIKit.Botao(p, fonte, "Entrar na daily agora", IniciarChamada, corPrincipal, corTexto, 17);
@@ -1101,7 +1060,6 @@ namespace AIBox
             fundoAbaChat = BotaoAba(lateral, "# Chat da equipe", 0, () => MostrarAba(0), out rotuloAbaChat);
             fundoAbaChamados = BotaoAba(lateral, "Chamados", 1, () => MostrarAba(1), out _);
             fundoAbaAssistente = BotaoAba(lateral, "Assistente (IA da empresa)", 2, () => MostrarAba(2), out _);
-            fundoAbaNavegador = BotaoAba(lateral, "Navegador", 3, () => MostrarAba(3), out _);
             textoSprint = UIKit.Texto(lateral, fonte, "", 13, corTexto, TextAnchor.LowerLeft);
             UIKit.Posicionar(textoSprint.rectTransform, 12f, 340f, 172f, 210f);
 
@@ -1134,36 +1092,7 @@ namespace AIBox
             painelAssistente = iaRt.gameObject;
 
             painelChamados = MontarChamados(p);
-            painelNavegador = MontarNavegador(p);
             return p.gameObject;
-        }
-
-        GameObject MontarNavegador(RectTransform p)
-        {
-            var nav = UIKit.Painel(p, "Painel_Navegador", corJanela);
-            UIKit.Posicionar(nav, 190f, 0f, 850f, 566f);
-            var barra = UIKit.Painel(nav, "Endereco", corFundo);
-            UIKit.Posicionar(barra, 12f, 8f, 826f, 30f);
-            enderecoSite = UIKit.Texto(barra, fonteMono, "", 17, corApagado, TextAnchor.MiddleLeft);
-            UIKit.Ancorar(enderecoSite.rectTransform, Vector2.zero, Vector2.one, new Vector2(10, 0), new Vector2(-10, 0));
-            var favoritos = RoteiroSites.Favoritos;
-            for (int i = 0; i < favoritos.Length; i++)
-            {
-                int qual = i;
-                var b = UIKit.Botao(nav, fonte, favoritos[i], () => AbrirSite(qual, true), corBotao, corTexto, 13);
-                UIKit.Posicionar((RectTransform)b.transform, 12f + i * 208f, 44f, 200f, 30f);
-            }
-            rolagemSite = UIKit.Rolagem(nav, UIKit.Cor("e9e4d8"), out conteudoSite, 6);
-            UIKit.Posicionar((RectTransform)rolagemSite.transform, 12f, 82f, 826f, 424f);
-            ((RectTransform)rolagemSite.transform).GetComponent<Image>().color = corFundo;
-            var go = new GameObject("Acoes_Site", typeof(RectTransform));
-            acoesSite = (RectTransform)go.transform;
-            acoesSite.SetParent(nav, false);
-            UIKit.Posicionar(acoesSite, 12f, 516f, 826f, 40f);
-            var aviso = UIKit.Texto(nav, fonte, "notebook da empresa: o acesso fica registrado", 11, corApagado, TextAnchor.MiddleRight);
-            UIKit.Posicionar(aviso.rectTransform, 430f, 520f, 408f, 30f);
-            nav.gameObject.SetActive(false);
-            return nav.gameObject;
         }
 
         GameObject MontarChamados(RectTransform p)

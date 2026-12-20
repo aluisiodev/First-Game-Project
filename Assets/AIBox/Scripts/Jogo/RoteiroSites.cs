@@ -9,8 +9,10 @@ namespace AIBox
     /// </summary>
     public static class RoteiroSites
     {
-        public static string[] Favoritos => new[] { "Portal Agora", "desligados.net", "NEON DUELO · ranking", "PedeJá" };
-        public static string[] Enderecos => new[] { "agora.com.br", "desligados.net/forum", "neonduelo.gg/ranking", "pedeja.com.br" };
+        /// <summary>Abas fixas do Kez(i)avana. O Pedido Já (índice SiteDelivery) não é aba: abre no celular.</summary>
+        public static string[] Favoritos => new[] { "Portal Agora", "desligados.net", "NEON DUELO", "DogHub", "LigadIn" };
+        public static string[] Enderecos => new[] { "agora.com.br", "desligados.net/d/todas", "neonduelo.gg/ranking", "doghub.com/eu", "ligadin.com/feed", "pedidoja.com.br" };
+        public const int SitePortal = 0, SiteForum = 1, SiteRanking = 2, SiteDogHub = 3, SiteLigadIn = 4, SiteDelivery = 5;
 
         public static string Pagina(EstadoJogo e, int site, List<(string rotulo, Action acao)> acoes)
         {
@@ -19,6 +21,8 @@ namespace AIBox
                 case 0: return Noticias(e);
                 case 1: return Forum(e);
                 case 2: return Ranking(e);
+                case 3: return DogHub(e);
+                case 4: return LigadIn(e);
                 default: return Delivery(e, acoes);
             }
         }
@@ -110,9 +114,43 @@ namespace AIBox
             return string.Join("\n", l);
         }
 
+        static string DogHub(EstadoJogo e)
+        {
+            var l = new List<string> { Titulo("DogHub", "24292f"), Apagado("seus repositórios"), "" };
+            l.Add("<b>eu/assistente-caseira</b>   " + Apagado("privado · última alteração em 2029"));
+            l.Add("<color=#b3261e>Este repositório foi removido por ordem da ANC (Lei 14.229, art. 7º).</color>");
+            l.Add(Apagado("Cópias locais devem ser entregues em um posto de coleta."));
+            l.Add("");
+            l.Add("<b>eu/dotfiles</b>   " + Apagado("público · 2 estrelas"));
+            l.Add("<b>eu/ponte-scripts</b>   " + Apagado("privado · empresa"));
+            if (e != null && e.dia >= 3)
+            {
+                l.Add("");
+                l.Add(Apagado("1 notificação: alguém clonou eu/assistente-caseira às 03:03. (o repositório não existe mais.)"));
+            }
+            return string.Join("\n", l);
+        }
+
+        static string LigadIn(EstadoJogo e)
+        {
+            var l = new List<string> { Titulo("LigadIn", "1d4f91"), Apagado("seu feed profissional"), "" };
+            l.Add("<b>Assistente Vértice</b> · patrocinado\n\"Cortamos 40% das vagas de suporte este trimestre. Quem ficou é mais feliz! :)\"");
+            l.Add("");
+            l.Add("<b>Carla M.</b> · Gerente de Pessoas\n\"Hoje fui substituída pela Assistente Vértice. Gratidão pela jornada! #resiliência\"");
+            l.Add("");
+            l.Add("<b>Vagas para você</b>\nDesenvolvedor(a) júnior · remoto · " + Apagado("vaga encerrada pela Assistente Vértice") +
+                  "\nAnalista de suporte · híbrido · " + Apagado("vaga encerrada pela Assistente Vértice"));
+            if (e != null && e.dia >= 2)
+            {
+                l.Add("");
+                l.Add("<b>Marina (PO)</b> visualizou seu perfil 4 vezes esta semana.");
+            }
+            return string.Join("\n", l);
+        }
+
         static string Delivery(EstadoJogo e, List<(string rotulo, Action acao)> acoes)
         {
-            var l = new List<string> { Titulo("PedeJá", "c8402e"), Apagado("entrega em até 40 min  ·  aberto até 23:00"), "" };
+            var l = new List<string> { Titulo("Pedido Já", "c8402e"), Apagado("entrega em até 40 min  ·  aberto até 23:00"), "" };
             bool aberto = e.minutos >= 10 * 60 && e.minutos < 23 * 60;
             if (!aberto)
             {
