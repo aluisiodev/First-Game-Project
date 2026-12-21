@@ -5,37 +5,18 @@ using UnityEngine.UI;
 namespace AIBox
 {
     /// <summary>
-    /// SO "Panteão" do notebook (inspirado no elementary OS, em pixel art): papel de parede, barra superior,
-    /// pastas e relógio na área de trabalho, widget "Ar lá fora", dock e as janelas dos apps.
-    /// Só uma janela fica aberta por vez. O Concord (trabalho) usa as telas que já existiam no NotebookTrabalho.
-    /// Tudo continua na tela 3D do notebook (canvas no mundo), sem sobreposição na tela do jogador.
+    /// Conteúdo dos apps do notebook: PomboMail, Kez(i)avana (Portal Agora, desligados.net e as páginas comuns),
+    /// Pastas e o celular do Pedido Já. A área de trabalho, as janelas e a barra de tarefas ficam em NotebookAero.cs.
     /// </summary>
     public partial class NotebookTrabalho
     {
         enum App { Nenhum, Concord, PomboMail, Navegador, Pastas, Celular }
 
-        // Os apps foram desenhados em 1040x566 e cabem na janela reduzidos a 88%.
-        const float EscalaApp = 0.88f;
-        const float JanelaX = 62f, JanelaY = 32f, JanelaL = 915f, JanelaA = 528f;
+        // Os apps grandes foram desenhados em 1040x566 e abrem na janela reduzidos a 78%
+        // (maximizar a janela devolve o tamanho cheio, com texto maior).
+        const float EscalaApp = 0.78f;
 
-        App appAtual = App.Nenhum;
-        readonly Dictionary<App, GameObject> janelas = new Dictionary<App, GameObject>();
         Font fonteLonga, fonteRelogio;
-        RectTransform raizTela;
-
-        // área de trabalho
-        Text relogioGrande, dataGrande, chipAr;
-        Image chipArFundo;
-        Text arIndice, arRotulo, arTexto, arAlerta;
-        Image arQuadro;
-        readonly List<Image> arBarras = new List<Image>();
-        readonly List<Text> arValores = new List<Text>();
-        int diaDoAr = -1;
-        GameObject badgePombo, badgeConcord;
-        Text textoBadgePombo, textoBadgeConcord;
-        GameObject notificacao;
-        Text textoNotificacao;
-        bool notificacaoDispensada;
 
         // PomboMail
         string pastaEmail = "Entrada";
@@ -50,118 +31,16 @@ namespace AIBox
 
         // Kez(i)avana
         readonly List<Image> fundosAbasSite = new List<Image>();
+        readonly List<int> sitesDasAbas = new List<int>();
+        GameObject paginaPombo;
         GameObject paginaGenerica, paginaPortal, paginaForum;
         Text portalData, portalManchete, portalTexto, portalLegenda, portalMais;
         RectTransform feedForum;
         ScrollRect rolagemFeed;
 
-        // Pastas
-        Text pastasTitulo, pastasArquivos;
-        readonly Dictionary<string, Image> fundosPastas = new Dictionary<string, Image>();
-
         // Pedido Já (celular)
         RectTransform conteudoCelular, acoesCelular;
         ScrollRect rolagemCelular;
-
-        // =====================================================================
-        // Montagem
-        // =====================================================================
-
-        /// <summary>Papel de parede, área de trabalho e a janela do Concord. Devolve a área do Concord (1040x566).</summary>
-        RectTransform MontarAreaDeTrabalho(RectTransform tela)
-        {
-            raizTela = tela;
-            fonteLonga = UIKit.FonteTextos();
-            fonteRelogio = UIKit.FonteMenu();
-            janelas.Clear();
-            appAtual = App.Nenhum;
-
-            var parede = UIKit.Imagem(tela, "Papel_de_Parede", PapelDeParede());
-            parede.raycastTarget = true; // clicar no fundo não atravessa a tela
-
-            MontarPastasNaArea(tela);
-            MontarRelogioGrande(tela);
-            MontarWidgetAr(tela);
-
-            NovaJanela(tela, App.Concord, "Concord  ·  equipe-produto", JanelaX, JanelaY, JanelaL, JanelaA, true, out var area);
-            return area;
-        }
-
-        /// <summary>Janelas dos outros apps, barra superior, dock e notificação (nessa ordem, para ficarem por cima).</summary>
-        void MontarAppsPanteao()
-        {
-            MontarPomboMail();
-            MontarNavegadorPanteao();
-            MontarJanelaPastas();
-            MontarCelular();
-            MontarBarraSuperior(raizTela);
-            MontarDock(raizTela);
-            MontarNotificacao(raizTela);
-            diaDoAr = -1;
-            AtualizarPanteao();
-        }
-
-        RectTransform NovaJanela(RectTransform pai, App app, string titulo, float x, float y, float l, float a, bool escalar, out RectTransform conteudo)
-        {
-            var j = UIKit.Painel(pai, "Janela_" + app, corJanela);
-            UIKit.Posicionar(j, x, y, l, a);
-            UIKit.Arredondar(j, 10);
-            UIKit.SombraDura(j);
-
-            var linha = UIKit.Painel(j, "Linha_Titulo", UIKit.Cor("e3e3e3"));
-            UIKit.Posicionar(linha, 0f, 30f, l, 1f);
-            var fechar = UIKit.Painel(j, "Fechar", UIKit.Cor("ed5353"));
-            UIKit.Posicionar(fechar, 10f, 8f, 15f, 15f);
-            UIKit.Arredondar(fechar, 7);
-            var b = fechar.gameObject.AddComponent<Button>();
-            b.onClick.AddListener(() => FecharApp(app));
-            var rotulo = UIKit.Texto(j, fonte, "<b>" + titulo + "</b>", 14, corTexto, TextAnchor.MiddleCenter);
-            UIKit.Posicionar(rotulo.rectTransform, 40f, 0f, l - 80f, 30f);
-
-            conteudo = UIKit.Painel(j, "Conteudo", corJanela);
-            if (escalar)
-            {
-                UIKit.Posicionar(conteudo, 0f, 31f, 1040f, 566f);
-                conteudo.localScale = new Vector3(EscalaApp, EscalaApp, 1f);
-            }
-            else UIKit.Posicionar(conteudo, 0f, 31f, l, a - 41f);
-            conteudo.gameObject.AddComponent<RectMask2D>();
-
-            janelas[app] = j.gameObject;
-            j.gameObject.SetActive(false);
-            return j;
-        }
-
-        // ---------------------------------------------------------------- papel de parede
-        static Texture2D texParede, texFoto;
-
-        /// <summary>Gradiente pêssego → lilás → azul (160°) com duas serras de montanha embaixo, em 208x124 pixels.</summary>
-        static Texture2D PapelDeParede()
-        {
-            if (texParede != null) return texParede;
-            const int L = 208, A = 124;
-            texParede = new Texture2D(L, A, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp, name = "Panteao_Parede" };
-            Color c0 = UIKit.Cor("f5d6c6"), c1 = UIKit.Cor("d9c6e6"), c2 = UIKit.Cor("9fb8d9");
-            Color serraLonge = UIKit.Cor("a3b1cf"), serraPerto = UIKit.Cor("7f93b8");
-            float dx = Mathf.Sin(160f * Mathf.Deg2Rad), dy = -Mathf.Cos(160f * Mathf.Deg2Rad);
-            var px = new Color[L * A];
-            for (int y = 0; y < A; y++)
-                for (int x = 0; x < L; x++)
-                {
-                    float u = x / (float)(L - 1) - 0.5f, v = y / (float)(A - 1) - 0.5f;
-                    float t = Mathf.Clamp01((u * dx + v * dy) / (0.5f * (Mathf.Abs(dx) + Mathf.Abs(dy))) * 0.5f + 0.5f);
-                    Color c = t < 0.5f ? Color.Lerp(c0, c1, t * 2f) : Color.Lerp(c1, c2, (t - 0.5f) * 2f);
-                    float longe = A - 30 - 14f * Mathf.Abs(Mathf.Sin(x * 0.045f + 0.6f)) - 6f * Mathf.Abs(Mathf.Sin(x * 0.13f));
-                    float perto = A - 14 - 12f * Mathf.Abs(Mathf.Sin(x * 0.028f + 2.1f)) - 3f * Mathf.Abs(Mathf.Sin(x * 0.21f));
-                    if (y >= perto) c = serraPerto;
-                    else if (y >= longe) c = serraLonge;
-                    c = new Color(Mathf.Round(c.r * 24f) / 24f, Mathf.Round(c.g * 24f) / 24f, Mathf.Round(c.b * 24f) / 24f, 1f); // poucas cores
-                    px[(A - 1 - y) * L + x] = c;
-                }
-            texParede.SetPixels(px);
-            texParede.Apply(false);
-            return texParede;
-        }
 
         /// <summary>"Foto" da manchete: céu cinza-alaranjado, prédios e a avenida alagada, em 132x34 pixels.</summary>
         static Texture2D FotoManchete()
@@ -192,51 +71,6 @@ namespace AIBox
             return texFoto;
         }
 
-        // ---------------------------------------------------------------- barra superior
-        void MontarBarraSuperior(RectTransform tela)
-        {
-            var barra = UIKit.Painel(tela, "Barra_Superior", new Color(1f, 1f, 1f, 0.85f));
-            UIKit.Posicionar(barra, 0f, 0f, 1040f, 26f);
-            var apps = UIKit.Texto(barra, fonte, "<b>Aplicativos</b>", 14, corTexto, TextAnchor.MiddleLeft);
-            UIKit.Posicionar(apps.rectTransform, 12f, 0f, 160f, 26f);
-            textoRelogio = UIKit.Texto(barra, fonte, "", 14, corTexto, TextAnchor.MiddleCenter);
-            UIKit.Posicionar(textoRelogio.rectTransform, 320f, 0f, 400f, 26f);
-
-            chipArFundo = Chip(barra, "fdecea", "a12a1e", "", 704f, 172f, out chipAr);
-            Chip(barra, "e8f0fb", "1d4f91", "VPN Vértice  <color=#2e9d4a>●</color>", 882f, 96f, out _);
-            var wifi = UIKit.Texto(barra, fonte, "", 12, corTexto, TextAnchor.MiddleRight);
-            UIKit.Posicionar(wifi.rectTransform, 982f, 0f, 52f, 26f);
-            wifi.text = "61%";
-        }
-
-        Image Chip(RectTransform pai, string fundoHex, string textoHex, string texto, float x, float l, out Text rotulo)
-        {
-            var c = UIKit.Painel(pai, "Chip", UIKit.Cor(fundoHex));
-            UIKit.Posicionar(c, x, 4f, l, 18f);
-            UIKit.Arredondar(c, 8);
-            rotulo = UIKit.Texto(c, fonte, texto, 12, UIKit.Cor(textoHex), TextAnchor.MiddleCenter);
-            return c.GetComponent<Image>();
-        }
-
-        // ---------------------------------------------------------------- área de trabalho
-        void MontarPastasNaArea(RectTransform tela)
-        {
-            var nomes = RoteiroPanteao.Pastas;
-            for (int i = 0; i < nomes.Length; i++)
-            {
-                string nome = nomes[i];
-                float x = 18f + (i % 2) * 82f, y = 40f + (i / 2) * 84f;
-                var celula = UIKit.Painel(tela, "Pasta_" + nome, new Color(1f, 1f, 1f, 0f));
-                UIKit.Posicionar(celula, x, y, 78f, 78f);
-                var b = celula.gameObject.AddComponent<Button>();
-                b.onClick.AddListener(() => AbrirPasta(nome));
-                IconePasta(celula, 17f, 6f, nome == "nao_abrir" ? "a9adb4" : nome == "Pedido Já" ? "e8574a" : "64baff");
-                // O nome fica fora do botão: assim o teste automático não confunde a pasta "Chamados" com a aba do Concord.
-                var rotulo = UIKit.Texto(tela, fonte, nome, 12, corTexto, TextAnchor.UpperCenter);
-                UIKit.Posicionar(rotulo.rectTransform, x, y + 50f, 78f, 28f);
-            }
-        }
-
         void IconePasta(RectTransform pai, float x, float y, string corHex)
         {
             Color c = UIKit.Cor(corHex);
@@ -250,159 +84,6 @@ namespace AIBox
             corpo.GetComponent<Image>().raycastTarget = false;
         }
 
-        void MontarRelogioGrande(RectTransform tela)
-        {
-            relogioGrande = UIKit.Texto(tela, fonteRelogio, "", 72, Color.white, TextAnchor.UpperLeft);
-            UIKit.Posicionar(relogioGrande.rectTransform, 196f, 40f, 300f, 80f);
-            UIKit.SombraDura(relogioGrande, 3f, 0.22f);
-            dataGrande = UIKit.Texto(tela, fonte, "", 18, Color.white, TextAnchor.UpperLeft);
-            UIKit.Posicionar(dataGrande.rectTransform, 200f, 120f, 320f, 26f);
-            UIKit.SombraDura(dataGrande, 2f, 0.22f);
-        }
-
-        void MontarWidgetAr(RectTransform tela)
-        {
-            var card = UIKit.Painel(tela, "Widget_Ar", Color.white);
-            UIKit.Posicionar(card, 646f, 40f, 376f, 300f);
-            UIKit.Arredondar(card, 10);
-            UIKit.SombraDura(card);
-            var titulo = UIKit.Texto(card, fonte, "<b>Ar lá fora</b>", 18, corTexto, TextAnchor.UpperLeft);
-            UIKit.Posicionar(titulo.rectTransform, 16f, 12f, 340f, 24f);
-            var sub = UIKit.Texto(card, fonte, "São Paulo · centro · 22º andar", 12, corApagado, TextAnchor.UpperLeft);
-            UIKit.Posicionar(sub.rectTransform, 16f, 36f, 340f, 18f);
-
-            var quadro = UIKit.Painel(card, "Indice", UIKit.Cor("e8452c"));
-            UIKit.Posicionar(quadro, 16f, 62f, 76f, 70f);
-            UIKit.Arredondar(quadro, 6);
-            arQuadro = quadro.GetComponent<Image>();
-            arIndice = UIKit.Texto(quadro, fonteRelogio, "", 34, Color.white, TextAnchor.UpperCenter);
-            UIKit.Posicionar(arIndice.rectTransform, 0f, 6f, 76f, 40f);
-            arRotulo = UIKit.Texto(quadro, fonte, "", 12, Color.white, TextAnchor.UpperCenter);
-            UIKit.Posicionar(arRotulo.rectTransform, 0f, 46f, 76f, 20f);
-            arTexto = UIKit.Texto(card, fonteLonga, "", 13, corTexto, TextAnchor.UpperLeft);
-            UIKit.Posicionar(arTexto.rectTransform, 104f, 62f, 258f, 72f);
-
-            arBarras.Clear();
-            arValores.Clear();
-            for (int i = 0; i < 5; i++)
-            {
-                float x = 22f + i * 68f;
-                var barra = UIKit.Painel(card, "Barra_" + i, UIKit.Cor("f2a93b"));
-                barra.anchorMin = barra.anchorMax = new Vector2(0f, 1f);
-                barra.pivot = new Vector2(0f, 0f);
-                barra.anchoredPosition = new Vector2(x, -206f);
-                barra.sizeDelta = new Vector2(40f, 40f);
-                arBarras.Add(barra.GetComponent<Image>());
-                var valor = UIKit.Texto(card, fonte, "", 11, corApagado, TextAnchor.LowerCenter);
-                UIKit.Posicionar(valor.rectTransform, x - 10f, 140f, 60f, 18f);
-                arValores.Add(valor);
-                var hora = UIKit.Texto(card, fonte, RoteiroPanteao.HorasDasBarras[i], 11, corApagado, TextAnchor.UpperCenter);
-                UIKit.Posicionar(hora.rectTransform, x - 10f, 208f, 60f, 16f);
-            }
-
-            var alerta = UIKit.Painel(card, "Alerta", UIKit.Cor("b3261e"));
-            UIKit.Posicionar(alerta, 14f, 228f, 348f, 62f);
-            UIKit.Arredondar(alerta, 6);
-            var dentro = UIKit.Painel(alerta, "Fundo", UIKit.Cor("fdecea"));
-            UIKit.Ancorar(dentro, Vector2.zero, Vector2.one, new Vector2(2, 2), new Vector2(-2, -2));
-            UIKit.Arredondar(dentro, 5);
-            arAlerta = UIKit.Texto(dentro, fonteLonga, "", 12, UIKit.Cor("7a1a12"), TextAnchor.MiddleLeft);
-            UIKit.Ancorar(arAlerta.rectTransform, Vector2.zero, Vector2.one, new Vector2(10, 4), new Vector2(-8, -4));
-        }
-
-        void AtualizarAr(int dia)
-        {
-            var ar = RoteiroPanteao.ArDoDia(dia);
-            arIndice.text = ar.indice.ToString();
-            arRotulo.text = ar.rotulo;
-            arQuadro.color = CorDoIndice(ar.indice);
-            arTexto.text = ar.texto;
-            arAlerta.text = "<b>Defesa Civil</b>  " + ar.alerta;
-            int maximo = 1;
-            foreach (int v in ar.barras) maximo = Mathf.Max(maximo, v);
-            for (int i = 0; i < arBarras.Count && i < ar.barras.Length; i++)
-            {
-                int v = ar.barras[i];
-                arBarras[i].rectTransform.sizeDelta = new Vector2(40f, Mathf.Round(46f * v / maximo));
-                arBarras[i].color = v == maximo ? UIKit.Cor("b3261e") : CorDoIndice(v);
-                arValores[i].text = v.ToString();
-            }
-            if (chipAr != null) chipAr.text = "Ar " + ar.indice + " · " + ar.resumo;
-        }
-
-        static Color CorDoIndice(int v) => v <= 120 ? UIKit.Cor("f2a93b") : v <= 200 ? UIKit.Cor("e8452c") : UIKit.Cor("b3261e");
-
-        // ---------------------------------------------------------------- dock
-        void MontarDock(RectTransform tela)
-        {
-            const int n = 5;
-            float largura = n * 58f + 16f;
-            var dock = UIKit.Painel(tela, "Dock", new Color(1f, 1f, 1f, 0.55f));
-            UIKit.Posicionar(dock, (1040f - largura) * 0.5f, 556f, largura, 60f);
-            UIKit.Arredondar(dock, 18);
-            IconeDock(dock, 0, "Pastas", "64baff", () => AbrirApp(App.Pastas), "pasta");
-            IconeDock(dock, 1, "PomboMail", "3689e6", () => AbrirApp(App.PomboMail), "carta", out badgePombo, out textoBadgePombo);
-            IconeDock(dock, 2, "Concord", "7a5af5", () => AbrirApp(App.Concord), "balao", out badgeConcord, out textoBadgeConcord);
-            IconeDock(dock, 3, "Kez(i)avana", "2ea7a0", () => AbrirApp(App.Navegador), "globo");
-            IconeDock(dock, 4, "Pedido Já", "e8574a", AbrirCelular, "celular");
-        }
-
-        void IconeDock(RectTransform dock, int i, string nome, string corHex, UnityEngine.Events.UnityAction acao, string desenho) =>
-            IconeDock(dock, i, nome, corHex, acao, desenho, out _, out _);
-
-        void IconeDock(RectTransform dock, int i, string nome, string corHex, UnityEngine.Events.UnityAction acao, string desenho, out GameObject badge, out Text textoBadge)
-        {
-            var icone = UIKit.Painel(dock, "Icone_" + nome, Color.white);
-            UIKit.Posicionar(icone, 14f + i * 58f, 7f, 46f, 46f);
-            UIKit.Arredondar(icone, 10);
-            UIKit.SombraDura(icone, 3f, 0.2f);
-            var b = icone.gameObject.AddComponent<Button>();
-            b.onClick.AddListener(acao);
-            // Nome (invisível), o primeiro texto do ícone: leitores de tela e o teste automático acham o ícone por ele.
-            var rotulo = UIKit.Texto(icone, fonte, nome, 1, new Color(0f, 0f, 0f, 0f), TextAnchor.MiddleCenter);
-            rotulo.raycastTarget = false;
-            Color c = UIKit.Cor(corHex);
-            switch (desenho)
-            {
-                case "pasta": IconePasta(icone, 9f, 7f, corHex); break;
-                case "carta":
-                    Peca(icone, 8f, 12f, 30f, 22f, c, 3);
-                    Peca(icone, 12f, 16f, 22f, 3f, Color.white, 0);
-                    Peca(icone, 12f, 21f, 14f, 3f, Color.white, 0);
-                    break;
-                case "balao":
-                    Peca(icone, 8f, 9f, 30f, 21f, c, 5);
-                    Peca(icone, 13f, 28f, 7f, 8f, c, 0);
-                    Peca(icone, 14f, 16f, 18f, 3f, Color.white, 0);
-                    break;
-                case "globo":
-                    Peca(icone, 9f, 9f, 28f, 28f, c, 13);
-                    Peca(icone, 9f, 21f, 28f, 3f, Color.white, 0);
-                    Peca(icone, 21f, 9f, 3f, 28f, Color.white, 0);
-                    break;
-                default:
-                    Peca(icone, 9f, 9f, 28f, 28f, c, 6);
-                    var pj = UIKit.Texto(icone, fonte, "<b>PJ</b>", 14, Color.white, TextAnchor.MiddleCenter);
-                    UIKit.Posicionar(pj.rectTransform, 9f, 9f, 28f, 28f);
-                    Peca(icone, 30f, 26f, 11f, 16f, UIKit.Cor("2b2d33"), 2); // selo de celular
-                    Peca(icone, 32f, 28f, 7f, 10f, UIKit.Cor("cfe3ff"), 0);
-                    break;
-            }
-
-            badge = null;
-            textoBadge = null;
-            if (nome == "PomboMail" || nome == "Concord")
-            {
-                var bg = UIKit.Painel(icone, "Badge", UIKit.Cor("ed5353"));
-                UIKit.Posicionar(bg, 32f, -6f, 20f, 18f);
-                UIKit.Arredondar(bg, 8);
-                bg.GetComponent<Image>().raycastTarget = false;
-                textoBadge = UIKit.Texto(bg, fonte, "", 11, Color.white, TextAnchor.MiddleCenter);
-                badge = bg.gameObject;
-                badge.SetActive(false);
-            }
-        }
-
         static void Peca(RectTransform pai, float x, float y, float l, float a, Color c, int raio)
         {
             var p = UIKit.Painel(pai, "Peca", c);
@@ -411,36 +92,19 @@ namespace AIBox
             p.GetComponent<Image>().raycastTarget = false;
         }
 
-        // ---------------------------------------------------------------- notificação
-        void MontarNotificacao(RectTransform tela)
-        {
-            var card = UIKit.Painel(tela, "Notificacao", Color.white);
-            UIKit.Posicionar(card, 706f, 34f, 318f, 98f);
-            UIKit.Arredondar(card, 10);
-            UIKit.SombraDura(card);
-            var app = UIKit.Texto(card, fonte, "Concord", 12, corApagado, TextAnchor.UpperLeft);
-            UIKit.Posicionar(app.rectTransform, 14f, 10f, 290f, 16f);
-            textoNotificacao = UIKit.Texto(card, fonte, "", 16, corTexto, TextAnchor.UpperLeft);
-            UIKit.Posicionar(textoNotificacao.rectTransform, 14f, 28f, 290f, 24f);
-            var atender = UIKit.Botao(card, fonte, "Atender", () => { AbrirApp(App.Concord); IniciarChamada(); }, corDestaque, Color.white, 14);
-            UIKit.Posicionar((RectTransform)atender.transform, 14f, 58f, 140f, 28f);
-            UIKit.Arredondar(atender, 6);
-            var depois = UIKit.Botao(card, fonte, "Depois", () => { notificacaoDispensada = true; notificacao.SetActive(false); }, UIKit.Cor("eef0f3"), corTexto, 14);
-            UIKit.Posicionar((RectTransform)depois.transform, 164f, 58f, 140f, 28f);
-            UIKit.Arredondar(depois, 6);
-            notificacao = card.gameObject;
-            notificacao.SetActive(false);
-        }
-
         // =====================================================================
         // PomboMail
         // =====================================================================
         void MontarPomboMail()
         {
-            NovaJanela(raizTela, App.PomboMail, "PomboMail", JanelaX, JanelaY, JanelaL, JanelaA, true, out var c);
+            // Página do navegador (abaixo das abas e do endereço): 1040x486.
+            var c = UIKit.Painel(painelNavegador.GetComponent<RectTransform>(), "Pagina_PomboMail", corFundo);
+            UIKit.Posicionar(c, 0f, 80f, 1040f, 486f);
+            paginaPombo = c.gameObject;
+            paginaPombo.SetActive(false);
 
             var pastas = UIKit.Painel(c, "Pastas", corLateral);
-            UIKit.Posicionar(pastas, 0f, 0f, 190f, 566f);
+            UIKit.Posicionar(pastas, 0f, 0f, 190f, 486f);
             var escrever = UIKit.Botao(pastas, fonte, "Escrever", null, corDestaque, Color.white, 15);
             UIKit.Posicionar((RectTransform)escrever.transform, 12f, 12f, 166f, 38f);
             escrever.interactable = false; // notebook da empresa: envio desativado fora do Concord
@@ -459,16 +123,22 @@ namespace AIBox
             }
 
             rolagemListaEmails = UIKit.Rolagem(c, corFundo, out listaEmails, 0);
-            UIKit.Posicionar((RectTransform)rolagemListaEmails.transform, 190f, 0f, 330f, 566f);
+            UIKit.Posicionar((RectTransform)rolagemListaEmails.transform, 190f, 0f, 330f, 486f);
             var div = UIKit.Painel(c, "Divisoria", UIKit.Cor("e3e3e3"));
-            UIKit.Posicionar(div, 520f, 0f, 1f, 566f);
+            UIKit.Posicionar(div, 520f, 0f, 1f, 486f);
 
             leituraAssunto = UIKit.Texto(c, fonte, "", 22, corTexto, TextAnchor.UpperLeft);
             UIKit.Posicionar(leituraAssunto.rectTransform, 540f, 18f, 480f, 60f);
             leituraDe = UIKit.Texto(c, fonte, "", 14, corApagado, TextAnchor.UpperLeft);
             UIKit.Posicionar(leituraDe.rectTransform, 540f, 80f, 480f, 22f);
             rolagemLeitura = UIKit.Rolagem(c, corJanela, out conteudoLeitura, 6);
-            UIKit.Posicionar((RectTransform)rolagemLeitura.transform, 530f, 110f, 500f, 446f);
+            UIKit.Posicionar((RectTransform)rolagemLeitura.transform, 530f, 110f, 500f, 366f);
+        }
+
+        void MostrarPomboMail()
+        {
+            MostrarPagina(paginaPombo);
+            MostrarPastaEmail(pastaEmail);
         }
 
         void MostrarPastaEmail(string pasta)
@@ -550,24 +220,22 @@ namespace AIBox
         // =====================================================================
         void MontarNavegadorPanteao()
         {
-            NovaJanela(raizTela, App.Navegador, "Kez(i)avana", JanelaX, JanelaY, JanelaL, JanelaA, true, out var nav);
+            NovaJanela(App.Navegador, "Kez(i)avana", 1040f, 566f, EscalaApp, out var nav);
             painelNavegador = nav.gameObject;
 
             fundosAbasSite.Clear();
-            var favoritos = RoteiroSites.Favoritos;
-            for (int i = 0; i < favoritos.Length; i++)
+            sitesDasAbas.Clear();
+            var favoritos = new List<string>(RoteiroSites.Favoritos) { "PomboMail" };
+            for (int i = 0; i < favoritos.Count; i++)
             {
-                int qual = i;
+                int qual = i < RoteiroSites.Favoritos.Length ? i : RoteiroSites.SitePombo;
+                sitesDasAbas.Add(qual);
                 var b = UIKit.Botao(nav, fonte, favoritos[i], () => AbrirSite(qual, true), corLateral, corTexto, 14);
-                UIKit.Posicionar((RectTransform)b.transform, 12f + i * 172f, 8f, 166f, 30f);
+                UIKit.Posicionar((RectTransform)b.transform, 12f + i * 170f, 8f, 164f, 30f);
                 UIKit.Arredondar(b, 6);
                 fundosAbasSite.Add(b.GetComponent<Image>());
             }
-            var barra = UIKit.Painel(nav, "Endereco", UIKit.Cor("eef0f3"));
-            UIKit.Posicionar(barra, 12f, 44f, 1016f, 28f);
-            UIKit.Arredondar(barra, 14);
-            enderecoSite = UIKit.Texto(barra, fonte, "", 14, corApagado, TextAnchor.MiddleLeft);
-            UIKit.Ancorar(enderecoSite.rectTransform, Vector2.zero, Vector2.one, new Vector2(16, 0), new Vector2(-16, 0));
+            MontarBarraEndereco(nav); // voltar, Início e o endereço digitável (NotebookSites.cs)
 
             // Página comum (texto rico + botões de ação)
             var gen = UIKit.Painel(nav, "Pagina_Generica", corFundo);
@@ -584,18 +252,18 @@ namespace AIBox
 
             paginaPortal = MontarPortal(nav);
             paginaForum = MontarDesligados(nav);
+            MontarPomboMail();
+            MontarPaginasNovas(nav);
         }
 
         void MarcarAbaSite(int qual)
         {
-            for (int i = 0; i < fundosAbasSite.Count; i++) fundosAbasSite[i].color = i == qual ? corFundo : corLateral;
+            for (int i = 0; i < fundosAbasSite.Count; i++) fundosAbasSite[i].color = sitesDasAbas[i] == qual ? corFundo : corLateral;
         }
 
         void MostrarSiteGenerico()
         {
-            paginaGenerica.SetActive(true);
-            paginaPortal.SetActive(false);
-            paginaForum.SetActive(false);
+            MostrarPagina(paginaGenerica);
         }
 
         // ---------------------------------------------------------------- Portal Agora
@@ -637,9 +305,7 @@ namespace AIBox
 
         void MostrarPortal()
         {
-            paginaGenerica.SetActive(false);
-            paginaForum.SetActive(false);
-            paginaPortal.SetActive(true);
+            MostrarPagina(paginaPortal);
             int dia = estado != null ? estado.dia : 1;
             portalData.text = RoteiroDias.NomeDia(dia).ToLowerInvariant() + "  ·  edição das " + (estado != null ? estado.Hora : "09:00");
             portalManchete.text = "<b>" + RoteiroDias.Manchete(dia) + "</b>";
@@ -707,9 +373,7 @@ namespace AIBox
 
         void MostrarDesligados()
         {
-            paginaGenerica.SetActive(false);
-            paginaPortal.SetActive(false);
-            paginaForum.SetActive(true);
+            MostrarPagina(paginaForum);
             Color cartao = UIKit.Cor("1b1e22"), claro = UIKit.Cor("e6e6e6");
             UIKit.LimparFilhos(feedForum);
             foreach (var post in RoteiroPanteao.Posts(estado))
@@ -736,49 +400,12 @@ namespace AIBox
         }
 
         // =====================================================================
-        // Pastas
-        // =====================================================================
-        void MontarJanelaPastas()
-        {
-            NovaJanela(raizTela, App.Pastas, "Pastas", 200f, 80f, 640f, 400f, false, out var c);
-            var lateral = UIKit.Painel(c, "Lateral", corLateral);
-            UIKit.Posicionar(lateral, 0f, 0f, 170f, 359f);
-            fundosPastas.Clear();
-            var nomes = RoteiroPanteao.Pastas;
-            for (int i = 0; i < nomes.Length; i++)
-            {
-                string nome = nomes[i];
-                var b = UIKit.Botao(lateral, fonte, nome, () => AbrirPasta(nome), corLateral, corTexto, 14);
-                UIKit.Posicionar((RectTransform)b.transform, 6f, 8f + i * 36f, 158f, 32f);
-                b.GetComponentInChildren<Text>().alignment = TextAnchor.MiddleLeft;
-                fundosPastas[nome] = b.GetComponent<Image>();
-            }
-            pastasTitulo = UIKit.Texto(c, fonte, "", 18, corTexto, TextAnchor.UpperLeft);
-            UIKit.Posicionar(pastasTitulo.rectTransform, 190f, 14f, 430f, 26f);
-            pastasArquivos = UIKit.Texto(c, fonte, "", 15, corTexto, TextAnchor.UpperLeft);
-            pastasArquivos.lineSpacing = 1.4f;
-            UIKit.Posicionar(pastasArquivos.rectTransform, 190f, 50f, 430f, 300f);
-        }
-
-        void AbrirPasta(string nome)
-        {
-            if (nome == "Pedido Já") { AbrirCelular(); return; }
-            AbrirApp(App.Pastas, false);
-            foreach (var kv in fundosPastas) kv.Value.color = kv.Key == nome ? corPrincipal : corLateral;
-            pastasTitulo.text = "<b>" + nome + "</b>";
-            var arquivos = RoteiroPanteao.ArquivosDaPasta(nome);
-            pastasArquivos.text = nome == "nao_abrir"
-                ? "<color=#7e8087>" + arquivos[0] + "</color>"
-                : "<color=#64baff>■</color>  " + string.Join("\n<color=#64baff>■</color>  ", arquivos);
-        }
-
-        // =====================================================================
         // Pedido Já: o app abre no celular. Até o celular 3D existir, ele aparece como um aparelho
         // desenhado por cima da área de trabalho (provisório).
         // =====================================================================
         void MontarCelular()
         {
-            var corpo = UIKit.Painel(raizTela, "Janela_Celular", UIKit.Cor("1c1c1e"));
+            var corpo = UIKit.Painel(camadaSobre, "Janela_Celular", UIKit.Cor("1c1c1e"));
             UIKit.Posicionar(corpo, 384f, 40f, 272f, 508f);
             UIKit.Arredondar(corpo, 24);
             UIKit.SombraDura(corpo);
@@ -802,7 +429,7 @@ namespace AIBox
             var guardar = UIKit.Botao(tela, fonte, "Guardar o celular", () => FecharApp(App.Celular), UIKit.Cor("eef0f3"), corTexto, 14);
             UIKit.Posicionar((RectTransform)guardar.transform, 10f, 440f, 232f, 32f);
             UIKit.Arredondar(guardar, 6);
-            janelas[App.Celular] = corpo.gameObject;
+            celular = corpo.gameObject;
             corpo.gameObject.SetActive(false);
         }
 
@@ -827,70 +454,6 @@ namespace AIBox
             rolagemCelular.verticalNormalizedPosition = 1f;
         }
 
-        // =====================================================================
-        // Janelas
-        // =====================================================================
-        void AbrirApp(App app) => AbrirApp(app, true);
-
-        void AbrirApp(App app, bool preparar)
-        {
-            appAtual = app;
-            foreach (var kv in janelas) if (kv.Value != null) kv.Value.SetActive(kv.Key == app);
-            if (!preparar) return;
-            switch (app)
-            {
-                case App.PomboMail: MostrarPastaEmail(pastaEmail); break;
-                case App.Navegador: if (enderecoSite != null) AbrirSite(site, false); break;
-                case App.Pastas: AbrirPasta("Trabalho"); break;
-                case App.Celular: AbrirCelular(); break;
-                case App.Concord:
-                    if (TelaAtual() == 3 && aba == 0) { naoLidas = 0; AtualizarAbas(); }
-                    break;
-            }
-        }
-
-        void FecharApp(App app)
-        {
-            // Em chamada, o Concord não fecha (a daily não espera).
-            if (app == App.Concord && estado != null && estado.chamadaEmAndamento) return;
-            if (janelas.TryGetValue(app, out var j) && j != null) j.SetActive(false);
-            if (appAtual == app) appAtual = App.Nenhum;
-        }
-
-        /// <summary>Chamado pelo AtualizarTela: a chamada abre o Concord; o toque mostra a notificação.</summary>
-        void AtualizarTelaPanteao(int t)
-        {
-            if (janelas.Count == 0) return;
-            if (t == 2 && appAtual != App.Concord) AbrirApp(App.Concord, false);
-            if (!tocando) notificacaoDispensada = false;
-        }
-
-        /// <summary>A cada quadro: relógio, data, badges, widget do ar (quando o dia muda) e notificação.</summary>
-        void AtualizarPanteao()
-        {
-            if (relogioGrande == null || estado == null) return;
-            string dia = RoteiroDias.NomeDia(estado.dia).ToLowerInvariant();
-            textoRelogio.text = dia + "  ·  " + estado.Hora;
-            relogioGrande.text = estado.Hora;
-            dataGrande.text = dia + "  ·  sprint 14, dia " + estado.dia;
-            if (diaDoAr != estado.dia)
-            {
-                diaDoAr = estado.dia;
-                AtualizarAr(estado.dia);
-            }
-            int emails = EmailsNaoLidos();
-            badgePombo.SetActive(emails > 0);
-            textoBadgePombo.text = emails.ToString();
-            badgeConcord.SetActive(naoLidas > 0);
-            textoBadgeConcord.text = naoLidas > 9 ? "9+" : naoLidas.ToString();
-            bool mostrar = tocando && !notificacaoDispensada && appAtual != App.Concord;
-            if (notificacao.activeSelf != mostrar)
-            {
-                notificacao.SetActive(mostrar);
-                if (mostrar && estado != null)
-                    textoNotificacao.text = "<b>" + RoteiroChamadas.DoDia(estado, estado.dia).quem + "</b> está chamando";
-            }
-        }
     }
 }
 

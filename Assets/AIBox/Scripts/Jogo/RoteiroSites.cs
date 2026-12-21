@@ -11,8 +11,8 @@ namespace AIBox
     {
         /// <summary>Abas fixas do Kez(i)avana. O Pedido Já (índice SiteDelivery) não é aba: abre no celular.</summary>
         public static string[] Favoritos => new[] { "Portal Agora", "desligados.net", "NEON DUELO", "DogHub", "LigadIn" };
-        public static string[] Enderecos => new[] { "agora.com.br", "desligados.net/d/todas", "neonduelo.gg/ranking", "doghub.com/eu", "ligadin.com/feed", "pedidoja.com.br" };
-        public const int SitePortal = 0, SiteForum = 1, SiteRanking = 2, SiteDogHub = 3, SiteLigadIn = 4, SiteDelivery = 5;
+        public static string[] Enderecos => new[] { "agora.com.br", "desligados.net/d/todas", "neonduelo.gg/ranking", "doghub.com/eu", "ligadin.com/feed", "pedidoja.com.br", "pombomail.com/entrada" };
+        public const int SitePortal = 0, SiteForum = 1, SiteRanking = 2, SiteDogHub = 3, SiteLigadIn = 4, SiteDelivery = 5, SitePombo = 6;
 
         public static string Pagina(EstadoJogo e, int site, List<(string rotulo, Action acao)> acoes)
         {

@@ -104,9 +104,15 @@ namespace AIBox
             if (n.Contains(" marina ")) quem = Marina;
             else if (n.Contains(" diego ")) quem = Diego;
             else if (n.Contains(" rogerio ")) quem = Rogerio;
+            else if (Tem(n, " vpn ", " 3h03 ")) quem = Diego; // quem sabe da VPN é o Diego
             else quem = (indice % 3) switch { 0 => Marina, 1 => Diego, _ => Rogerio };
 
             if (noite && quem != Diego) return M(Sistema, quem + " está offline.", CorSistema);
+
+            // A anotação do notebook ("perguntar pro Diego se a VPN cai às 3h03") tem resposta de verdade.
+            if (quem == Diego && Tem(n, " vpn ", " 3h03 ", " 3 03 ", " 303 "))
+                return M(Diego, "cai sim, todo dia às 3h03. é a janela de manutenção: a VPN reinicia e o log de acesso fica uns 2 minutos parado. " +
+                                "descobri sem querer. não espalha, o Rogério acha que ninguém percebe", RoteiroChamadas.CorDiego);
 
             if (quem == Marina)
             {

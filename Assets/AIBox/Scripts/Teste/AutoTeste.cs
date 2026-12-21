@@ -237,6 +237,13 @@ namespace AIBox
             yield return Clicar("Pastas");
             yield return Esperar(0.4f);
             yield return Foto("02_pastas");
+            var nb = FindAnyObjectByType<NotebookTrabalho>();
+            nb.AbrirCaminho("Chamados/anotacoes.txt");
+            yield return Esperar(0.4f);
+            yield return Foto("02b_bloco_de_notas");
+            nb.AbrirCaminho("nao_abrir");
+            yield return Esperar(0.4f);
+            yield return Foto("02c_pasta_com_senha");
             yield return Clicar("PomboMail");
             yield return Esperar(0.4f);
             yield return Foto("03_pombomail");
@@ -247,12 +254,41 @@ namespace AIBox
             yield return Clicar("desligados.net");
             yield return Esperar(0.4f);
             yield return Foto("05_desligados");
+            nb.Navegar("alulugle.com", false);
+            yield return Esperar(0.4f);
+            yield return Foto("05b_alulugle");
+            nb.Navegar("chuva acida", false);
+            yield return Esperar(0.4f);
+            yield return Foto("05c_busca");
+            nb.Navegar("climaselva.com", false);
+            yield return Esperar(0.4f);
+            yield return Foto("05d_clima");
+            nb.Navegar("anc.gov.br/denuncia", false);
+            yield return Esperar(0.4f);
+            yield return Foto("05e_404");
             yield return Clicar("Pedido Já");
             yield return Esperar(0.4f);
             yield return Foto("06_celular_pedido_ja");
             yield return Clicar("Guardar o celular");
             yield return Esperar(0.4f);
-            yield return Foto("07_area_de_trabalho");
+            yield return Foto("07_janelas_abertas");
+            // Maximiza o navegador (botão □ da barra de título), fotografa e restaura.
+            Button maximizar = null;
+            foreach (var bt in FindObjectsByType<Button>())
+                if (bt.name == "Botao_Maximizar" && bt.transform.parent != null && bt.transform.parent.parent != null &&
+                    bt.transform.parent.parent.name == "Janela_Navegador") maximizar = bt;
+            if (maximizar == null) { Escrever("!! botão maximizar do navegador não encontrado"); erros++; }
+            else
+            {
+                maximizar.onClick.Invoke();
+                yield return Esperar(0.4f);
+                yield return Foto("07b_navegador_maximizado");
+                maximizar.onClick.Invoke();
+            }
+            yield return Clicar("Iniciar");
+            yield return Esperar(0.3f);
+            yield return Foto("07c_menu_iniciar");
+            yield return Clicar("Iniciar");
             yield return IrPara(9 * 60 + 1);
             yield return Esperar(0.8f);
             yield return Foto("08_notificacao_daily");

@@ -905,14 +905,15 @@ namespace AIBox
         {
             site = qual;
             if (cobrarTempo && estado != null) estado.AvancarTempo(5f, true);
-            enderecoSite.text = "https://" + RoteiroSites.Enderecos[qual];
+            DefinirEndereco(RoteiroSites.Enderecos[qual]);
             MarcarAbaSite(qual);
             if (qual == RoteiroSites.SitePortal) { MostrarPortal(); return; }
             if (qual == RoteiroSites.SiteForum) { MostrarDesligados(); return; }
+            if (qual == RoteiroSites.SitePombo) { MostrarPomboMail(); return; }
             MostrarSiteGenerico();
             acoesDoSite.Clear();
             string texto = RoteiroSites.Pagina(estado, qual, acoesDoSite);
-            enderecoSite.text = "https://" + RoteiroSites.Enderecos[qual];
+            DefinirEndereco(RoteiroSites.Enderecos[qual]);
             UIKit.LimparFilhos(conteudoSite);
             UIKit.Linha(conteudoSite, fonte, UIKit.Legivel(texto), 16, corTexto);
             UIKit.LimparFilhos(acoesSite);
