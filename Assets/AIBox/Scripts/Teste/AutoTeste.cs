@@ -59,6 +59,7 @@ namespace AIBox
                 "D" => CenarioD(),
                 "E" => CenarioE(),
                 "M" => CenarioMenu(),
+                "N" => CenarioNotebook(),
                 _ => CenarioA(),
             };
             float limite = Time.realtimeSinceStartup + 900f;
@@ -221,6 +222,81 @@ namespace AIBox
             Verificar(e.telaTexto != null && e.telaTexto.Aberta, "a abertura apareceu depois do menu");
         }
 
+        /// <summary>Só fotos do notebook (SO Panteão), de perto: área de trabalho, apps, sites, celular e a notificação da daily.</summary>
+        IEnumerator CenarioNotebook()
+        {
+            yield return ComecarPeloMenu();
+            yield return PularTexto();
+            yield return Esperar(1.5f);
+            yield return IrPara(8 * 60 + 40);
+            yield return AbrirNotebook();
+            var mesa = FindAnyObjectByType<MesaTrabalho>();
+            if (mesa != null) mesa.IrPara(mesa.vistaNotebook);
+            yield return Esperar(1.4f);
+            yield return Foto("01_concord_antes_da_daily");
+            yield return Clicar("Pastas");
+            yield return Esperar(0.4f);
+            yield return Foto("02_pastas");
+            var nb = FindAnyObjectByType<NotebookTrabalho>();
+            nb.AbrirCaminho("Chamados/anotacoes.txt");
+            yield return Esperar(0.4f);
+            yield return Foto("02b_bloco_de_notas");
+            nb.AbrirCaminho("nao_abrir");
+            yield return Esperar(0.4f);
+            yield return Foto("02c_pasta_com_senha");
+            yield return Clicar("PomboMail");
+            yield return Esperar(0.4f);
+            yield return Foto("03_pombomail");
+            yield return Clicar("Kez(i)avana");
+            yield return Clicar("Portal Agora");
+            yield return Esperar(0.4f);
+            yield return Foto("04_portal_agora");
+            yield return Clicar("desligados.net");
+            yield return Esperar(0.4f);
+            yield return Foto("05_desligados");
+            nb.Navegar("alulugle.com", false);
+            yield return Esperar(0.4f);
+            yield return Foto("05b_alulugle");
+            nb.Navegar("chuva acida", false);
+            yield return Esperar(0.4f);
+            yield return Foto("05c_busca");
+            nb.Navegar("climaselva.com", false);
+            yield return Esperar(0.4f);
+            yield return Foto("05d_clima");
+            nb.Navegar("anc.gov.br/denuncia", false);
+            yield return Esperar(0.4f);
+            yield return Foto("05e_404");
+            yield return Clicar("Pedido Já");
+            yield return Esperar(0.4f);
+            yield return Foto("06_celular_pedido_ja");
+            yield return Clicar("Guardar o celular");
+            yield return Esperar(0.4f);
+            yield return Foto("07_janelas_abertas");
+            // Maximiza o navegador (botão □ da barra de título), fotografa e restaura.
+            Button maximizar = null;
+            foreach (var bt in FindObjectsByType<Button>())
+                if (bt.name == "Botao_Maximizar" && bt.transform.parent != null && bt.transform.parent.parent != null &&
+                    bt.transform.parent.parent.name == "Janela_Navegador") maximizar = bt;
+            if (maximizar == null) { Escrever("!! botão maximizar do navegador não encontrado"); erros++; }
+            else
+            {
+                maximizar.onClick.Invoke();
+                yield return Esperar(0.4f);
+                yield return Foto("07b_navegador_maximizado");
+                maximizar.onClick.Invoke();
+            }
+            yield return Clicar("Iniciar");
+            yield return Esperar(0.3f);
+            yield return Foto("07c_menu_iniciar");
+            yield return Clicar("Iniciar");
+            yield return IrPara(9 * 60 + 1);
+            yield return Esperar(0.8f);
+            yield return Foto("08_notificacao_daily");
+            if (mesa != null) mesa.IrPara(mesa.pontoVista);
+            yield return Esperar(1.2f);
+            yield return Foto("09_mesa_visao_geral");
+        }
+
         IEnumerator CenarioB()
         {
             yield return EsperarMenuCRT(true);
@@ -290,7 +366,7 @@ namespace AIBox
                 if (dia < 3) yield return Dormir("d" + dia);
             }
             yield return AbrirNotebook();
-            yield return Clicar("Navegador");
+            yield return Clicar("Kez(i)avana");
             yield return Clicar("NEON DUELO");
             yield return Esperar(1f);
             yield return Foto("ranking_mestre");
@@ -818,16 +894,24 @@ namespace AIBox
         IEnumerator TourNavegador(string prefixo)
         {
             yield return AbrirNotebook();
-            yield return Clicar("Navegador");
-            string[] sites = { "Portal Agora", "desligados.net", "NEON DUELO", "PedeJá" };
+            yield return Clicar("PomboMail");
+            yield return Esperar(0.6f);
+            yield return Foto(prefixo + "_email");
+            yield return Clicar("Kez(i)avana");
+            string[] sites = { "Portal Agora", "desligados.net", "NEON DUELO", "DogHub", "LigadIn" };
             for (int i = 0; i < sites.Length; i++)
             {
                 yield return Clicar(sites[i]);
                 yield return Esperar(0.6f);
                 yield return Foto(prefixo + "_site_" + i);
             }
+            yield return Clicar("Pedido Já");
+            yield return Esperar(0.6f);
+            yield return Foto(prefixo + "_celular");
             yield return Clicar("Pedir a marmita");
             Verificar(e.comidaACaminho, "delivery pedido");
+            yield return Clicar("Guardar o celular");
+            yield return Clicar("Concord");
             Sair();
         }
 

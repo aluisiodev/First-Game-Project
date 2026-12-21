@@ -87,10 +87,12 @@ namespace AIBox
             Vector2 pos = mouse.position.ReadValue();
             float rolar = mouse.scroll.ReadValue().y;
             bool alternar = mouse.rightButton.wasPressedThisFrame;
+            bool perto = vistaAtual != pontoVista;
+            // Com o notebook aproximado, o botão direito sobre a tela é do SO (menu da área de trabalho).
+            if (alternar && perto && vistaAtual == vistaNotebook && notebook != null && notebook.UsaBotaoDireito(pos)) alternar = false;
             if (rolar == 0f && !alternar) return;
             if (rolar != 0f && SobreAreaRolavel(pos)) return; // a roda rola o chat / o código
 
-            bool perto = vistaAtual != pontoVista;
             bool aproximar = alternar ? !perto : rolar > 0f;
             if (aproximar) IrPara(TelaSobCursor(pos));
             else IrPara(pontoVista);
