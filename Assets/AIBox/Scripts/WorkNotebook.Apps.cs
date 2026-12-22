@@ -307,7 +307,7 @@ namespace AIBox
         {
             ShowPage(portalPage);
             int day = state != null ? state.day : 1;
-            portalDate.text = DayScript.DayName(day).ToLowerInvariant() + "  ·  edição das " + (state != null ? state.Clock : "09:00");
+            portalDate.text = DayScript.DayNameInText(day) + "  ·  edição das " + (state != null ? state.Clock : "09:00");
             portalHeadline.text = "<b>" + DayScript.Headline(day) + "</b>";
             portalCaption.text = PantheonScript.Caption(day);
             // The body reuses the news page (without its first 4 lines: logo, date, blank line and headline).

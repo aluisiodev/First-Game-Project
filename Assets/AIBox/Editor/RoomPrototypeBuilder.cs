@@ -97,7 +97,7 @@ namespace AIBox.EditorTools
             Box("Handle", door.transform, new Vector3(-0.38f, 0f, 0.8f), new Vector3(0.06f, 0.02f, 1.5f), mMetal);
             Box("Handle_Outside", door.transform, new Vector3(-0.38f, 0f, -0.8f), new Vector3(0.06f, 0.02f, 1.5f), mMetal);
             var bedroomDoor = doorHinge.gameObject.AddComponent<InteractiveDoor>();
-            bedroomDoor.displayName = "Porta do quarto";
+            bedroomDoor.displayName = "House/object.bedroom_door";
             bedroomDoor.hinge = doorHinge;
             bedroomDoor.openAngle = 90f;
             bedroomDoor.open = true;
@@ -123,14 +123,14 @@ namespace AIBox.EditorTools
             var trigger = windowAim.AddComponent<BoxCollider>();
             trigger.size = new Vector3(0.1f, 1.1f, 1.2f);
             trigger.isTrigger = true;
-            var windowObject = HouseItem(windowAim, HouseObjectType.Window, "Janela (22º andar: a cidade lá embaixo)");
+            var windowObject = HouseItem(windowAim, HouseObjectType.Window, "House/object.bedroom_window");
             // Cigarette pack and ashtray on the sill: he smokes at the window.
             var cigarettePack = Box("Cigarette_Pack", window, new Vector3(2.42f, 0.965f, 0.36f), new Vector3(0.055f, 0.085f, 0.022f), mWhite);
             cigarettePack.transform.localEulerAngles = new Vector3(0f, 25f, 0f);
             Box("Pack_Stripe", cigarettePack.transform, new Vector3(0f, 0.3f, 0f), new Vector3(1.04f, 0.4f, 1.04f), Mat("Red_Pack", new Color(0.55f, 0.08f, 0.06f), 0.3f));
             Cylinder("Ashtray", window, new Vector3(2.42f, 0.94f, 0.52f), 0.05f, 0.012f, mMetal);
             Box("Cigarette_Butt", window, new Vector3(2.43f, 0.95f, 0.53f), new Vector3(0.035f, 0.008f, 0.008f), mMug);
-            var cigaretteObject = HouseItem(cigarettePack, HouseObjectType.Cigarette, "Maço de cigarro");
+            var cigaretteObject = HouseItem(cigarettePack, HouseObjectType.Cigarette, "House/object.cigarettes");
 
             // Baseboards
             Box("Baseboard_North", bedroom, new Vector3(0f, 0.04f, 1.995f), new Vector3(5f, 0.08f, 0.02f), mBaseboard);
@@ -158,7 +158,7 @@ namespace AIBox.EditorTools
             Box("Lid", hinge, new Vector3(0f, 0.115f, 0.006f), new Vector3(0.34f, 0.23f, 0.012f), mNotebookGray);
             var notebookScreen = Monitor("Screen", hinge, new Vector3(0f, 0.117f, -0.0005f), new Vector2(0.31f, 0.185f), mNotebookScreen); // same aspect ratio as the app (1040x620)
             var interactiveNotebook = notebook.gameObject.AddComponent<WorkNotebook>();
-            interactiveNotebook.displayName = "Notebook do trabalho (conectado à internet)";
+            interactiveNotebook.displayName = "House/object.notebook";
             // (without the desk) the camera faces the screen straight on
             interactiveNotebook.viewPoint = ViewPoint("View_Notebook", notebook,
                 notebookScreen.transform.position - notebookScreen.transform.forward * 0.35f + Vector3.up * 0.05f, notebookScreen.transform.position);
@@ -170,7 +170,7 @@ namespace AIBox.EditorTools
             var routerLeds = new Renderer[4];
             for (int i = 0; i < 4; i++)
                 routerLeds[i] = Box("LED_" + i, router.transform, new Vector3(-0.3f + i * 0.2f, 0f, -0.51f), new Vector3(0.06f, 0.2f, 0.02f), mGreenLed).GetComponent<Renderer>();
-            var routerObject = HouseItem(router, HouseObjectType.Router, "Roteador (internet)");
+            var routerObject = HouseItem(router, HouseObjectType.Router, "House/object.router");
 
             // The AI's PC (offline): CRT monitor, separate keyboard and mouse, case
             var lumeComputer = Group("AI_PC", desk);
@@ -191,7 +191,7 @@ namespace AIBox.EditorTools
             Box("Webcam", lumeComputer, new Vector3(0.78f, 1.205f, 1.53f), new Vector3(0.07f, 0.05f, 0.05f), mBlack);
             var webcamLed = Box("LED_Webcam", lumeComputer, new Vector3(0.80f, 1.205f, 1.5035f), new Vector3(0.01f, 0.01f, 0.003f), mWebcamLed);
             var pcComponent = lumeComputer.gameObject.AddComponent<LumeComputer>();
-            pcComponent.displayName = "PC velho (a IA)";
+            pcComponent.displayName = "House/object.lume_pc";
             pcComponent.screen = aiScreen.GetComponent<Renderer>();
             pcComponent.onTexture = LoadPixelTexture(TexturesFolder + "/ai_screen_terminal.png");
             pcComponent.caseLed = caseLed.GetComponent<Renderer>();
@@ -219,7 +219,7 @@ namespace AIBox.EditorTools
             // The lamp's light starts inside the shade: shade and bulb must not cast its shadow.
             lampshade.GetComponent<Renderer>().shadowCastingMode = ShadowCastingMode.Off;
             lightBulb.GetComponent<Renderer>().shadowCastingMode = ShadowCastingMode.Off;
-            Label(lamp.gameObject, "Luminária");
+            Label(lamp.gameObject, "House/object.lamp");
 
             // Papers scattered on the desk and sticky notes on the wall next to the CRT
             var mPaper1 = PhotoMat("Paper_1", TexturesFolder + "/Posters/paper_1.png", new Color(0.9f, 0.89f, 0.84f));
@@ -230,7 +230,7 @@ namespace AIBox.EditorTools
             Paper("Paper_B", papers, new Vector3(-0.04f, 0.7612f, 1.58f), -21f, mPaper2);
             Paper("Paper_C", papers, new Vector3(-0.28f, 0.7619f, 1.5f), 4f, mPaper2);
             Paper("Paper_D", papers, new Vector3(-0.27f, 0.7626f, 1.49f), -7f, mPaper1);
-            Label(papers.gameObject, "Papéis do trabalho");
+            Label(papers.gameObject, "House/object.papers");
             Monitor("Postit_1", desk, new Vector3(1.08f, 1.2f, 1.992f), new Vector2(0.075f, 0.075f), mPostit).transform.localEulerAngles = new Vector3(0f, 0f, 6f);
             Monitor("Postit_2", desk, new Vector3(1.17f, 1.13f, 1.992f), new Vector2(0.075f, 0.075f), mPostit).transform.localEulerAngles = new Vector3(0f, 0f, -9f);
             Monitor("Postit_3", desk, new Vector3(1.1f, 1.04f, 1.992f), new Vector2(0.075f, 0.075f), mPostit).transform.localEulerAngles = new Vector3(0f, 0f, 3f);
@@ -244,7 +244,7 @@ namespace AIBox.EditorTools
             Box("Seat", chair, new Vector3(0f, 0.48f, 0f), new Vector3(0.46f, 0.07f, 0.46f), mBlack);
             Box("Backrest", chair, new Vector3(0f, 0.8f, -0.22f), new Vector3(0.44f, 0.55f, 0.06f), mBlack);
             var deskComponent = chair.gameObject.AddComponent<WorkDesk>();
-            deskComponent.displayName = "Cadeira da mesa de trabalho";
+            deskComponent.displayName = "House/object.desk_chair";
             // Sitting: both screens in full (notebook on the left, CRT on the right). Up close: one screen fills the view.
             Transform notebookGlass = notebookScreen.transform, aiGlass = aiScreen.transform;
             Vector3 screensMiddle = (notebookGlass.position + aiGlass.position) * 0.5f;
@@ -273,9 +273,9 @@ namespace AIBox.EditorTools
             Box("Mattress", bed, new Vector3(-1.98f, 0.39f, 0.97f), new Vector3(0.94f, 0.18f, 1.9f), mMattress);
             Box("Pillow", bed, new Vector3(-1.98f, 0.53f, 1.72f), new Vector3(0.6f, 0.1f, 0.32f), mPillow);
             Box("Blanket", bed, new Vector3(-1.98f, 0.49f, 0.62f), new Vector3(0.97f, 0.05f, 1.15f), mBlanket);
-            var bedObject = HouseItem(bed.gameObject, HouseObjectType.Bed, "Cama");
+            var bedObject = HouseItem(bed.gameObject, HouseObjectType.Bed, "House/object.bed");
             var created = Box("Nightstand", bed, new Vector3(-1.22f, 0.25f, 1.78f), new Vector3(0.4f, 0.5f, 0.4f), mWood);
-            Label(created, "Criado-mudo");
+            Label(created, "House/object.nightstand");
 
             // ---------- 3D printer table (southwest corner) ----------
             var printerTable = Group("Printer3D_Table");
@@ -297,7 +297,7 @@ namespace AIBox.EditorTools
             var oldPart = Box("Printed_Part", printer, new Vector3(0f, 0.15f, 0f), new Vector3(0.06f, 0.05f, 0.06f), mFilament);
             var printerPanel = Box("Panel", printer, new Vector3(0.12f, 0.04f, -0.215f), new Vector3(0.1f, 0.04f, 0.01f), mGreenLed);
             var printerComponent = printer.gameObject.AddComponent<Printer3D>();
-            printerComponent.displayName = "Impressora 3D";
+            printerComponent.displayName = "House/object.printer";
             printerComponent.printHead = printHead.transform;
             var deskPoint = new GameObject("Desk_Point").transform;
             deskPoint.SetParent(printer, false);
@@ -310,19 +310,19 @@ namespace AIBox.EditorTools
             printerComponent.panel = printerPanel.GetComponent<Renderer>();
             var spool = Cylinder("Filament_Spool", printerTable, new Vector3(-1.62f, 0.86f, -1.65f), 0.1f, 0.06f, mFilament);
             spool.transform.localEulerAngles = new Vector3(0f, 0f, 90f);
-            Label(spool, "Filamento");
+            Label(spool, "House/object.filament");
 
             // ---------- TV and game console corner (southeast corner) ----------
             var tvCorner = Group("TV_Corner");
             var rack = Box("Rack", tvCorner, new Vector3(1.35f, 0.225f, -1.78f), new Vector3(1.2f, 0.45f, 0.4f), mWood);
-            Label(rack, "Rack");
+            Label(rack, "House/object.tv_stand");
             var tv = Group("CRT_TV", tvCorner);
             tv.localPosition = new Vector3(1.25f, 0.45f, -1.76f);
             Box("Body", tv, new Vector3(0f, 0.24f, 0f), new Vector3(0.6f, 0.48f, 0.42f), mBlack);
             Box("Back", tv, new Vector3(0f, 0.23f, -0.16f), new Vector3(0.44f, 0.36f, 0.12f), mBlack);
             var tvScreen = Monitor("Screen", tv, new Vector3(0f, 0.26f, 0.2105f), new Vector2(0.46f, 0.34f), mTVScreen, 180f);
             var interactiveTV = tv.gameObject.AddComponent<InteractiveTV>();
-            interactiveTV.displayName = "TV";
+            interactiveTV.displayName = "House/object.tv";
             interactiveTV.screen = tvScreen.GetComponent<Renderer>();
             // as if sitting on the beanbag
             interactiveTV.viewPoint = ViewPoint("View_TV", tv, new Vector3(1.25f, 0.98f, -0.72f), new Vector3(1.25f, 0.71f, -1.55f));
@@ -332,7 +332,7 @@ namespace AIBox.EditorTools
                 LoadPixelTexture(TexturesFolder + "/tv_screen_warning.png"),
                 null, // static
             };
-            interactiveTV.channelNames = new[] { "JORNAL 24H", "REDE PÚBLICA", "" };
+            interactiveTV.channelNames = new[] { "House/tv.news", "House/tv.public", "" };
             interactiveTV.newsByDay = new Texture[]
             {
                 LoadPixelTexture(TexturesFolder + "/News/news_day1.png"),
@@ -345,15 +345,15 @@ namespace AIBox.EditorTools
             Box("LED", videoGame, new Vector3(0.11f, 0.04f, 0.111f), new Vector3(0.015f, 0.01f, 0.004f), mRedLed);
             Box("Controller_1", videoGame, new Vector3(-0.05f, 0.015f, 0.17f), new Vector3(0.14f, 0.03f, 0.08f), mBlack);
             var videoGameComponent = videoGame.gameObject.AddComponent<VideoGame>();
-            videoGameComponent.displayName = "Videogame";
+            videoGameComponent.displayName = "House/object.console";
             videoGameComponent.tv = interactiveTV;
             Box("Rug", tvCorner, new Vector3(1.35f, 0.005f, -0.75f), new Vector3(1.6f, 0.01f, 1.2f), mRug);
             var beanbag = Sphere("Beanbag", tvCorner, new Vector3(1.35f, 0.2f, -0.45f), new Vector3(0.75f, 0.42f, 0.75f), mBeanbag);
-            Label(beanbag, "Puff");
+            Label(beanbag, "House/object.beanbag");
             var controller2 = Box("Controller_2", tvCorner, new Vector3(1.0f, 0.025f, -0.7f), new Vector3(0.14f, 0.03f, 0.08f), mBlack);
             controller2.transform.localEulerAngles = new Vector3(0f, 25f, 0f);
             var controllerComponent = controller2.AddComponent<VideoGame>();
-            controllerComponent.displayName = "Controle do videogame";
+            controllerComponent.displayName = "House/object.controller";
             controllerComponent.redirectTo = videoGameComponent;
 
             // ---------- City outside (concrete jungle) ----------
@@ -448,7 +448,7 @@ namespace AIBox.EditorTools
             var trigger2 = windowAim2.AddComponent<BoxCollider>();
             trigger2.size = new Vector3(0.1f, 1.1f, 1.0f);
             trigger2.isTrigger = true;
-            houseObjects.Add(HouseItem(windowAim2, HouseObjectType.Window, "Janela da cozinha"));
+            houseObjects.Add(HouseItem(windowAim2, HouseObjectType.Window, "House/object.kitchen_window"));
 
             // Bathroom partition (x -0.9) with a doorway (z -3.35 to -2.55)
             Box("Partition_North", home, new Vector3(-0.9f, 1.3f, -2.425f), new Vector3(0.12f, 3.0f, 0.25f), mWall);
@@ -468,20 +468,20 @@ namespace AIBox.EditorTools
             var showerTrigger = showerAim.AddComponent<BoxCollider>();
             showerTrigger.size = new Vector3(0.7f, 2.0f, 0.7f);
             showerTrigger.isTrigger = true;
-            houseObjects.Add(HouseItem(showerAim, HouseObjectType.Shower, "Chuveiro"));
+            houseObjects.Add(HouseItem(showerAim, HouseObjectType.Shower, "House/object.shower"));
             var sink = Box("Bathroom_Sink", bathroom, new Vector3(-1.45f, 0.84f, -4.12f), new Vector3(0.5f, 0.12f, 0.38f), mWhite);
             Box("Sink_Pedestal", bathroom, new Vector3(-1.45f, 0.4f, -4.2f), new Vector3(0.16f, 0.78f, 0.16f), mWhite);
             Box("Faucet", bathroom, new Vector3(-1.45f, 0.95f, -4.26f), new Vector3(0.03f, 0.1f, 0.06f), mSteel);
-            houseObjects.Add(HouseItem(sink, HouseObjectType.Sink, "Pia do banheiro"));
+            houseObjects.Add(HouseItem(sink, HouseObjectType.Sink, "House/object.bathroom_sink"));
             var mirror = Box("Mirror", bathroom, new Vector3(-1.45f, 1.55f, -4.33f), new Vector3(0.45f, 0.6f, 0.02f), mMirror);
-            houseObjects.Add(HouseItem(mirror, HouseObjectType.Mirror, "Espelho"));
+            houseObjects.Add(HouseItem(mirror, HouseObjectType.Mirror, "House/object.mirror"));
             var smallCabinet = Box("Medicine_Cabinet", bathroom, new Vector3(-2.0f, 1.5f, -4.27f), new Vector3(0.36f, 0.46f, 0.12f), mWhite);
             Box("Cross", smallCabinet.transform, new Vector3(0f, 0f, 0.55f), new Vector3(0.3f, 0.08f, 0.1f), mRedLed);
             Box("Cross_V", smallCabinet.transform, new Vector3(0f, 0f, 0.55f), new Vector3(0.08f, 0.24f, 0.1f), mRedLed);
-            houseObjects.Add(HouseItem(smallCabinet, HouseObjectType.Medicine, "Armarinho (remédio da paranoia)"));
+            houseObjects.Add(HouseItem(smallCabinet, HouseObjectType.Medicine, "House/object.medicine_cabinet"));
             var toilet = Box("Toilet", bathroom, new Vector3(-2.2f, 0.2f, -2.75f), new Vector3(0.38f, 0.4f, 0.5f), mWhite);
             Box("Toilet_Tank", bathroom, new Vector3(-2.42f, 0.6f, -2.75f), new Vector3(0.14f, 0.4f, 0.42f), mWhite);
-            Label(toilet, "Vaso sanitário");
+            Label(toilet, "House/object.toilet");
 
             // Kitchen
             var kitchen = Group("Kitchen", home);
@@ -489,22 +489,22 @@ namespace AIBox.EditorTools
             Box("Countertop", kitchen, new Vector3(-1.05f, 0.9f, -5.9f), new Vector3(2.74f, 0.04f, 0.64f), mSteel);
             var kitchenSink = Box("Basin", kitchen, new Vector3(-1.7f, 0.915f, -5.88f), new Vector3(0.5f, 0.02f, 0.38f), mMetal);
             Box("Kitchen_Faucet", kitchen, new Vector3(-1.7f, 1.02f, -6.12f), new Vector3(0.03f, 0.2f, 0.03f), mSteel);
-            Label(kitchenSink, "Pia da cozinha (louça de três dias)");
+            Label(kitchenSink, "House/object.kitchen_sink");
             var stove = Box("Stove", kitchen, new Vector3(0.6f, 0.45f, -5.9f), new Vector3(0.6f, 0.9f, 0.6f), mWhite);
             Box("Stovetop", kitchen, new Vector3(0.6f, 0.91f, -5.9f), new Vector3(0.58f, 0.02f, 0.58f), mBlack);
-            Label(stove, "Fogão (o gás acabou faz uma semana)");
+            Label(stove, "House/object.stove");
             var coffeeMaker = Box("Coffee_Maker", kitchen, new Vector3(-0.4f, 1.05f, -6.0f), new Vector3(0.2f, 0.26f, 0.2f), mBlack);
             Cylinder("Carafe", kitchen, new Vector3(-0.4f, 0.98f, -5.92f), 0.06f, 0.12f, mSteel);
-            houseObjects.Add(HouseItem(coffeeMaker, HouseObjectType.CoffeeMaker, "Cafeteira"));
+            houseObjects.Add(HouseItem(coffeeMaker, HouseObjectType.CoffeeMaker, "House/object.coffee_maker"));
             Cylinder("Kitchen_Mug", kitchen, new Vector3(-0.15f, 0.96f, -5.85f), 0.045f, 0.1f, mMug);
             var fridge = Box("Fridge", kitchen, new Vector3(-2.12f, 0.9f, -4.95f), new Vector3(0.66f, 1.8f, 0.66f), mWhite);
             Box("Pull_Handle", fridge.transform, new Vector3(0.52f, 0.1f, 0.3f), new Vector3(0.04f, 0.25f, 0.06f), mSteel);
             Box("Freezer_Divider", fridge.transform, new Vector3(0.51f, 0.22f, 0f), new Vector3(0.02f, 0.01f, 0.96f), mMetal);
-            houseObjects.Add(HouseItem(fridge, HouseObjectType.Fridge, "Geladeira"));
+            houseObjects.Add(HouseItem(fridge, HouseObjectType.Fridge, "House/object.fridge"));
             var kitchenTable = Group("Kitchen_Table", kitchen);
             SimpleTable(kitchenTable, new Vector3(1.4f, 0f, -4.9f), new Vector2(0.9f, 0.7f), 0.75f, mLightWood, mMetal);
             Box("Bills", kitchenTable, new Vector3(1.3f, 0.755f, -4.85f), new Vector3(0.21f, 0.004f, 0.3f), mPaper);
-            Label(kitchenTable.gameObject, "Mesa (contas e boletos)");
+            Label(kitchenTable.gameObject, "House/object.kitchen_table");
             var kitchenChair = Group("Kitchen_Chair", kitchen);
             Box("Seat", kitchenChair, new Vector3(1.4f, 0.45f, -4.3f), new Vector3(0.42f, 0.05f, 0.42f), mWood);
             Box("Backrest", kitchenChair, new Vector3(1.4f, 0.72f, -4.1f), new Vector3(0.42f, 0.5f, 0.04f), mWood);
@@ -518,7 +518,7 @@ namespace AIBox.EditorTools
             Box("Handle_Outside", apartmentHinge, new Vector3(0.05f, 1.0f, -0.8f), new Vector3(0.06f, 0.02f, 0.12f), mMetal);
             Box("Chain", apartmentHinge, new Vector3(-0.035f, 1.35f, -0.72f), new Vector3(0.01f, 0.03f, 0.18f), mSteel);
             var apartmentDoor = apartmentHinge.gameObject.AddComponent<ApartmentDoor>();
-            apartmentDoor.displayName = "Porta do apartamento (dá no corredor do prédio)";
+            apartmentDoor.displayName = "House/object.apartment_door";
             apartmentDoor.hinge = apartmentHinge;
             apartmentDoor.openAngle = 95f;
             apartmentDoor.open = false;
@@ -543,13 +543,13 @@ namespace AIBox.EditorTools
             Box("Floor_Display_22", elevator, new Vector3(5.0f, 2.32f, -2.575f), new Vector3(0.28f, 0.1f, 0.02f), mRedLed);
             Box("Call_Button", elevator, new Vector3(5.8f, 1.15f, -2.575f), new Vector3(0.07f, 0.12f, 0.02f), mSteel);
             var elevatorObject = elevator.gameObject.AddComponent<BuildingObject>();
-            elevatorObject.displayName = "Elevador  ·  22º andar (cobertura)";
-            elevatorObject.action = "Chamar o elevador";
+            elevatorObject.displayName = "House/object.elevator";
+            elevatorObject.action = "House/action.elevator";
             elevatorObject.thoughtsByDay = new[]
             {
-                "Apertei o botão. Quando a porta abriu, eu voltei pra dentro. Vinte e dois andares de gente lá embaixo.",
-                "O visor diz 22. Ninguém sobe até aqui. Melhor assim.",
-                "Desce até o térreo e encontra o quê? O Conselho na portaria?",
+                "House/thought.elevator.day1",
+                "House/thought.elevator.day2",
+                "House/thought.elevator.day3",
             };
             elevatorObject.paranoia = 2f;
 
@@ -559,13 +559,13 @@ namespace AIBox.EditorTools
             Box("Panic_Bar", stairs, new Vector3(8.95f, 1.0f, -3.375f), new Vector3(0.03f, 0.05f, 0.7f), mSteel);
             Box("Exit_Sign", stairs, new Vector3(8.97f, 2.25f, -3.375f), new Vector3(0.02f, 0.14f, 0.42f), mGreenLed);
             var stairsObject = stairs.gameObject.AddComponent<BuildingObject>();
-            stairsObject.displayName = "Escada de incêndio  ·  SAÍDA";
-            stairsObject.action = "Abrir a porta da escada";
+            stairsObject.displayName = "House/object.stairs";
+            stairsObject.action = "House/action.stairs";
             stairsObject.thoughtsByDay = new[]
             {
-                "Quatrocentos e poucos degraus até a rua. Fiquei olhando pro vão da escada até ficar tonto.",
-                "Tem um eco lá embaixo. Alguém subindo? Fechei a porta.",
-                "A escada desce. Eu não.",
+                "House/thought.stairs.day1",
+                "House/thought.stairs.day2",
+                "House/thought.stairs.day3",
             };
 
             // Neighbor's door (south wall)
@@ -574,13 +574,13 @@ namespace AIBox.EditorTools
             Box("Handle_2202", neighbor, new Vector3(7.25f, 1.0f, -4.14f), new Vector3(0.12f, 0.02f, 0.06f), mMetal);
             Box("Number_2202", neighbor, new Vector3(6.9f, 1.75f, -4.15f), new Vector3(0.2f, 0.08f, 0.01f), mSteel);
             var neighborObject = neighbor.gameObject.AddComponent<BuildingObject>();
-            neighborObject.displayName = "Apartamento 2202 (o vizinho)";
-            neighborObject.action = "Escutar na porta";
+            neighborObject.displayName = "House/object.neighbor";
+            neighborObject.action = "House/action.neighbor";
             neighborObject.thoughtsByDay = new[]
             {
-                "Silêncio. Só uma TV ligada baixinho, no mesmo canal do governo.",
-                "Ele tossiu. Ou riu. Será que ele ouve ela falando comigo?",
-                "A TV dele está no mesmo canal que a minha. Na mesma hora. No mesmo segundo.",
+                "House/thought.neighbor.day1",
+                "House/thought.neighbor.day2",
+                "House/thought.neighbor.day3",
             };
 
             var hallwayLight = NewLight("Hallway_Light", hallway, LightType.Point, new Vector3(5.9f, 2.35f, -3.375f), new Color(0.82f, 0.92f, 1f), 1.1f, 4.5f);
@@ -591,16 +591,16 @@ namespace AIBox.EditorTools
                 PhotoMat("Calendar", TexturesFolder + "/calendar.png", new Color(0.88f, 0.85f, 0.78f)));
             var calendarColumn = calendar.AddComponent<BoxCollider>();
             calendarColumn.size = new Vector3(1f, 1f, 0.05f);
-            houseObjects.Add(HouseItem(calendar, HouseObjectType.Calendar, "Calendário"));
+            houseObjects.Add(HouseItem(calendar, HouseObjectType.Calendar, "House/object.calendar"));
 
             // Posters (made by Tools/make_posters.py): one above the headboard, another to the right of the desk
             var cityPoster = Monitor("Poster_Blue_Night", bedroom, new Vector3(-1.98f, 1.56f, 1.993f), new Vector2(0.42f, 0.595f),
                 PhotoMat("Poster_City", TexturesFolder + "/Posters/poster_city.png", new Color(0.1f, 0.14f, 0.3f)));
-            Label(cityPoster, "Pôster: Noite Azul");
+            Label(cityPoster, "House/object.city_poster");
             cityPoster.AddComponent<BoxCollider>().size = new Vector3(1f, 1f, 0.05f);
             var signalPoster = Monitor("Poster_Signal", bedroom, new Vector3(1.78f, 1.6f, 1.993f), new Vector2(0.4f, 0.567f),
                 PhotoMat("Poster_Signal", TexturesFolder + "/Posters/poster_signal.png", new Color(0.3f, 0.12f, 0.3f)));
-            Label(signalPoster, "Pôster de um show que ele não foi");
+            Label(signalPoster, "House/object.signal_poster");
             signalPoster.AddComponent<BoxCollider>().size = new Vector3(1f, 1f, 0.05f);
 
             // Shelf above the desk, with books and a box
@@ -628,7 +628,7 @@ namespace AIBox.EditorTools
                 bookX += thickness + 0.002f;
             }
             Box("Cardboard_Box", shelf, new Vector3(0.42f, 1.985f, 1.88f), new Vector3(0.2f, 0.145f, 0.18f), Mat("Cardboard", new Color(0.55f, 0.42f, 0.28f), 0.1f));
-            Label(shelf.gameObject, "Prateleira");
+            Label(shelf.gameObject, "House/object.shelf");
 
             // Where the player wakes up (beside the bed)
             var wakePoint = new GameObject("Wake_Up_Point").transform;

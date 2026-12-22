@@ -118,7 +118,8 @@ namespace AIBox.EditorTools
         {
             var known = new HashSet<string>(Texts().Select(e => e.key));
             string keys = "\"((?:" + string.Join("|", LocalizationSetup.Tables) + ")/[\\w.]+)\"";
-            foreach (var file in Directory.GetFiles("Assets/AIBox/Scripts", "*.cs", SearchOption.AllDirectories))
+            // The room builder writes keys into the scene (object names, building thoughts), so the editor scripts count too.
+            foreach (var file in Directory.GetFiles("Assets/AIBox", "*.cs", SearchOption.AllDirectories))
             {
                 var lines = File.ReadAllLines(file);
                 for (int i = 0; i < lines.Length; i++)

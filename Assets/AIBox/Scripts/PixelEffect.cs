@@ -173,10 +173,10 @@ namespace AIBox
                     mode = (Mode)(((int)mode + 1) % 4);
                     Notify(mode switch
                     {
-                        Mode.PixelWithPalette => "Pixel + paleta",
-                        Mode.SoftPalette => "Pixel + paleta suave",
-                        Mode.PixelOnly => "Só pixel (sem paleta)",
-                        _ => "Efeito desligado",
+                        Mode.PixelWithPalette => Loc.T("House/effect.palette"),
+                        Mode.SoftPalette => Loc.T("House/effect.soft"),
+                        Mode.PixelOnly => Loc.T("House/effect.pixel"),
+                        _ => Loc.T("House/effect.off"),
                     });
                 }
                 if (keyboard.rightBracketKey.wasPressedThisFrame) ChangeResolution(+1);
@@ -191,7 +191,7 @@ namespace AIBox
             if (i < 0) i = 0;
             i = Mathf.Clamp(i + step, 0, availableHeights.Length - 1);
             pixelHeight = availableHeights[i];
-            Notify("Resolução: " + Mathf.RoundToInt(pixelHeight * (float)Screen.width / Screen.height) + " x " + pixelHeight);
+            Notify(Loc.T("House/effect.resolution", Mathf.RoundToInt(pixelHeight * (float)Screen.width / Screen.height), pixelHeight));
         }
 
         void Notify(string text)

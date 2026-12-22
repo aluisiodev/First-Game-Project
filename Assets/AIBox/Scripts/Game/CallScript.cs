@@ -95,7 +95,7 @@ namespace AIBox
                 O("Entendi.", null)).Entering(() =>
             {
                 e.keziaKnows = true;
-                e.Warn("conduta (falou de IA não licenciada na daily)");
+                e.Warn(Loc.T("House/notice.warning.call"));
             });
             n["reduce"] = N("Hm. Tá bom, passo o CH-2102 para a próxima sprint. Só dessa vez, tá? O Rogério está de olho nessa sprint.",
                 O("Valeu, Marina.", "end")).Entering(() => e.PostponeTicket("CH-2102"));

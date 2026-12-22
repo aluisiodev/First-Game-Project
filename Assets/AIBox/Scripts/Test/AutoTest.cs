@@ -13,7 +13,7 @@ namespace AIBox
     /// and saves screenshots + a log to Captures/test/. Only created by the editor menu "AI-Box > Automated test".
     /// Scenarios: A (normal mode, contained ending), B (DEV mode, connected ending), C (pro player), D (reported), E (breakdown),
     /// M (menu photos), N (notebook photos), P (Peep Studio and pileunderflow),
-    /// L (the chosen language is still there in the next Play: always run it twice, "L,L").
+    /// H (house texts: run it as H:en and H:pt), L (the chosen language is still there in the next Play: always run it twice, "L,L").
     /// </summary>
     public class AutoTest : MonoBehaviour
     {
@@ -80,6 +80,7 @@ namespace AIBox
                 "E" => ScenarioE(),
                 "M" => MenuScenario(),
                 "L" => LanguageScenario(),
+                "H" => HouseScenario(),
                 "N" => NotebookScenario(),
                 "P" => PeepScenario(),
                 _ => ScenarioA(),
@@ -720,7 +721,6 @@ namespace AIBox
             yield return Wait(0.4f);
         }
 
-        /// <summary>Picks NEW GAME on the CRT and waits for the menu camera to reach the player (the opening only starts after the travel).</summary>
         /// <summary>First run: chooses the other language and leaves it saved. Second run: the game has to open in it.</summary>
         IEnumerator LanguageScenario()
         {
@@ -746,6 +746,151 @@ namespace AIBox
             yield return null;
         }
 
+        /// <summary>
+        /// The house texts in one language: reads the name, the action and the hint of every object, collects the thoughts of the
+        /// three days, and takes photos of what the player sees (labels, status line, TV and console). Run it as H:en and H:pt.
+        /// </summary>
+        IEnumerator HouseScenario()
+        {
+            yield return BeginFromMenu();
+            yield return Wait(2.5f);
+            yield return Photo("01_text_screen");
+            yield return SkipText();
+            yield return Wait(1.5f);
+
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            for (int i = 0; i < 1000; i++) Loc.T("House/hud.hunger");
+            float microseconds = clock.ElapsedMilliseconds;
+            Verify(microseconds < 50f, "asking for a text is cheap (" + microseconds + " µs each)");
+
+            foreach (var o in FindObjectsByType<Interactable>())
+            {
+                Write("object: " + o.DisplayedName + "  ·  [E] " + (o.Action ?? "-") + "  ·  " + o.FocusHint);
+                CheckText(o.DisplayedName, o.name + " name");
+                CheckText(o.Action, o.name + " action");
+                CheckText(o.FocusHint, o.name + " hint");
+            }
+
+            // What the player sees when aiming.
+            foreach (var type in new[] { HouseObjectType.Fridge, HouseObjectType.Calendar, HouseObjectType.Medicine, HouseObjectType.Bed })
+                foreach (var o in FindObjectsByType<HouseObject>())
+                    if (o.type == type) { yield return PhotoAiming(o, "02_aim_" + type.ToString().ToLowerInvariant()); break; }
+            yield return PhotoAiming(FindAnyObjectByType<ApartmentDoor>(), "02_aim_apartment_door");
+            FindAnyObjectByType<ApartmentDoor>().Interact(e.player);
+            yield return Wait(0.8f);
+            foreach (var o in FindObjectsByType<BuildingObject>()) yield return PhotoAiming(o, "02_aim_" + o.name.ToLowerInvariant());
+
+            // Thoughts of the three days (the clock stays in the morning; only the day number changes).
+            for (int d = 1; d <= 3; d++)
+            {
+                e.day = d;
+                foreach (var o in FindObjectsByType<BuildingObject>()) yield return Think(o, "day " + d);
+                foreach (var o in FindObjectsByType<HouseObject>())
+                {
+                    if (o.type == HouseObjectType.Bed) continue;
+                    e.hunger = 60f; e.paranoia = d * 25f; e.medicineToday = d - 1;
+                    yield return Think(o, "day " + d);
+                    if (o.type == HouseObjectType.Calendar && d == 3) yield return Photo("03_longest_thought");
+                }
+            }
+            e.day = 1;
+            e.hunger = 60f; e.tiredness = 80f; e.paranoia = 60f;
+            yield return Wait(0.2f);
+            yield return Photo("04_status_line");
+
+            // TV: off, news, government channel, static.
+            var tv = FindAnyObjectByType<InteractiveTV>();
+            tv.Interact(e.player);
+            yield return Wait(1f);
+            for (int i = 0; i < 4; i++)
+            {
+                yield return Photo("05_tv_" + i);
+                typeof(InteractiveTV).GetMethod("Switch", PrivateMember).Invoke(tv, new object[] { 1 });
+                yield return Wait(0.3f);
+            }
+            Exit();
+            yield return Wait(0.6f);
+            ClearThoughts();
+            yield return PlayVideoGame("06_console", 1);
+            CheckText(e.CurrentThought, "promotion thought");
+            yield return Photo("07_promotion");
+            FindAnyObjectByType<WorkDesk>().Interact(e.player);
+            yield return Wait(1.2f);
+            yield return Photo("08_desk_hint");
+            Exit();
+            foreach (var text in FindObjectsByType<Text>(FindObjectsInactive.Include))
+                if (text.canvas != null && text.canvas.rootCanvas.name == "UI_Game_Console") CheckText(text.text, "console text");
+        }
+
+        IEnumerator Think(Interactable o, string when)
+        {
+            ClearThoughts();
+            o.Interact(e.player);
+            yield return null;
+            yield return null;
+            Write("thought (" + when + "): " + o.name + " -> " + (e.CurrentThought ?? "-"));
+            CheckText(e.CurrentThought, o.name + " thought, " + when);
+            Exit();
+        }
+
+        /// <summary>Thoughts wait in a queue; without this the test would read an old one.</summary>
+        void ClearThoughts()
+        {
+            var queue = typeof(GameState).GetField("thoughtQueue", PrivateMember).GetValue(e);
+            queue.GetType().GetMethod("Clear").Invoke(queue, null);
+            typeof(GameState).GetField("currentThought", PrivateMember).SetValue(e, null);
+            typeof(GameState).GetField("thoughtUntil", PrivateMember).SetValue(e, 0f);
+        }
+
+        /// <summary>A text has to be translated: no key showing up and, in English, no accented letter.</summary>
+        void CheckText(string text, string what)
+        {
+            if (string.IsNullOrEmpty(text)) return;
+            bool key = text.Contains("House/");
+            bool accent = Loc.Language == "en" && System.Text.RegularExpressions.Regex.IsMatch(text, "[À-ÖØ-öø-ÿ]");
+            if (key || accent) Verify(false, what + (key ? " shows the key: " : " is not in English: ") + text);
+        }
+
+        /// <summary>Stands the player in front of an object, looking at it, and takes a photo of the label.</summary>
+        IEnumerator PhotoAiming(Interactable o, string name)
+        {
+            if (o == null) { Verify(false, name + ": object not found"); yield break; }
+            var collider = o.GetComponentInChildren<Collider>();
+            Vector3 center = collider.bounds.center;
+            Physics.SyncTransforms();
+            var spot = new GameObject("Test_Spot").transform;
+            bool found = false;
+            foreach (float distance in new[] { 1.4f, 1.1f, 0.95f, 1.8f, 0.8f, 0.6f })
+            {
+                for (int a = 0; a < 16 && !found; a++)
+                {
+                    Vector3 side = Quaternion.Euler(0f, a * 22.5f, 0f) * Vector3.forward * distance;
+                    Vector3 feet = new Vector3(center.x + side.x, e.player.transform.position.y, center.z + side.z);
+                    Vector3 eye = feet + Vector3.up * e.player.eyeHeight;
+                    if (Physics.CheckCapsule(feet + Vector3.up * 0.4f, feet + Vector3.up * 1.4f, 0.22f, ~0, QueryTriggerInteraction.Ignore)) continue;
+                    if (!Physics.Raycast(eye, center - eye, out var hit, e.player.aimRange, ~0, QueryTriggerInteraction.Collide)) continue;
+                    if (hit.collider.GetComponentInParent<Interactable>() != o) continue;
+                    spot.position = feet;
+                    found = true;
+                }
+                if (found) break;
+            }
+            Verify(found, name + ": there is a place to aim from" + (found ? " (" + Vector3.Distance(spot.position, new Vector3(center.x, spot.position.y, center.z)).ToString("0.0") + " m)" : ""));
+            if (found)
+            {
+                Vector3 direction = center - (spot.position + Vector3.up * e.player.eyeHeight);
+                spot.rotation = Quaternion.Euler(0f, Quaternion.LookRotation(direction).eulerAngles.y, 0f);
+                e.player.Teleport(spot);
+                float pitch = -Mathf.Atan2(direction.y, new Vector2(direction.x, direction.z).magnitude) * Mathf.Rad2Deg;
+                typeof(FirstPersonController).GetField("pitch", PrivateMember).SetValue(e.player, pitch);
+                e.player.head.localEulerAngles = new Vector3(pitch, 0f, 0f);
+                yield return Wait(0.3f);
+                yield return Photo(name);
+            }
+            Destroy(spot.gameObject);
+        }
+
+        /// <summary>Picks NEW GAME on the CRT and waits for the menu camera to reach the player (the opening only starts after the travel).</summary>
         IEnumerator BeginFromMenu()
         {
             var md = FindAnyObjectByType<DiegeticMenu>();

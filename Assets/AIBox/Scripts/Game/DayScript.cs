@@ -8,24 +8,32 @@ namespace AIBox
     {
         public static string DayName(int d) => d switch
         {
-            1 => "Quarta-feira",
-            2 => "Quinta-feira",
-            _ => "Sexta-feira",
+            1 => Loc.T("House/day.1"),
+            2 => Loc.T("House/day.2"),
+            _ => Loc.T("House/day.3"),
+        };
+
+        /// <summary>Name of the day in the middle of a sentence (Portuguese writes it in lowercase, English does not).</summary>
+        public static string DayNameInText(int d) => d switch
+        {
+            1 => Loc.T("House/day.1.in_text"),
+            2 => Loc.T("House/day.2.in_text"),
+            _ => Loc.T("House/day.3.in_text"),
         };
 
         public static string ShortDayName(int d) => d switch
         {
-            1 => "Qua · dia 1/3",
-            2 => "Qui · dia 2/3",
-            _ => "Sex · dia 3/3",
+            1 => Loc.T("House/day.1.short"),
+            2 => Loc.T("House/day.2.short"),
+            _ => Loc.T("House/day.3.short"),
         };
 
         /// <summary>Headline of the 24H News on that day (the same one the coworkers mention in the call).</summary>
         public static string Headline(int d) => d switch
         {
-            1 => "Conselho de Pausa de IA completa 2 anos; multa para IA não licenciada dobra",
-            2 => "Apagão em data center de Osasco; operadora nega ataque de IA",
-            _ => "Desenvolvedor é preso em Guarulhos com IA ilegal em casa; empresas vão auditar quem trabalha remoto",
+            1 => Loc.T("House/tv.headline.1"),
+            2 => Loc.T("House/tv.headline.2"),
+            _ => Loc.T("House/tv.headline.3"),
         };
 
         public static string[] Opening(GameState e) => new[]

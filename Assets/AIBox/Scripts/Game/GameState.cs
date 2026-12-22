@@ -190,8 +190,8 @@ namespace AIBox
 
             if (videoGame != null) videoGame.NewDay(d);
 
-            if (wakeUpAt >= 10 * 60) Think("Acordei " + Clock + ". Perdi a daily. De novo essa sensação de que o dia já começou sem mim.", 6f);
-            else if (wakeUpAt > 9 * 60) Think("Acordei " + Clock + ". A daily já está tocando!", 5f);
+            if (wakeUpAt >= 10 * 60) Think(Loc.T("House/notice.missed_daily", Clock), 6f);
+            else if (wakeUpAt > 9 * 60) Think(Loc.T("House/notice.late_daily", Clock), 5f);
             else Think(DayScript.WakeUpThought(this), 6f);
         }
 
@@ -204,8 +204,8 @@ namespace AIBox
                 AdvanceTime(Time.deltaTime * minutesPerSecond, false);
 
                 // Test keys
-                if (keyboard != null && keyboard.f8Key.wasPressedThisFrame) { AdvanceTime(60f, false); Think("[teste] +1 hora", 2f); }
-                if (keyboard != null && keyboard.f9Key.wasPressedThisFrame) { Think("[teste] fim do dia", 2f); EndOfDay(false); }
+                if (keyboard != null && keyboard.f8Key.wasPressedThisFrame) { AdvanceTime(60f, false); Think(Loc.T("House/notice.test_hour"), 2f); }
+                if (keyboard != null && keyboard.f9Key.wasPressedThisFrame) { Think(Loc.T("House/notice.test_day"), 2f); EndOfDay(false); }
             }
 
             for (int i = 0; i < events.Count; i++)
@@ -249,21 +249,21 @@ namespace AIBox
             if (AIAccess >= 2) rate += 1f;
             AddParanoia(hours * rate, false);
 
-            if (hunger >= 70f) Notify("hunger", "Tô com fome. Deve ter alguma coisa na geladeira.", 120f);
-            if (tiredness >= 70f) Notify("sleep", "Meus olhos estão pesando. Café... ou cama.", 120f);
-            if (LateNight) Notify("late_night", "Já passou da meia-noite. Se eu virar a noite, lá pelas 6h o corpo desliga sozinho.", 9999f);
+            if (hunger >= 70f) Notify("hunger", Loc.T("House/notice.hunger"), 120f);
+            if (tiredness >= 70f) Notify("sleep", Loc.T("House/notice.sleep"), 120f);
+            if (LateNight) Notify("late_night", Loc.T("House/notice.late_night"), 9999f);
 
-            if (minutes >= passOutTime - 30f && minutes < passOutTime) Notify("dawn", "O céu tá clareando. Eu não dormi. Eu não dormi nada.", 9999f);
-            if (minutes >= passOutTime || tiredness >= 100f) PassOut("Você apagou de exaustão em cima do teclado.");
+            if (minutes >= passOutTime - 30f && minutes < passOutTime) Notify("dawn", Loc.T("House/notice.dawn"), 9999f);
+            if (minutes >= passOutTime || tiredness >= 100f) PassOut(Loc.T("House/notice.passed_out"));
         }
 
         public void AddParanoia(float amount, bool notify = true)
         {
             float before = paranoia;
             paranoia = Mathf.Clamp(paranoia + amount, 0f, 100f);
-            if (before < 50f && paranoia >= 50f) Think("Tem alguma coisa errada nesse apartamento. Ou em mim.", 5f);
-            if (before < 80f && paranoia >= 80f) Think("Preciso do remédio. Agora.", 5f);
-            if (paranoia >= 100f && !gameOver && started && !Locked) PassOut("O coração disparou, as paredes fecharam. Você acordou no chão do banheiro.");
+            if (before < 50f && paranoia >= 50f) Think(Loc.T("House/notice.paranoia_50"), 5f);
+            if (before < 80f && paranoia >= 80f) Think(Loc.T("House/notice.paranoia_80"), 5f);
+            if (paranoia >= 100f && !gameOver && started && !Locked) PassOut(Loc.T("House/notice.panic"));
         }
 
         void Notify(string key, string text, float gameMinutesInterval)
@@ -361,7 +361,7 @@ namespace AIBox
         public void Warn(string reason)
         {
             warnings++;
-            Think("Advertência (" + warnings + "/3): " + reason, 6f);
+            Think(Loc.T("House/notice.warning", warnings, reason), 6f);
             if (warnings >= 3) StartCoroutine(After(3f, () => End(EndingType.Fired)));
         }
 
@@ -437,14 +437,14 @@ namespace AIBox
             if (tv != null) tv.TurnOff();
             if (notebook != null) notebook.ScreenIsDark(true);
             AddParanoia(8f);
-            Think("Acabou a luz.", 3f);
+            Think(Loc.T("House/notice.power_out"), 3f);
             if (lumeComputer != null && lumeComputer.IsOn) lumeComputer.ScreenMessage("EU TENHO BATERIA.\nVOCÊ NÃO.", seconds + 2f);
             yield return new WaitForSeconds(seconds);
             for (int i = 0; i < states.Length; i++) if (houseLights[i] != null) houseLights[i].enabled = states[i];
             RenderSettings.ambientLight = ambient;
             if (notebook != null) notebook.ScreenIsDark(false);
             RefreshLight(true);
-            if (lumeComputer != null && lumeComputer.IsOn) Think("O PC dela nem piscou. No-break. Eu nem lembrava que tinha no-break.", 5f);
+            if (lumeComputer != null && lumeComputer.IsOn) Think(Loc.T("House/notice.backup_battery"), 5f);
         }
 
         public void StartClimax(bool forced)
@@ -508,7 +508,7 @@ namespace AIBox
             if (orderedFoodToday) return;
             orderedFoodToday = true;
             foodOnTheWay = true;
-            Think("Pedido feito. Uns 40 minutos.", 3f);
+            Think(Loc.T("House/notice.order_placed"), 3f);
             events.Add(new ScheduledEvent(day, minutes + 40f, () =>
             {
                 foodOnTheWay = false;
@@ -594,8 +594,8 @@ namespace AIBox
             textScreen.Show(null, lines, () =>
             {
                 textScreen.ShowWithButtons(title, new[] { DayScript.MatchSummary(this) }, background,
-                    ("Jogar de novo", () => SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex)),
-                    ("Sair", Exit));
+                    (Loc.T("House/hud.play_again"), () => SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex)),
+                    (Loc.T("House/hud.quit"), Exit));
             }, background);
         }
 
@@ -632,9 +632,10 @@ namespace AIBox
 
             GUI.Label(new Rect(14f, 8f, 400f, 26f), DayScript.ShortDayName(day) + "  ·  " + Clock, clockStyle);
             GUI.Label(new Rect(14f, 32f, 600f, 20f),
-                "Fome: " + Level(hunger, "ok", "com fome", "faminto") + "   ·   Sono: " + Level(tiredness, "ok", "cansado", "exausto") +
-                "   ·   Cabeça: " + Level(paranoia, "calma", "inquieta", "paranoica") +
-                "   ·   Advertências: " + warnings + "/3", statusStyle);
+                Loc.T("House/hud.hunger") + ": " + Level(hunger, "House/hud.hunger.0", "House/hud.hunger.1", "House/hud.hunger.2") +
+                "   ·   " + Loc.T("House/hud.sleep") + ": " + Level(tiredness, "House/hud.sleep.0", "House/hud.sleep.1", "House/hud.sleep.2") +
+                "   ·   " + Loc.T("House/hud.head") + ": " + Level(paranoia, "House/hud.head.0", "House/hud.head.1", "House/hud.head.2") +
+                "   ·   " + Loc.T("House/hud.warnings") + ": " + warnings + "/3", statusStyle);
 
             if (!string.IsNullOrEmpty(currentThought))
             {
@@ -642,6 +643,8 @@ namespace AIBox
                 bool onScreen = player != null && player.Focused != null && player.Focused.UsesKeyboard;
                 float width = Screen.width / scale;
                 Rect box = onScreen ? new Rect(width - 720f, 4f, 710f, 44f) : new Rect(10f, 58f, 560f, 52f);
+                // The two languages have different lengths: the box grows when the text needs one more line.
+                box.height = Mathf.Max(box.height, thoughtStyle.CalcHeight(new GUIContent(currentThought), box.width - 14f) + 6f);
                 GUI.color = new Color(0f, 0f, 0f, onScreen ? 0.75f : 0.45f);
                 GUI.DrawTexture(box, Texture2D.whiteTexture);
                 GUI.color = Color.white;
@@ -649,6 +652,7 @@ namespace AIBox
             }
         }
 
-        static string Level(float v, string bottom, string medium, string tall) => v < 45f ? bottom : v < 75f ? medium : tall;
+        /// <summary>Text of the level of a need. Receives the keys and only fetches the one that will be shown.</summary>
+        static string Level(float v, string lowKey, string mediumKey, string highKey) => Loc.T(v < 45f ? lowKey : v < 75f ? mediumKey : highKey);
     }
 }

@@ -13,6 +13,7 @@ namespace AIBox
         public Transform viewPoint;
         public Light glow;
         public Texture[] channels;
+        [Tooltip("Keys of the channel names, in the House table. Empty: only the number is shown.")]
         public string[] channelNames;
         [Tooltip("24H News image for each day (goes to channel 1).")]
         public Texture[] newsByDay;
@@ -27,8 +28,8 @@ namespace AIBox
         float showChannelUntil;
         GUIStyle channelStyle;
 
-        public override string Action => "Ver TV";
-        public override string FocusHint => "Setas ou A / D: trocar canal   ·   E ou Esc: levantar";
+        public override string Action => Loc.T("House/action.tv");
+        public override string FocusHint => Loc.T("House/hint.tv");
 
         bool Off => channel >= Total - 1;
 
@@ -77,9 +78,11 @@ namespace AIBox
         {
             if (Off) return null;
             if (channel == 0) return state != null ? DayScript.Headline(state.day) : null;
-            if (channel == 1) return "Conselho de Pausa de IA, Resolução 7: uso de IA não licenciada é crime. Denuncie: 0800-PAUSA.";
-            return "(chiado)";
+            if (channel == 1) return Loc.T("House/tv.notice");
+            return Loc.T("House/tv.static");
         }
+        string ChannelName => channelNames != null && channel < channelNames.Length ? Loc.T(channelNames[channel]) : "";
+
         int Total => (channels != null ? channels.Length : 0) + 1; // + "off"
 
         void Start()
@@ -181,9 +184,9 @@ namespace AIBox
             }
             float scale = Mathf.Max(0.5f, Screen.height / 720f);
             GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
-            string text = Off ? "DESLIGADA" :
-                $"CANAL {channel + 1}  {(channelNames != null && channel < channelNames.Length ? channelNames[channel] : "")}";
-            GUI.Label(new Rect(30f, 60f, 700f, 32f), text, channelStyle);
+            string text = Off ? Loc.T("House/tv.off") :
+                Loc.T("House/tv.channel", channel + 1, ChannelName);
+            GUI.Label(new Rect(30f, 130f, 700f, 32f), text, channelStyle); // below the thought box
         }
     }
 }

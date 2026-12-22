@@ -105,15 +105,15 @@ namespace AIBox
         Material screenMaterial;
         Color originalScreenColor = Color.white;
 
-        public override string DisplayedName => ringing ? "Notebook do trabalho  ·  CHAMADA TOCANDO" : displayName;
-        public override string Action => ringing ? "Atender a chamada" : (desk != null ? "Sentar à mesa (notebook)" : "Usar notebook");
+        public override string DisplayedName => ringing ? Loc.T("House/object.notebook.ringing") : base.DisplayedName;
+        public override string Action => ringing ? Loc.T("House/action.answer") : (desk != null ? Loc.T("House/action.sit_notebook") : Loc.T("House/action.use_notebook"));
         public bool IsOpen => isOpen;
         public GameObject UIRoot => uiRoot;
         /// <summary>With the desk, the app lives on the model's screen (world-space canvas) and is always visible.</summary>
         bool InWorld => desk != null && worldScreen != null;
         /// <summary>App area on the model's screen (to know whether the mouse is over it).</summary>
         public RectTransform WorldArea => InWorld ? uiWindow : null;
-        public override string FocusHint => state != null && state.callInProgress ? "Em chamada: escolha uma resposta (1 a 5)" : "Esc: fechar o notebook";
+        public override string FocusHint => state != null && state.callInProgress ? Loc.T("House/hint.call") : Loc.T("House/hint.notebook");
         public override bool UsesKeyboard => true;
         public override bool CanLeaveFocus => state == null || !state.callInProgress;
 
@@ -184,7 +184,7 @@ namespace AIBox
             ringing = false;
             if (sound != null) sound.Stop();
             state.callMissed = true;
-            state.Warn("faltou à daily");
+            state.Warn(Loc.T("House/notice.warning.missed"));
             var m = ChatScript.MissedCall(state.day);
             AddMessage(m.author, m.text, m.color);
             if (uiRoot != null) RefreshScreen();
@@ -650,7 +650,7 @@ namespace AIBox
                 bool second = state.aiMentionsInChat >= 2;
                 scheduledReplies.Add((Time.time + 2f, ChatScript.AINotice(second), false));
                 state.AddParanoia(second ? 6f : 10f);
-                if (second) StartCoroutine(state.After(2.2f, () => state.Warn("falou de IA não licenciada no chat")));
+                if (second) StartCoroutine(state.After(2.2f, () => state.Warn(Loc.T("House/notice.warning.chat"))));
                 else state.Think("Burro. O canal é monitorado.", 4f);
                 return;
             }

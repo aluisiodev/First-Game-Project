@@ -291,7 +291,7 @@ namespace AIBox
             var d = WeatherScript.OfDay(today);
             weatherNowIcon.texture = PixelIcon.GetTexture("weather_" + d.time);
             weatherNowTemp.text = "<b>" + d.max + "°C</b>";
-            weatherNowCondition.text = "<b>" + d.condition + "</b>\n<color=#7e8087>" + DayScript.DayName(today).ToLowerInvariant() + "  ·  agora</color>";
+            weatherNowCondition.text = "<b>" + d.condition + "</b>\n<color=#7e8087>" + DayScript.DayNameInText(today) + "  ·  agora</color>";
             weatherNowExtra.text =
                 "Índice do ar: <color=#" + WeatherScript.AirColor(d.air) + "><b>" + d.air + " · " + WeatherScript.AirLabel(d.air) + "</b></color>\n" +
                 "Umidade: <b>" + d.humidity + "%</b>     Vento: <b>" + d.wind + " km/h</b>\n" +

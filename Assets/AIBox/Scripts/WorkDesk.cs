@@ -34,12 +34,12 @@ namespace AIBox
         readonly List<RaycastResult> hits = new List<RaycastResult>();
 
         public bool IsSeated => seated;
-        public override string Action => "Sentar à mesa (notebook + PC dela)";
+        public override string Action => Loc.T("House/action.sit");
         public override bool UsesKeyboard => true;
         public override bool CanLeaveFocus => notebook == null || notebook.CanLeaveFocus;
         public override string FocusHint => state != null && state.callInProgress
-            ? "Em chamada: escolha uma resposta (1 a 5)"
-            : "Clique nas telas para usar  ·  roda do mouse / botão direito: aproximar  ·  Esc: levantar";
+            ? Loc.T("House/hint.call")
+            : Loc.T("House/hint.desk");
 
         void Start()
         {

@@ -27,7 +27,7 @@ namespace AIBox.EditorTools
         // Commands by file (to run without clicking the menus): write one line to <project>/Temp/aibox_command.txt.
         //   stop            -> leaves Play mode and clears the test queue
         //   build           -> AI-Box > Build room prototype
-        //   test A,B,C,D,E  -> runs those scenarios in sequence (M:pt runs scenario M in Portuguese)
+        //   test A,B,C,D,E  -> runs those scenarios in sequence (H:pt runs scenario H, the house texts, in Portuguese)
         //   localization create        -> AI-Box > Localization > Create settings and tables
         //   localization check         -> AI-Box > Localization > Check texts
         //   localization forget        -> AI-Box > Localization > Forget the chosen language

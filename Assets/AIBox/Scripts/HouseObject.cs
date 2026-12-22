@@ -19,20 +19,20 @@ namespace AIBox
 
         public override string Action => type switch
         {
-            HouseObjectType.Bed => Bedtime ? "Dormir (encerra o dia)" : "Deitar um pouco (1 h)",
-            HouseObjectType.Fridge => "Comer alguma coisa",
-            HouseObjectType.CoffeeMaker => "Fazer café",
-            HouseObjectType.Medicine => "Tomar o remédio",
-            HouseObjectType.Shower => "Tomar banho",
-            HouseObjectType.Mirror => "Olhar no espelho",
-            HouseObjectType.ExitDoor => "Abrir a porta",
-            HouseObjectType.Window => "Olhar a cidade",
-            HouseObjectType.Calendar => "Ver o calendário",
+            HouseObjectType.Bed => Bedtime ? Loc.T("House/action.sleep") : Loc.T("House/action.nap"),
+            HouseObjectType.Fridge => Loc.T("House/action.eat"),
+            HouseObjectType.CoffeeMaker => Loc.T("House/action.coffee"),
+            HouseObjectType.Medicine => Loc.T("House/action.medicine"),
+            HouseObjectType.Shower => Loc.T("House/action.shower"),
+            HouseObjectType.Mirror => Loc.T("House/action.mirror"),
+            HouseObjectType.ExitDoor => Loc.T("House/action.open_door"),
+            HouseObjectType.Window => Loc.T("House/action.window"),
+            HouseObjectType.Calendar => Loc.T("House/action.calendar"),
             HouseObjectType.Cigarette => state != null && state.cigarettes > 0
-                ? "Fumar um cigarro na janela (restam " + state.cigarettes + ")" : "Maço de cigarro (vazio)",
-            HouseObjectType.Sink => "Lavar o rosto",
-            HouseObjectType.Router => "Olhar o roteador",
-            _ => "Jogar um pouco",
+                ? Loc.T("House/action.smoke", state.cigarettes) : Loc.T("House/action.no_cigarettes"),
+            HouseObjectType.Sink => Loc.T("House/action.wash_face"),
+            HouseObjectType.Router => Loc.T("House/action.router"),
+            _ => Loc.T("House/action.play"),
         };
 
         /// <summary>
@@ -43,7 +43,7 @@ namespace AIBox
         {
             if (e.cigarettes <= 0)
             {
-                e.Think(e.Night ? "Acabou. Eu juro que tinha mais um. Eu contei." : "O maço acabou. O mercado não entrega cigarro.", 4f);
+                e.Think(e.Night ? Loc.T("House/thought.cigarettes.none_night") : Loc.T("House/thought.cigarettes.none"), 4f);
                 return;
             }
             e.cigarettes--;
@@ -53,15 +53,15 @@ namespace AIBox
             e.paranoia = Mathf.Max(0f, e.paranoia - (inARow ? 5f : 15f));
             e.tiredness = Mathf.Min(100f, e.tiredness + 2f);
             string line;
-            if (inARow) line = "Acendi outro em cima do último. Já nem faz efeito, só ocupa a mão.";
-            else if (e.paranoia >= 60f && e.Night) line = "Fumei de costas para o quarto. Lá dentro o cooler dela fazia o único barulho do prédio.";
-            else if (e.cigarettes == 0) line = "O último do maço. Amassei a carteira e fiquei segurando, como se fosse sobrar alguma coisa.";
-            else if (e.cigarettes <= 2) line = "Restam " + e.cigarettes + ". Melhor guardar pros dias ruins. Todos são dias ruins.";
+            if (inARow) line = Loc.T("House/thought.smoke.in_a_row");
+            else if (e.paranoia >= 60f && e.Night) line = Loc.T("House/thought.smoke.paranoid");
+            else if (e.cigarettes == 0) line = Loc.T("House/thought.smoke.last");
+            else if (e.cigarettes <= 2) line = Loc.T("House/thought.smoke.few", e.cigarettes);
             else line = e.day switch
             {
-                1 => "Um cigarro na janela. Vinte e dois andares de vento na cara. A cabeça desacelera.",
-                2 => "Fumei olhando as janelas acesas da cidade. Ninguém olhando de volta. Acho.",
-                _ => "A fumaça sobe e some. Queria fazer isso com os chamados.",
+                1 => Loc.T("House/thought.smoke.day1"),
+                2 => Loc.T("House/thought.smoke.day2"),
+                _ => Loc.T("House/thought.smoke.day3"),
             };
             e.Think(line, 4.5f);
         }
@@ -74,31 +74,31 @@ namespace AIBox
             {
                 case HouseObjectType.Bed:
                     if (Bedtime) { e.Sleep(); return; }
-                    if (!e.callDone && !e.callMissed && e.minutes < 10 * 60) { e.Think("Agora não. Tem a daily.", 3f); return; }
+                    if (!e.callDone && !e.callMissed && e.minutes < 10 * 60) { e.Think(Loc.T("House/thought.bed.daily"), 3f); return; }
                     e.AdvanceTime(60f, true);
                     if (e.paranoia >= 60f)
                     {
                         e.tiredness = Mathf.Max(0f, e.tiredness - 10f);
-                        e.Think("Não consegui fechar o olho. Fiquei ouvindo o cooler dela.", 4f);
+                        e.Think(Loc.T("House/thought.bed.no_sleep"), 4f);
                     }
                     else
                     {
                         e.tiredness = Mathf.Max(0f, e.tiredness - 25f);
                         e.paranoia = Mathf.Max(0f, e.paranoia - 4f);
-                        e.Think("Cochilei uma hora. Ajudou.", 3f);
+                        e.Think(Loc.T("House/thought.bed.nap"), 3f);
                     }
                     return;
 
                 case HouseObjectType.Fridge:
-                    if (e.hunger < 20f) { e.Think("Sem fome agora.", 2.5f); return; }
+                    if (e.hunger < 20f) { e.Think(Loc.T("House/thought.fridge.not_hungry"), 2.5f); return; }
                     e.hunger = Mathf.Max(0f, e.hunger - 45f);
                     e.paranoia = Mathf.Max(0f, e.paranoia - 2f);
                     e.AdvanceTime(20f, true);
                     e.Think(e.day switch
                     {
-                        1 => "Miojo de novo. O mercado entrega na segunda.",
-                        2 => "O último iogurte. Venceu ontem. Comi assim mesmo.",
-                        _ => "Só tinha um ovo e ketchup. Comi o ovo.",
+                        1 => Loc.T("House/thought.fridge.day1"),
+                        2 => Loc.T("House/thought.fridge.day2"),
+                        _ => Loc.T("House/thought.fridge.day3"),
                     }, 4f);
                     return;
 
@@ -109,22 +109,22 @@ namespace AIBox
                     if (e.coffeesToday > 3)
                     {
                         e.AddParanoia(10f);
-                        e.Think("Quarto café. Minhas mãos estão tremendo.", 4f);
+                        e.Think(Loc.T("House/thought.coffee.too_much"), 4f);
                     }
                     else
                     {
                         e.AddParanoia(5f);
-                        e.Think(e.coffeesToday == 1 ? "Café. Agora sim." : "Mais um café. O coração acelera um pouco.", 3f);
+                        e.Think(e.coffeesToday == 1 ? Loc.T("House/thought.coffee.first") : Loc.T("House/thought.coffee.more"), 3f);
                     }
                     return;
 
                 case HouseObjectType.Medicine:
-                    if (e.medicineToday >= 2) { e.Think("Já tomei dois hoje. A bula diz no máximo dois.", 4f); return; }
+                    if (e.medicineToday >= 2) { e.Think(Loc.T("House/thought.medicine.limit"), 4f); return; }
                     e.medicineToday++;
                     e.paranoia = Mathf.Max(0f, e.paranoia - 35f);
                     e.tiredness = Mathf.Min(100f, e.tiredness + 15f);
                     e.AdvanceTime(5f, true);
-                    e.Think(e.medicineToday == 1 ? "O remédio da cabeça. Faz efeito em uns minutos. E dá sono." : "O segundo do dia. O último que a bula deixa.", 4f);
+                    e.Think(e.medicineToday == 1 ? Loc.T("House/thought.medicine.first") : Loc.T("House/thought.medicine.second"), 4f);
                     return;
 
                 case HouseObjectType.Shower:
@@ -132,47 +132,47 @@ namespace AIBox
                     if (e.Night && e.paranoia >= 60f)
                     {
                         e.AddParanoia(3f);
-                        e.Think("Com o barulho da água, eu jurava que ouvia alguém digitando no quarto.", 4f);
+                        e.Think(Loc.T("House/thought.shower.paranoid"), 4f);
                     }
                     else
                     {
                         e.tiredness = Mathf.Max(0f, e.tiredness - 10f);
                         e.paranoia = Mathf.Max(0f, e.paranoia - 8f);
-                        e.Think("Água fria. Ajudou um pouco.", 3f);
+                        e.Think(Loc.T("House/thought.shower"), 3f);
                     }
                     return;
 
                 case HouseObjectType.Mirror:
-                    if (e.paranoia >= 75f) { e.AddParanoia(3f); e.Think("Por um segundo, o meu reflexo piscou antes de mim.", 4f); }
-                    else if (e.webcamConnected && e.Night) e.Think("Eu olho pro espelho e penso na webcam. Ela me vê assim?", 4f);
-                    else if (e.paranoia >= 45f) e.Think("Quem é esse cara?", 3f);
-                    else e.Think("Cara de quem não dorme. Porque eu não durmo.", 3f);
+                    if (e.paranoia >= 75f) { e.AddParanoia(3f); e.Think(Loc.T("House/thought.mirror.blink"), 4f); }
+                    else if (e.webcamConnected && e.Night) e.Think(Loc.T("House/thought.mirror.webcam"), 4f);
+                    else if (e.paranoia >= 45f) e.Think(Loc.T("House/thought.mirror.who"), 3f);
+                    else e.Think(Loc.T("House/thought.mirror"), 3f);
                     return;
 
                 case HouseObjectType.ExitDoor:
                     e.Think(e.day switch
                     {
-                        1 => "Trancada. Por mim. Faz 41 dias que eu não saio. O mercado entrega.",
-                        2 => "Lá fora tem o Conselho, câmera em todo poste, gente. Aqui dentro tem ela. Fico.",
-                        _ => "Segunda-feira essa porta vai abrir pelo lado de fora.",
+                        1 => Loc.T("House/thought.exit.day1"),
+                        2 => Loc.T("House/thought.exit.day2"),
+                        _ => Loc.T("House/thought.exit.day3"),
                     }, 4.5f);
                     return;
 
                 case HouseObjectType.Window:
-                    if (e.Leaks >= 1 && e.Night) { e.AddParanoia(3f); e.Think("Por um segundo, todas as janelas acesas lá fora piscaram juntas.", 4f); }
-                    else if (e.Night) e.Think("As janelas acesas da cidade. Quantas daquelas casas têm um PC velho escondido?", 4.5f);
-                    else e.Think("A cidade de concreto. Nenhuma árvore até onde dá pra ver.", 3.5f);
+                    if (e.Leaks >= 1 && e.Night) { e.AddParanoia(3f); e.Think(Loc.T("House/thought.window.leak"), 4f); }
+                    else if (e.Night) e.Think(Loc.T("House/thought.window.night"), 4.5f);
+                    else e.Think(Loc.T("House/thought.window.day"), 3.5f);
                     return;
 
                 case HouseObjectType.Calendar:
-                    e.Think("Hoje: " + DayScript.DayName(e.day).ToLowerInvariant() + ". Sexta circulada em vermelho: FECHAMENTO. Na segunda alguém escreveu AUDITORIA. Foi a minha letra?", 6f);
+                    e.Think(Loc.T("House/thought.calendar", DayScript.DayNameInText(e.day)), 6f);
                     return;
 
                 case HouseObjectType.Sink:
                     e.paranoia = Mathf.Max(0f, e.paranoia - 3f);
                     e.tiredness = Mathf.Max(0f, e.tiredness - 4f);
                     e.AdvanceTime(3f, true);
-                    e.Think("Água no rosto.", 2.5f);
+                    e.Think(Loc.T("House/thought.wash_face"), 2.5f);
                     return;
 
                 case HouseObjectType.Cigarette:
@@ -180,8 +180,8 @@ namespace AIBox
                     return;
 
                 case HouseObjectType.Router:
-                    if (e.Leaks >= 1) e.Think("As luzes piscaram em vermelho mais cedo. Agora estão verdes. Verdes demais.", 4.5f);
-                    else e.Think("O roteador. Quatro luzes verdes. Atrás dele, um cabo de rede sobrando. Um metro e meio.", 5f);
+                    if (e.Leaks >= 1) e.Think(Loc.T("House/thought.router.leak"), 4.5f);
+                    else e.Think(Loc.T("House/thought.router"), 5f);
                     return;
 
                 default: // game console
@@ -189,13 +189,13 @@ namespace AIBox
                     {
                         e.AdvanceTime(10f, true);
                         e.AddParanoia(4f);
-                        e.Think("O jogo travou numa tela vermelha que eu nunca vi. Desliguei.", 4f);
+                        e.Think(Loc.T("House/thought.console.red"), 4f);
                         return;
                     }
                     e.AdvanceTime(40f, true);
                     e.paranoia = Mathf.Max(0f, e.paranoia - 10f);
                     e.tiredness = Mathf.Min(100f, e.tiredness + 5f);
-                    e.Think("Duas partidas. Perdi as duas. Mas por 40 minutos eu não pensei nela.", 4f);
+                    e.Think(Loc.T("House/thought.console"), 4f);
                     return;
             }
         }

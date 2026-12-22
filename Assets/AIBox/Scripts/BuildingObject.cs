@@ -9,11 +9,13 @@ namespace AIBox
     public class BuildingObject : Interactable
     {
         public GameState state;
-        public string action = "Olhar";
-        [TextArea] public string[] thoughtsByDay;
+        [Tooltip("Key of the action text, in the House table.")]
+        public string action = "House/action.look";
+        [Tooltip("Keys of the thoughts, one per day.")]
+        public string[] thoughtsByDay;
         public float paranoia;
 
-        public override string Action => action;
+        public override string Action => Loc.T(action);
 
         public override void Interact(FirstPersonController player)
         {
@@ -21,7 +23,7 @@ namespace AIBox
             if (state == null || thoughtsByDay == null || thoughtsByDay.Length == 0) return;
             int i = Mathf.Clamp(state.day - 1, 0, thoughtsByDay.Length - 1);
             if (paranoia > 0f) state.AddParanoia(paranoia, false);
-            state.Think(thoughtsByDay[i], 4.5f);
+            state.Think(Loc.T(thoughtsByDay[i]), 4.5f);
         }
     }
 }

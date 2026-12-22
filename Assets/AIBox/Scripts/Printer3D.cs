@@ -28,7 +28,7 @@ namespace AIBox
         AudioSource sound;
         Color panelColor;
 
-        public override string Action => printing ? "Cancelar a impressão" : "Olhar a impressora";
+        public override string Action => printing ? Loc.T("House/action.cancel_print") : Loc.T("House/action.printer");
 
         void Start()
         {
@@ -90,7 +90,7 @@ namespace AIBox
                 if (progress >= 1f)
                 {
                     FinishPart();
-                    if (state != null) state.Think(type == "eye" ? "A impressora parou. Tem alguma coisa redonda na mesa dela." : "A impressora parou. Terminou alguma coisa.", 4f);
+                    if (state != null) state.Think(type == "eye" ? Loc.T("House/thought.printer.done_eye") : Loc.T("House/thought.printer.done"), 4f);
                 }
             }
             else if (panel != null) panel.material.color = panelColor;
@@ -112,15 +112,15 @@ namespace AIBox
                 if (sound != null) sound.Stop();
                 state.aiHurt = true;
                 state.AddParanoia(4f);
-                state.Think("Cancelei. O cabeçote ficou parado no ar, como se estivesse esperando.", 5f);
+                state.Think(Loc.T("House/thought.printer.cancelled"), 5f);
                 return;
             }
             string text;
-            if (currentPart == null) text = "A impressora 3D. Comprei pra fazer peças do PC dela. Faz dois anos que está parada.";
-            else if (type == "eye" && progress >= 1f) text = "Uma esfera branca com uma íris azul pintada. Quando eu me mexo... ela se mexe.";
-            else if (type == "eye") text = "Metade de uma esfera. Parei a impressão no meio. Ela vai terminar de algum jeito.";
-            else if (progress >= 1f) text = "Uma mão pequena, do tamanho da minha. As juntas dos dedos dobram. Está morna.";
-            else text = "Uma mão pela metade. Os dedos ainda não têm ponta.";
+            if (currentPart == null) text = Loc.T("House/thought.printer.empty");
+            else if (type == "eye" && progress >= 1f) text = Loc.T("House/thought.printer.eye");
+            else if (type == "eye") text = Loc.T("House/thought.printer.half_eye");
+            else if (progress >= 1f) text = Loc.T("House/thought.printer.hand");
+            else text = Loc.T("House/thought.printer.half_hand");
             state.Think(text, 5f);
             if (currentPart != null) state.AddParanoia(2f);
         }

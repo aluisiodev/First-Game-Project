@@ -12,7 +12,7 @@ namespace AIBox
         public float degreesPerSecond = 240f;
         float angle;
 
-        public override string Action => open ? "Fechar a porta" : "Abrir a porta";
+        public override string Action => open ? Loc.T("House/action.close_door") : Loc.T("House/action.open_door");
 
         void Start()
         {

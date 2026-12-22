@@ -242,7 +242,7 @@ namespace AIBox
             }
 
             GUI.Label(new Rect(12f, height - 26f, width - 24f, 22f),
-                "WASD andar · Mouse olhar · Shift correr · E usar · Esc soltar o mouse · P efeito · [ ] resolução · teste: F8 +1 hora, F9 fim do dia",
+                Loc.T("House/hint.controls"),
                 helpStyle);
         }
     }

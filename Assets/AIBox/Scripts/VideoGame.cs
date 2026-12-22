@@ -65,14 +65,14 @@ namespace AIBox
         readonly Color32 botShotColor = new Color32(255, 120, 120, 255);
 
         public bool Playing => uiRoot != null && uiRoot.activeSelf;
-        public override string DisplayedName => "Videogame  ·  NEON DUELO";
-        public override string Action => "Jogar NEON DUELO";
+        public override string DisplayedName => Loc.T("House/object.console.playing");
+        public override string Action => Loc.T("House/action.play_neon_duel");
         public override string FocusHint => "";
         public override bool UsesKeyboard => true;
 
         public static string Ranking(int victories) =>
-            victories >= GameState.VictoriesToGoPro ? "MESTRE · top 100"
-            : victories >= 5 ? "DIAMANTE" : victories >= 3 ? "OURO" : victories >= 1 ? "PRATA" : "BRONZE";
+            victories >= GameState.VictoriesToGoPro ? Loc.T("House/game.rank.master")
+            : victories >= 5 ? Loc.T("House/game.rank.diamond") : victories >= 3 ? Loc.T("House/game.rank.gold") : victories >= 1 ? Loc.T("House/game.rank.silver") : Loc.T("House/game.rank.bronze");
 
         float Level => state != null ? Mathf.Clamp01(state.videoGameVictories / (float)GameState.VictoriesToGoPro) : 0f;
 
@@ -112,7 +112,7 @@ namespace AIBox
             {
                 // Left in the middle: the match does not count, but the time is gone.
                 if (state != null) state.AdvanceTime(minutesPerMatch * 0.5f, true);
-                if (state != null) state.Think("Larguei a partida no meio. O time adversário deve estar rindo.", 3f);
+                if (state != null) state.Think(Loc.T("House/thought.game.quit"), 3f);
             }
             phase = Phase.Title;
             shots.Clear();
@@ -313,9 +313,9 @@ namespace AIBox
             state.videoGameVictories++;
             string after = Ranking(state.videoGameVictories);
             if (state.videoGameVictories == GameState.VictoriesToGoPro)
-                state.Think("MESTRE. Top 100 do país. A equipe Vórtice mandou mensagem no site do ranking.", 6f);
+                state.Think(Loc.T("House/thought.game.master"), 6f);
             else if (before != after)
-                state.Think("Subi para " + after + ". Faz anos que eu não era bom em alguma coisa que não fosse trabalho.", 5f);
+                state.Think(Loc.T("House/thought.game.promoted", after), 5f);
             else
                 state.AddParanoia(-2f, false);
         }
@@ -400,14 +400,13 @@ namespace AIBox
         void RefreshTexts()
         {
             if (scoreboard == null || state == null) return;
-            scoreboard.text = "<color=#50e8e4>VOCÊ " + playerPoints + "</color>   ×   <color=#f050c8>" + botPoints + " BOT-ÔMEGA</color>";
-            footer.text = "Ranking: <b>" + Ranking(state.videoGameVictories) + "</b>  ·  " + state.videoGameVictories + " vitória(s) em " + state.videoGameMatches +
-                          " partida(s)   ·   WASD mover · mouse mirar · clique ou Espaço atirar · Esc largar o controle";
+            scoreboard.text = "<color=#50e8e4>" + Loc.T("House/game.you") + " " + playerPoints + "</color>   ×   <color=#f050c8>" + botPoints + " " + Loc.T("House/game.bot") + "</color>";
+            footer.text = Loc.T("House/game.footer", Ranking(state.videoGameVictories), state.videoGameVictories, state.videoGameMatches);
             center.text = phase switch
             {
-                Phase.Title => "<size=44><b>NEON DUELO</b></size>\n\nclique para jogar uma partida (" + (int)minutesPerMatch + " min)\nquem fizer " + pointsToWin + " pontos vence",
+                Phase.Title => "<size=44><b>" + Loc.T("House/game.title") + "</b></size>\n\n" + Loc.T("House/game.start", (int)minutesPerMatch, pointsToWin),
                 Phase.Point => playerPoints + " × " + botPoints,
-                Phase.End => won ? "<size=40><color=#50e8e4><b>VITÓRIA</b></color></size>" : "<size=40><color=#f050c8><b>DERROTA</b></color></size>",
+                Phase.End => won ? "<size=40><color=#50e8e4><b>" + Loc.T("House/game.won") + "</b></color></size>" : "<size=40><color=#f050c8><b>" + Loc.T("House/game.lost") + "</b></color></size>",
                 _ => "",
             };
         }

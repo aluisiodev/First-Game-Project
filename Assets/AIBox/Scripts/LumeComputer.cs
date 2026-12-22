@@ -74,10 +74,10 @@ namespace AIBox
         public RectTransform WorldArea => InWorld ? uiFrame : null;
         bool TerminalVisible => InWorld && uiRoot != null && uiRoot.activeSelf && isOn && offPanel != null && !offPanel.activeSelf;
 
-        public override string DisplayedName => isOn ? (climax ? "PC dela  ·  A TELA ESTÁ VERMELHA" : "PC velho  ·  a IA (sem rede)") : "PC velho  ·  desligado (a IA)";
-        public override string Action => isOn ? (desk != null ? "Sentar à mesa (terminal dela)" : "Usar o terminal")
-            : (state != null && state.aiEverTurnedOn ? "Ligar de novo" : "Ligar o PC velho");
-        public override string FocusHint => "Esc: sair do terminal";
+        public override string DisplayedName => isOn ? (climax ? Loc.T("House/object.lume_pc.red") : Loc.T("House/object.lume_pc.on")) : Loc.T("House/object.lume_pc.off");
+        public override string Action => isOn ? (desk != null ? Loc.T("House/action.sit_lume") : Loc.T("House/action.use_lume"))
+            : (state != null && state.aiEverTurnedOn ? Loc.T("House/action.turn_on_again") : Loc.T("House/action.turn_on"));
+        public override string FocusHint => Loc.T("House/hint.lume");
         public override bool UsesKeyboard => true;
 
         Color AccessColor => (state != null ? state.AIAccess : 0) switch
@@ -122,7 +122,7 @@ namespace AIBox
             climax = false;
             if (pendingRequest == LumeRequest.Climax) pendingRequest = LumeRequest.None;
             screenMessage = null;
-            if (isOn) Register("<color=#3f6b47>— " + DayScript.DayName(d).ToLowerInvariant() + " —</color>");
+            if (isOn) Register("<color=#3f6b47>— " + DayScript.DayNameInText(d) + " —</color>");
             ApplyVisual();
         }
 
@@ -845,7 +845,7 @@ namespace AIBox
             var pd = UIKit.AddPanel(screenRt, "Turned_Off", UIKit.Hex("020303"));
             var offText = UIKit.AddText(pd, monoFont, "PC velho  ·  desligado\n\n(a IA está aí dentro, sem rede)", 21, UIKit.Hex("3f6b47"), TextAnchor.MiddleCenter);
             UIKit.PlaceAt(offText.rectTransform, 0f, 180f, 1020f, 120f);
-            var turnOn = UIKit.AddButton(pd, monoFont, "Ligar o PC velho", TurnOnFromDesk, UIKit.Hex("1d3a24"), UIKit.Hex("b8f5c0"), 21);
+            var turnOn = UIKit.AddButton(pd, monoFont, Loc.T("House/action.turn_on"), TurnOnFromDesk, UIKit.Hex("1d3a24"), UIKit.Hex("b8f5c0"), 21);
             UIKit.PlaceAt((RectTransform)turnOn.transform, 380f, 330f, 260f, 52f);
             offPanel = pd.gameObject;
             offPanel.SetActive(false);

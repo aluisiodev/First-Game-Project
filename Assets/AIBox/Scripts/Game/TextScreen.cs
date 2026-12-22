@@ -122,7 +122,7 @@ namespace AIBox
                 string current = lines[currentLineIndex];
                 int n = Mathf.Min(current.Length, (int)letters);
                 body.text = previousOnes + current.Substring(0, n);
-                hint.text = n >= current.Length ? "clique ou Espaço para continuar" : "";
+                hint.text = n >= current.Length ? Loc.T("House/hint.continue") : "";
             }
 
             if (!Advance() || Time.unscaledTime < canAdvanceAt) return;

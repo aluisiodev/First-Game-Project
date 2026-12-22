@@ -7,11 +7,11 @@ namespace AIBox
     /// </summary>
     public class Interactable : MonoBehaviour
     {
-        [Tooltip("Text shown when the player aims at the object.")]
-        public string displayName = "Objeto";
+        [Tooltip("Key of the text shown when the player aims at the object (Window > Localization > Resource Tables).")]
+        public string displayName = "House/object.unnamed";
 
         /// <summary>Name shown when aimed at (can change with the state: "Old PC (off)").</summary>
-        public virtual string DisplayedName => displayName;
+        public virtual string DisplayedName => Loc.T(displayName);
 
         /// <summary>True when the focused object takes typing (the game keys are disabled).</summary>
         public virtual bool UsesKeyboard => false;
@@ -23,7 +23,7 @@ namespace AIBox
         public virtual string Action => null;
 
         /// <summary>Hint shown at the bottom of the screen while the player is "focused" on this object.</summary>
-        public virtual string FocusHint => "Esc: sair";
+        public virtual string FocusHint => Loc.T("House/hint.leave");
 
         /// <summary>Called when the player presses E (or clicks) while aiming here.</summary>
         public virtual void Interact(FirstPersonController player) { }

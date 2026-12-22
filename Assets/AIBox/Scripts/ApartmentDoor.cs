@@ -11,7 +11,7 @@ namespace AIBox
         public GameState state;
         int dayOpened;
 
-        public override string Action => open ? "Fechar a porta" : "Abrir a porta (corredor do prédio)";
+        public override string Action => open ? Loc.T("House/action.close_door") : Loc.T("House/action.open_apartment");
 
         public override void Interact(FirstPersonController player)
         {
@@ -20,9 +20,9 @@ namespace AIBox
             dayOpened = state.day;
             state.Think(state.day switch
             {
-                1 => "Faz 41 dias que eu não passo desta porta. O corredor tem cheiro de desinfetante.",
-                2 => "Lá embaixo tem o Conselho, câmera em todo poste, gente. Aqui em cima tem ela.",
-                _ => "Segunda-feira essa porta vai abrir pelo lado de fora.",
+                1 => Loc.T("House/thought.apartment.day1"),
+                2 => Loc.T("House/thought.apartment.day2"),
+                _ => Loc.T("House/thought.apartment.day3"),
             }, 4.5f);
         }
     }
