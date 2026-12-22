@@ -85,6 +85,7 @@ namespace AIBox
         RectTransform conteudoChat, conteudoAssistente, conteudoConsole, conteudoDescricao, abasChamados;
         ScrollRect rolagemChat, rolagemAssistente, rolagemConsole, rolagemDescricao;
         InputField campoChat, campoAssistente, campoCodigo;
+        GuardaNoEsc guardaCodigo; // Esc levanta da mesa sem apagar o código digitado
         Text tituloChamado, infoChamado, descricaoChamado, avisoChamado;
         Button botaoCompilar, botaoEnviar;
         GameObject detalheChamado;
@@ -698,7 +699,7 @@ namespace AIBox
         void GuardarCodigo()
         {
             if (chamadoAtual != null && chamadoAtual.def.puzzle == null && campoCodigo != null && chamadoAtual.status == "Aberto")
-                chamadoAtual.codigo = campoCodigo.text;
+                chamadoAtual.codigo = guardaCodigo.Texto;
         }
 
         void MontarAbasChamados()
@@ -745,7 +746,7 @@ namespace AIBox
             painelPuzzle.gameObject.SetActive(puzzle);
             rotuloBotaoCompilar.text = puzzle ? "Verificar (10 min)" : "Compilar e testar";
             if (puzzle) MontarPuzzle(c, podeEditar);
-            else campoCodigo.text = c.codigo ?? "";
+            else guardaCodigo.Definir(c.codigo);
             campoCodigo.interactable = podeEditar;
             botaoCompilar.interactable = podeEditar;
             botaoEnviar.interactable = podeEditar;
@@ -762,7 +763,7 @@ namespace AIBox
             var c = chamadoAtual;
             if (c == null || c.status != "Aberto") return;
             if (c.def.puzzle != null) { VerificarPuzzle(c); return; }
-            c.codigo = campoCodigo.text;
+            c.codigo = guardaCodigo.Texto;
             var r = compilador.Rodar(c.codigo, c.def.funcao, c.def.testes);
             estado.AvancarTempo(4f, true);
 
@@ -805,7 +806,7 @@ namespace AIBox
             var c = chamadoAtual;
             if (c == null || c.status != "Aberto") return;
             bool puzzle = c.def.puzzle != null;
-            if (!puzzle) c.codigo = campoCodigo.text;
+            if (!puzzle) c.codigo = guardaCodigo.Texto;
             if (c.codigoTestado == null || c.codigoTestado != c.codigo)
             {
                 avisoChamado.text = c.codigoTestado == null
@@ -903,6 +904,7 @@ namespace AIBox
         // ---------------- navegador (sites inventados) ----------------
         void AbrirSite(int qual, bool cobrarTempo)
         {
+            if (qual == RoteiroSites.SitePilha) { AbrirPilha(RoteiroPilha.Endereco, cobrarTempo); return; }
             site = qual;
             if (cobrarTempo && estado != null) estado.AvancarTempo(5f, true);
             DefinirEndereco(RoteiroSites.Enderecos[qual]);
@@ -1130,6 +1132,7 @@ namespace AIBox
 
             campoCodigo = UIKit.Campo(d, fonteMono, "// escreva o código aqui", true, 18, UIKit.Cor("10131c"), UIKit.Cor("dfe6ea"), UIKit.Cor("6b7d94"), UIKit.Cor("e8b04a"));
             UIKit.Posicionar((RectTransform)campoCodigo.transform, 312f, 0f, 514f, 450f);
+            guardaCodigo = GuardaNoEsc.Em(campoCodigo);
 
             var pz = UIKit.Painel(d, "Puzzle", corFundo);
             UIKit.Posicionar(pz, 312f, 0f, 514f, 450f);

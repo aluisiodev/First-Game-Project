@@ -60,6 +60,7 @@ namespace AIBox
                 "E" => CenarioE(),
                 "M" => CenarioMenu(),
                 "N" => CenarioNotebook(),
+                "P" => CenarioPeep(),
                 _ => CenarioA(),
             };
             float limite = Time.realtimeSinceStartup + 900f;
@@ -263,6 +264,13 @@ namespace AIBox
             nb.Navegar("climaselva.com", false);
             yield return Esperar(0.4f);
             yield return Foto("05d_clima");
+            nb.Navegar("pileunderflow.com", false);
+            yield return Esperar(0.4f);
+            yield return Foto("05f_pilha_lista");
+            nb.Navegar("pileunderflow.com/p/2101", false);
+            yield return Esperar(0.4f);
+            yield return Foto("05g_pilha_puzzle");
+            ConferirPilha(nb);
             nb.Navegar("anc.gov.br/denuncia", false);
             yield return Esperar(0.4f);
             yield return Foto("05e_404");
@@ -289,12 +297,191 @@ namespace AIBox
             yield return Esperar(0.3f);
             yield return Foto("07c_menu_iniciar");
             yield return Clicar("Iniciar");
+            yield return Clicar("Terminal");
+            foreach (var linha in new[] { "neofetch", "ls", "cat nao_abrir/leia_isto.txt", "vpn status", "ping 10.66.0.7" }) nb.RodarNoTerminal(linha);
+            yield return Esperar(0.4f);
+            yield return Foto("07d_terminal");
+            foreach (var linha in new[] { "limpar", "ajuda", "destrancar nao_abrir 0712", "cd nao_abrir", "ls", "ping google.com", "sudo su" }) nb.RodarNoTerminal(linha);
+            yield return Esperar(0.4f);
+            yield return Foto("07e_terminal_senha");
+            nb.RodarNoTerminal("sair");
+            nb.AbrirCaminho("Trabalho/vigia_vpn.js");
+            nb.ExecutarNoPeep();
+            Verificar(nb.SaidaDoPeep.Contains("licença expirada"), "Peep Studio não executa no modo normal");
+            yield return Esperar(0.4f);
+            yield return Foto("07f_peep_sem_licenca");
             yield return IrPara(9 * 60 + 1);
             yield return Esperar(0.8f);
             yield return Foto("08_notificacao_daily");
             if (mesa != null) mesa.IrPara(mesa.pontoVista);
             yield return Esperar(1.2f);
             yield return Foto("09_mesa_visao_geral");
+        }
+
+        /// <summary>Peep Studio no DEV mode: executa de verdade, erros, rede, edição, Esc e a resposta depois do vazamento.</summary>
+        /// <summary>Abre a lista e todas as perguntas do pileunderflow (dia 3). Texto que não cabe na caixa some sem erro: aqui ele vira erro.</summary>
+        void ConferirPilha(NotebookTrabalho nb)
+        {
+            int hoje = e.dia, abertas = 0, cortados = 0;
+            e.dia = 3;
+            var pagina = typeof(NotebookTrabalho).GetField("paginaPilha", Privado).GetValue(nb) as GameObject;
+            var urls = new System.Collections.Generic.List<string> { RoteiroPilha.Endereco };
+            foreach (var p in RoteiroPilha.Perguntas(e)) urls.Add(p.Url);
+            foreach (var url in urls)
+            {
+                nb.Navegar(url, false);
+                abertas++;
+                foreach (var t in pagina.GetComponentsInChildren<Text>())
+                {
+                    if (t.text.Length == 0 || t.verticalOverflow == VerticalWrapMode.Overflow) continue;
+                    if (t.preferredHeight <= t.rectTransform.rect.height + 1f) continue;
+                    if (t.name == "Trecho") continue; // o resumo na lista mostra só 2 linhas
+                    cortados++;
+                    Escrever("   texto cortado em " + url + ": \"" + t.text + "\" precisa de " + t.preferredHeight + ", tem " + t.rectTransform.rect.height);
+                }
+            }
+            e.dia = hoje;
+            Verificar(cortados == 0, "pileunderflow: " + abertas + " páginas sem texto cortado");
+            nb.Navegar(RoteiroPilha.Endereco, false);
+        }
+
+        IEnumerator CenarioPeep()
+        {
+            yield return EsperarMenuCRT(true);
+            yield return Clicar("DEV mode");
+            yield return ComecarPeloMenu();
+            yield return Esperar(1f);
+            yield return PularTexto();
+            Verificar(e.modoDev, "DEV mode ativo");
+            yield return Esperar(1f);
+            yield return IrPara(8 * 60 + 40);
+            yield return AbrirNotebook();
+            var mesa = FindAnyObjectByType<MesaTrabalho>();
+            if (mesa != null) mesa.IrPara(mesa.vistaNotebook);
+            yield return Esperar(1.4f);
+            var nb = e.notebook;
+            var campo = typeof(NotebookTrabalho).GetField("campoPeep", Privado).GetValue(nb) as InputField;
+
+            // o compilador dos chamados foi dividido para servir à IDE: confere que ele continua igual
+            var js = new CompiladorJS();
+            foreach (var d in RoteiroChamados.Todos())
+                Verificar(js.Rodar(d.solucaoIA, d.funcao, d.testes).TodosPassaram, d.id + " passa com a solução da IA");
+            var inicial = RoteiroChamados.Todos()[0];
+            var vazio = js.Rodar(inicial.codigoInicial, inicial.funcao, inicial.testes);
+            Verificar(vazio.compilou && !vazio.TodosPassaram, "código inicial compila e não passa");
+            Verificar(!js.Rodar("var x = 1;", inicial.funcao, inicial.testes).compilou, "função ausente não compila");
+            Verificar(js.Executar("while (true) {}").erroCompilacao.Contains("laço infinito"), "laço infinito é interrompido");
+
+            // pileunderflow: cada exemplo roda e escreve exatamente o que o site mostra, sem resolver o chamado
+            int diaDeHoje = e.dia;
+            for (e.dia = 1; e.dia <= 3; e.dia++)
+            {
+                int dosChamados = 0;
+                foreach (var p in RoteiroPilha.Perguntas(e)) if (p.chamado != null) dosChamados++;
+                Verificar(dosChamados == e.dia * 2, "dia " + e.dia + ": " + dosChamados + " perguntas de chamados");
+            }
+            e.dia = 3;
+            var perguntas = RoteiroPilha.Perguntas(e);
+            foreach (var p in perguntas)
+            {
+                if (!p.codigo) continue;
+                var saida = js.Executar(p.exemplo);
+                string escrito = string.Join("\n", saida.log);
+                Verificar(saida.compilou && escrito == p.saida, "exemplo " + p.id + " escreve o que o site mostra" + (escrito == p.saida ? "" : " (veio: " + escrito + ")"));
+                foreach (var d in RoteiroChamados.Todos())
+                    if (p.exemplo.Contains(d.funcao) || js.Rodar(p.exemplo, d.funcao, d.testes).compilou) Verificar(false, "exemplo " + p.id + " entrega o " + d.id);
+            }
+            e.dia = diaDeHoje;
+            nb.AbrirCaminho("Trabalho");
+            yield return Clicar("Kez(i)avana");
+            nb.Navegar("pileunderflow.com", false);
+            yield return Esperar(0.3f);
+            yield return Foto("00_pilha_lista");
+            ConferirPilha(nb);
+            nb.Navegar("repetidos", false);
+            yield return Esperar(0.3f);
+            yield return Foto("00a_alulugle_acha_pergunta");
+            yield return Clicar("Como saber se já passei");
+            yield return Esperar(0.3f);
+            yield return Foto("00b_pilha_pergunta");
+            var rolagem = typeof(NotebookTrabalho).GetField("rolagemPilha", Privado).GetValue(nb) as ScrollRect;
+            rolagem.verticalNormalizedPosition = 0f;
+            yield return Esperar(0.2f);
+            yield return Foto("00b2_pilha_pergunta_fim");
+            yield return Clicar("Testar no Peep Studio");
+            nb.ExecutarNoPeep();
+            Verificar(nb.SaidaDoPeep.Contains("2") && nb.SaidaDoPeep.Contains("false"), "exemplo copiado roda no Peep Studio");
+            yield return Esperar(0.3f);
+            yield return Foto("00c_pilha_no_peep");
+
+            nb.AbrirCaminho("Trabalho/vigia_vpn.js");
+            yield return Esperar(0.3f);
+            nb.ExecutarNoPeep();
+            Verificar(nb.SaidaDoPeep.Contains("sem registro entre 03:02 e 03:05"), "vigia_vpn.js acha o buraco");
+            yield return Esperar(0.3f);
+            yield return Foto("01_peep_vigia_vpn");
+
+            nb.AbrirCaminho("Chamados/teste_push.js");
+            nb.ExecutarNoPeep();
+            Verificar(nb.SaidaDoPeep.Contains("[3]"), "teste_push.js mostra [3]");
+
+            // digitação de verdade no campo: letras, Tab e Esc
+            campo.ActivateInputField();
+            yield return Esperar(0.3f);
+            campo.caretPosition = campo.text.Length;
+            foreach (char ch in "\n\tif (a<b>c)") campo.ProcessEvent(new Event { type = EventType.KeyDown, character = ch });
+            yield return Esperar(0.2f);
+            Verificar(campo.text.EndsWith("\n  if (a<b>c)"), "digitar no editor (Tab vira 2 espaços)");
+            campo.ProcessEvent(new Event { type = EventType.KeyDown, keyCode = KeyCode.Escape });
+            campo.DeactivateInputField();
+            yield return Esperar(0.2f);
+            Verificar(campo.text.EndsWith("\n  if (a<b>c)"), "Esc não apaga o que foi digitado");
+            nb.ExecutarNoPeep();
+            Verificar(nb.SaidaDoPeep.Contains("não gostou"), "erro de sintaxe aparece");
+            yield return Esperar(0.3f);
+            yield return Foto("02_peep_erro");
+
+            // arquivo longo: o cursor no fim rola a página e os números continuam alinhados
+            yield return Clicar("Novo arquivo");
+            var sb = new System.Text.StringBuilder("ponte.http.post('http://exemplo.com/x', { a: 1 });\n");
+            for (int i = 2; i <= 60; i++) sb.Append("console.log('linha " + i + "'); // comentário número " + i + (i == 58 ? " bem comprido, para ver a linha quebrar na tela sem perder a conta dos números" : "") + "\n");
+            campo.ActivateInputField();
+            yield return Esperar(0.3f);
+            campo.text = sb.ToString();
+            yield return Esperar(0.2f);
+            campo.caretPosition = campo.text.Length;
+            yield return Esperar(0.3f);
+            nb.ExecutarNoPeep();
+            Verificar(nb.SaidaDoPeep.Contains("conexão registrada: http://exemplo.com/x") && e.Vazamentos == 0, "rede só avisa, sem contar vazamento");
+            yield return Esperar(0.3f);
+            yield return Foto("03_peep_arquivo_longo");
+            campo.DeactivateInputField();
+
+            nb.RodarNoTerminal("destrancar nao_abrir 0712");
+            nb.AbrirCaminho("nao_abrir/assistente_caseira.js");
+            nb.ExecutarNoPeep();
+            Verificar(!nb.SaidaDoPeep.Contains("você guardou"), "assistente quieta antes do vazamento");
+            e.RegistrarVazamento("teste", "http://10.66.0.7:8080/cache");
+            nb.ExecutarNoPeep();
+            Verificar(nb.SaidaDoPeep.Contains("você guardou"), "assistente responde depois do vazamento");
+            yield return Esperar(0.3f);
+            yield return Foto("04_peep_assistente");
+            yield return Clicar("Terminal");
+            nb.RodarNoTerminal("limpar");
+            nb.RodarNoTerminal("ping 10.66.0.7");
+            yield return Esperar(0.3f);
+            yield return Foto("05_terminal_ping_depois");
+            int hojeP = e.dia;
+            e.dia = 3;
+            yield return Clicar("Kez(i)avana");
+            nb.Navegar("pileunderflow.com/p/2301", false);
+            var fimP = typeof(NotebookTrabalho).GetField("rolagemPilha", Privado).GetValue(nb) as ScrollRect;
+            yield return Esperar(0.2f);
+            fimP.verticalNormalizedPosition = 0f;
+            yield return Esperar(0.2f);
+            Verificar(RoteiroPilha.Achar(e, 2301).comentarios.Length == 3, "ela comenta no pileunderflow depois do vazamento");
+            yield return Foto("06_pilha_ela_comenta");
+            e.dia = hojeP;
         }
 
         IEnumerator CenarioB()

@@ -85,6 +85,8 @@ namespace AIBox
         {
             MontarNavegadorPanteao(); // o PomboMail é um site dentro do navegador
             MontarJanelaPastas();
+            MontarPeep();
+            MontarTerminal(); // depois das Pastas: usa o mesmo SistemaArquivos
             MontarLixeira();
             MontarCelular();
             MontarIcones();
@@ -146,6 +148,8 @@ namespace AIBox
             NovoIcone("PomboMail", "carta", "3689e6", false, () => AbrirApp(App.PomboMail));
             NovoIcone("Kez(i)avana", "globo", "2ea7a0", false, () => AbrirApp(App.Navegador));
             NovoIcone("Pedido Já", "celular", "e8574a", false, AbrirCelular);
+            NovoIcone("Terminal", "terminal", "0c1a1f", false, () => AbrirApp(App.Terminal));
+            NovoIcone("Peep Studio", "peep", "6b4fa8", false, () => AbrirApp(App.Peep));
             foreach (var p in RoteiroPanteao.Pastas)
             {
                 if (p == "Pedido Já") continue;
@@ -239,6 +243,8 @@ namespace AIBox
                 "globo" => "kez",
                 "balao" => "concord",
                 "lixeira" => "lixeira",
+                "terminal" => "terminal",
+                "peep" => "peep",
                 _ => null,
             };
             var tex = doAluOS != null ? PixelIcone.Textura(doAluOS) : null;
@@ -375,6 +381,7 @@ namespace AIBox
             Atalho(barra, ref x, "PomboMail", "carta", "3689e6", () => AbrirApp(App.PomboMail), out badgePombo, out textoBadgePombo);
             Atalho(barra, ref x, "Kez(i)avana", "globo", "2ea7a0", () => AbrirApp(App.Navegador), out _, out _);
             Atalho(barra, ref x, "Pastas", "pasta", "f2c94c", () => AbrirApp(App.Pastas), out _, out _);
+            Atalho(barra, ref x, "Terminal", "terminal", "0c1a1f", () => AbrirApp(App.Terminal), out _, out _);
             Atalho(barra, ref x, "Pedido Já", "celular", "e8574a", AbrirCelular, out _, out _);
             var sep = UIKit.Painel(barra, "Separador", new Color(1f, 1f, 1f, 0.5f));
             UIKit.Posicionar(sep, x + 2f, 8f, 1f, 24f);
@@ -455,7 +462,7 @@ namespace AIBox
         void MontarMenuIniciar(RectTransform tela)
         {
             menuIniciar = UIKit.Painel(tela, "Menu_Iniciar", TemaAero.Borda);
-            UIKit.Posicionar(menuIniciar, 4f, AlturaTela - AlturaTarefas - 334f, 262f, 332f);
+            UIKit.Posicionar(menuIniciar, 4f, AlturaTela - AlturaTarefas - 410f, 262f, 408f);
             UIKit.SombraDura(menuIniciar, 5f, 0.3f);
             var vidro = UIKit.Painel(menuIniciar, "Vidro", TemaAero.Corpo);
             UIKit.Ancorar(vidro, Vector2.zero, Vector2.one, new Vector2(1, 1), new Vector2(-1, -1));
@@ -471,6 +478,8 @@ namespace AIBox
                 ("PomboMail", "carta", "3689e6", () => AbrirApp(App.PomboMail)),
                 ("Kez(i)avana", "globo", "2ea7a0", () => AbrirApp(App.Navegador)),
                 ("Pastas", "pasta", "f2c94c", () => AbrirApp(App.Pastas)),
+                ("Terminal", "terminal", "0c1a1f", () => AbrirApp(App.Terminal)),
+                ("Peep Studio", "peep", "6b4fa8", () => AbrirApp(App.Peep)),
                 ("Pedido Já", "celular", "e8574a", AbrirCelular),
                 ("Lixeira", "lixeira", "8fa3ad", () => gerenciador.Abrir("Lixeira")),
             };
@@ -491,7 +500,7 @@ namespace AIBox
                 DesenharIcone(d, item.desenho, item.cor);
             }
             var desligar = UIKit.Botao(vidro, fonte, "Desligar  <color=#8b6a64>(bloqueado pela TI)</color>", null, UIKit.Cor("f3e4e1"), UIKit.Cor("a12a1e"), 13);
-            UIKit.Posicionar((RectTransform)desligar.transform, 4f, 286f, 252f, 38f);
+            UIKit.Posicionar((RectTransform)desligar.transform, 4f, 362f, 252f, 38f);
             desligar.interactable = false;
             menuIniciar.gameObject.SetActive(false);
         }
@@ -609,6 +618,8 @@ namespace AIBox
                 case App.Navegador: if (campoEndereco != null) Ir(enderecoAtual ?? EnderecoInicio, false); break;
                 case App.Pastas: IrPara(pastaAtual ?? sistema.Raiz); break;
                 case App.Celular: AbrirCelular(); break;
+                case App.Terminal: terminalFocar = true; break;
+                case App.Peep: PrepararPeep(); break;
                 case App.Concord:
                     if (TelaAtual() == 3 && aba == 0) { naoLidas = 0; AtualizarAbas(); }
                     break;
@@ -636,6 +647,8 @@ namespace AIBox
         {
             if (gerenciador == null || estado == null) return;
             gerenciador.LerCliques();
+            AtualizarTerminal();
+            AtualizarPeep();
             if (gerenciador.CliqueNovo)
             {
                 var alvo = gerenciador.UltimoAlvo.transform;

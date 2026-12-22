@@ -159,8 +159,8 @@ namespace AIBox
 
         public static string[] ArquivosDaPasta(string pasta) => pasta switch
         {
-            "Trabalho" => new[] { "sprint14_planejamento.ods", "acordo_home_office_assinado.pdf", "politica_uso_ia_nivel2.pdf", "daily_individual_termo.pdf" },
-            "Chamados" => new[] { "export_chamados_semana.csv", "agenda_reunioes_backup.json", "anotacoes.txt" },
+            "Trabalho" => new[] { "sprint14_planejamento.ods", "acordo_home_office_assinado.pdf", "politica_uso_ia_nivel2.pdf", "daily_individual_termo.pdf", RoteiroPeep.VigiaVpn },
+            "Chamados" => new[] { "export_chamados_semana.csv", "agenda_reunioes_backup.json", "anotacoes.txt", RoteiroPeep.TestePush },
             "Fotos antigas" => new[] { "2028_praia.png", "2028_aniversario_mae.png", "2029_ultima_foto_com_ela.png", "tela_antiga_rostinho.png" },
             "Recibos" => new[] { "aluguel_marco.pdf", "condominio_marco.pdf", "pedido_ja_88213.pdf", "farmacia_remedio.pdf" },
             "nao_abrir" => new[] { "(você não tem permissão para ver o conteúdo desta pasta)" },

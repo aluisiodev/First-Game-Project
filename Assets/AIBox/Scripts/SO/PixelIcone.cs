@@ -7,7 +7,7 @@ namespace AIBox
     /// <summary>
     /// Ícones em pixel art 16x16, os mesmos do aluOS (js/pixel.js do portfólio), traduzidos para C#.
     /// Cada ícone é desenhado em código numa grade e vira uma Texture2D com filtro Point (nítida em qualquer escala inteira).
-    /// O Concord não existe no aluOS: foi desenhado aqui no mesmo estilo (contorno escuro de 1 px).
+    /// A cópia local do portfólio pode estar atrasada: o Concord só existe na versão publicada (aluisiodev.github.io/js/pixel.js).
     /// </summary>
     public static class PixelIcone
     {
@@ -88,6 +88,7 @@ namespace AIBox
                 "peep" => Peep(),
                 "doghub" => DogHub(),
                 "ligadin" => LigadIn(),
+                "pilha" => Pilha(),
                 "notas" => Notas(),
                 "cert" => Cert(),
                 "foto" => Foto(),
@@ -144,16 +145,33 @@ namespace AIBox
             return c.Contorno(K);
         }
 
-        /// <summary>Concord (não existe no aluOS): dois balões de conversa, o da frente roxo com as linhas do texto.</summary>
+        /// <summary>
+        /// Concord do aluOS: o "controle sorridente" de camelô, com impressão desalinhada, um olho maior que o outro
+        /// e um chifre torto. É paródia, não é o logo de ninguém.
+        /// </summary>
         static Px Concord()
         {
             var c = new Px();
-            c.Ret(6, 1, 9, 6, C("b9a6ff")).Ponto(6, 1, null).Ponto(14, 1, null).Ret(12, 7, 2, 1, C("b9a6ff"));
-            c.Ret(1, 4, 11, 8, C("7a5af5")).Ponto(1, 4, null).Ponto(11, 4, null).Ponto(1, 11, null).Ponto(11, 11, null);
-            c.Ret(2, 12, 3, 1, C("7a5af5")).Ret(2, 13, 1, 1, C("7a5af5"));
-            c.Ret(1, 5, 11, 1, C("9b82ff"));
-            c.Ret(3, 7, 7, 1, Color.white).Ret(3, 9, 4, 1, Color.white);
-            return c.Contorno(K);
+            c.Ret(0, 0, 16, 16, C("6f5ff7")).Ret(0, 13, 16, 3, C("5a49e0")).Cantos();
+            c.Ret(1, 1, 3, 1, C("8f84ff"));
+            var cara = new[]
+            {
+                "..w.......w.",
+                ".ww......ww.",
+                ".wwwwwwwwwww",
+                "wwwwwwwwwwww",
+                "wwbbwwwwbbww",
+                "wwbbwwwwbwww",
+                "wwwwwwwwwwww",
+                "wbwwwwwwwwbw",
+                "wwbbbbbbbbww",
+                "wwwwwwwwwwww",
+                "www......www",
+                "ww........ww",
+            };
+            c.Grade(3, 2, cara, Pal(('w', "ff5fa2"), ('b', "ff5fa2"))); // a cor "vazando" da impressão torta
+            c.Grade(2, 2, cara, Pal(('w', "f4f1e6"), ('b', "6f5ff7")));
+            return c.Ponto(12, 1, C("f4f1e6")); // o chifre que entortou na fábrica
         }
 
         static Px Terminal()
@@ -188,6 +206,15 @@ namespace AIBox
             Color y = C("f6b73c"), f = C("24292f");
             c.Oval(8, 7, 5, 4, y).Oval(8, 10, 6, 3, y).Ret(1, 6, 2, 6, y).Ret(13, 6, 2, 6, y).Ret(5, 12, 2, 3, y).Ret(9, 12, 2, 3, y);
             c.Ponto(6, 7, f).Ponto(10, 7, f).Ret(7, 9, 3, 1, f).Ponto(8, 10, f);
+            return c;
+        }
+
+        /// <summary>pileunderflow (não existe no aluOS): a bandeja virada para baixo e as folhas caindo dela.</summary>
+        static Px Pilha()
+        {
+            var c = new Px();
+            c.Ret(2, 1, 12, 2, C("8a94a3")).Ret(2, 1, 2, 6, C("8a94a3")).Ret(12, 1, 2, 6, C("8a94a3"));
+            c.Ret(5, 5, 6, 2, C("f2a23a")).Ret(6, 9, 6, 2, C("e57a2e")).Ret(4, 13, 6, 2, C("d9502b"));
             return c;
         }
 

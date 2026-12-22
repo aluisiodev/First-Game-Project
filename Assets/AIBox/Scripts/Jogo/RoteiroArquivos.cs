@@ -28,12 +28,13 @@ namespace AIBox
                 "{\n  \"reunioes\": [\n    { \"id\": 1, \"titulo\": \"daily\", \"hora\": \"09:00\" },\n" +
                 "    { \"id\": 1, \"titulo\": \"daily\", \"hora\": \"09:00\" },\n" +
                 "    { \"id\": 2, \"titulo\": \"1:1 com RH\", \"hora\": \"16:00\" }\n  ]\n}",
-            _ => null,
+            _ => RoteiroPeep.Codigo(arquivo),
         };
 
         /// <summary>O que está dentro da pasta nao_abrir (provisório).</summary>
         public static readonly (string nome, string texto)[] NaoAbrir =
         {
+            (RoteiroPeep.Assistente, RoteiroPeep.Codigo(RoteiroPeep.Assistente)),
             ("leia_isto.txt",
                 "se você está lendo isto, sou eu mesmo, depois.\n\n" +
                 "não apaguei tudo. o disco do PC velho ainda está na gaveta.\n" +

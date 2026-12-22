@@ -10,7 +10,7 @@ namespace AIBox
     /// </summary>
     public partial class NotebookTrabalho
     {
-        enum App { Nenhum, Concord, PomboMail, Navegador, Pastas, Celular }
+        enum App { Nenhum, Concord, PomboMail, Navegador, Pastas, Celular, Terminal, Peep }
 
         // Os apps grandes foram desenhados em 1040x566 e abrem na janela reduzidos a 78%
         // (maximizar a janela devolve o tamanho cheio, com texto maior).
@@ -225,13 +225,13 @@ namespace AIBox
 
             fundosAbasSite.Clear();
             sitesDasAbas.Clear();
-            var favoritos = new List<string>(RoteiroSites.Favoritos) { "PomboMail" };
+            var favoritos = new List<string>(RoteiroSites.Favoritos) { "PomboMail", "pileunderflow" };
             for (int i = 0; i < favoritos.Count; i++)
             {
-                int qual = i < RoteiroSites.Favoritos.Length ? i : RoteiroSites.SitePombo;
+                int qual = i < RoteiroSites.Favoritos.Length ? i : i == RoteiroSites.Favoritos.Length ? RoteiroSites.SitePombo : RoteiroSites.SitePilha;
                 sitesDasAbas.Add(qual);
                 var b = UIKit.Botao(nav, fonte, favoritos[i], () => AbrirSite(qual, true), corLateral, corTexto, 14);
-                UIKit.Posicionar((RectTransform)b.transform, 12f + i * 170f, 8f, 164f, 30f);
+                UIKit.Posicionar((RectTransform)b.transform, 12f + i * 146f, 8f, 140f, 30f);
                 UIKit.Arredondar(b, 6);
                 fundosAbasSite.Add(b.GetComponent<Image>());
             }

@@ -43,10 +43,12 @@ namespace AIBox
     /// </summary>
     public class CompiladorJS
     {
+        /// <summary>Linhas de saída guardadas por execução (o resto é ignorado).</summary>
+        public const int MaxLog = 40;
         public const string HostEmpresa = "https://api.ponte.corp";
 
         const string Preludio = @"
-var console = { log: function() { __log(Array.prototype.slice.call(arguments).map(function(x){ return typeof x === 'string' ? x : JSON.stringify(x); }).join(' ')); } };
+var console = { log: function() { __log(Array.prototype.slice.call(arguments).map(function(x){ return typeof x === 'string' ? x : __mostrar(x); }).join(' ')); } };
 var ponte = {
   log: console.log,
   http: {
@@ -71,6 +73,7 @@ function __igual(a, b) {
 }
 function __mostrar(v) {
   if (v === undefined) return 'undefined';
+  if (typeof v === 'number' || typeof v === 'function') return String(v);
   if (typeof v === 'string') return JSON.stringify(v);
   try { return JSON.stringify(v); } catch (e) { return String(v); }
 }
@@ -80,6 +83,33 @@ function __mostrar(v) {
         public ResultadoCompilacao Rodar(string codigo, string nomeFuncao, CasoTeste[] testes)
         {
             var r = new ResultadoCompilacao();
+            var motor = Carregar(codigo, r);
+            if (motor == null) return r;
+
+            bool existe;
+            try { existe = motor.Evaluate("typeof " + nomeFuncao + " === 'function'").AsBoolean(); }
+            catch { existe = false; }
+            if (!existe)
+            {
+                r.erroCompilacao = "A função " + nomeFuncao + "(...) não foi encontrada. Confira o nome.";
+                return r;
+            }
+            r.compilou = true;
+            Testar(motor, nomeFuncao, testes, r);
+            return r;
+        }
+
+        /// <summary>Roda um arquivo solto, sem testes (Peep Studio). A saída fica em log.</summary>
+        public ResultadoCompilacao Executar(string codigo)
+        {
+            var r = new ResultadoCompilacao();
+            r.compilou = Carregar(codigo, r) != null;
+            return r;
+        }
+
+        /// <summary>Cria o motor e executa o arquivo. Devolve null (com r.erroCompilacao) se algo falhar.</summary>
+        static Engine Carregar(string codigo, ResultadoCompilacao r)
+        {
             Engine motor;
             try
             {
@@ -90,11 +120,11 @@ function __mostrar(v) {
                     o.MaxStatements(4_000_000);
                     o.Culture = CultureInfo.GetCultureInfo("pt-BR");
                 });
-                motor.SetValue("__log", new Action<string>(s => { if (r.log.Count < 40) r.log.Add(s); }));
+                motor.SetValue("__log", new Action<string>(s => { if (r.log.Count < MaxLog) r.log.Add(s); }));
                 motor.SetValue("__http", new Func<string, string, string, bool>((metodo, url, dados) =>
                 {
                     url = url ?? "";
-                    if (r.log.Count < 40) r.log.Add("[rede] " + metodo + " " + url);
+                    if (r.log.Count < MaxLog) r.log.Add("[rede] " + metodo + " " + url);
                     if (!url.StartsWith(HostEmpresa, StringComparison.OrdinalIgnoreCase)) r.conexoesExternas.Add(url);
                     return true;
                 }));
@@ -103,7 +133,7 @@ function __mostrar(v) {
             catch (Exception e)
             {
                 r.erroCompilacao = "Falha interna do servidor Ponte: " + e.Message;
-                return r;
+                return null;
             }
 
             // 1) "Compilar": analisar e executar o arquivo (declara as funções).
@@ -117,25 +147,19 @@ function __mostrar(v) {
                 bool sintaxe = e.Message.Contains("Unexpected") || e.Error.ToString().StartsWith("SyntaxError");
                 r.erroCompilacao = (sintaxe ? "Erro de sintaxe" : "Erro ao carregar") +
                                    " na linha " + e.Location.Start.Line + ": " + Traduzir(e.Message);
-                return r;
+                return null;
             }
             catch (Exception e)
             {
                 r.erroCompilacao = Limite(e) ?? ("Erro: " + e.Message);
-                return r;
+                return null;
             }
+            return motor;
+        }
 
-            bool existe;
-            try { existe = motor.Evaluate("typeof " + nomeFuncao + " === 'function'").AsBoolean(); }
-            catch { existe = false; }
-            if (!existe)
-            {
-                r.erroCompilacao = "A função " + nomeFuncao + "(...) não foi encontrada. Confira o nome.";
-                return r;
-            }
-            r.compilou = true;
-
-            // 2) Testes
+        // 2) Testes do chamado
+        static void Testar(Engine motor, string nomeFuncao, CasoTeste[] testes, ResultadoCompilacao r)
+        {
             foreach (var t in testes)
             {
                 var rt = new ResultadoTeste { chamada = nomeFuncao + "(" + t.args + ")", esperado = t.esperado };
@@ -159,7 +183,6 @@ function __mostrar(v) {
                 }
                 r.testes.Add(rt);
             }
-            return r;
         }
 
         static string Limite(Exception e)

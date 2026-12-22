@@ -215,6 +215,7 @@ namespace AIBox
         {
             "png" => "foto",
             "pdf" or "ods" => "cert",
+            "js" => "peep",
             _ => "notas",
         };
 
@@ -244,6 +245,7 @@ namespace AIBox
         {
             if (no == null) return;
             if (no.pasta) { IrPara(no); return; }
+            if (no.Extensao == "js") { AbrirNoPeep(no); return; }
             var notas = gerenciador.Janela("Notas");
             notas.DefinirTitulo(no.nome + "  ·  Bloco de notas");
             notasTexto.text = no.texto != null

@@ -45,6 +45,7 @@ namespace AIBox
             new ResultadoBusca("pombomail.com/entrada", "PomboMail · caixa de entrada", "Seus e-mails. O pombo entrega, às vezes.", "email pombo mail caixa entrada mae"),
             new ResultadoBusca("pedidoja.com.br", "Pedido Já · peça agora", "Marmita, mercado e farmácia. Entrega pelo celular.", "comida delivery pedido ja marmita fome farmacia"),
             new ResultadoBusca(EnderecoClima, "Clima da Selva de Pedra", "Previsão de 7 dias, índice do ar e quando a chuva ácida chega.", "clima tempo previsao chuva acida ar fuligem garoa"),
+            new ResultadoBusca(RoteiroPilha.Endereco, "pileunderflow · perguntas de programação", "A gente dá a dica e o exemplo. A lógica é sua.", "programacao codigo javascript duvida ajuda dica resposta pergunta pilha stack overflow stackoverflow pile underflow"),
         };
 
         // =====================================================================
@@ -80,7 +81,8 @@ namespace AIBox
             paginaBusca = MontarResultados(nav);
             paginaClima = MontarClima(nav);
             pagina404 = Montar404(nav);
-            paginasNavegador.AddRange(new[] { paginaInicio, paginaBusca, paginaClima, pagina404 });
+            paginaPilha = MontarPilha(nav);
+            paginasNavegador.AddRange(new[] { paginaInicio, paginaBusca, paginaClima, pagina404, paginaPilha });
         }
 
         static RectTransform NovaPagina(RectTransform nav, string nome, Color fundo)
@@ -124,13 +126,13 @@ namespace AIBox
             (string url, string icone, string nome)[] atalhos =
             {
                 ("agora.com.br", "notas", "Portal Agora"), ("desligados.net/d/todas", "kez", "desligados"), ("pombomail.com/entrada", "pombo", "PomboMail"),
-                ("doghub.com/eu", "doghub", "DogHub"), ("ligadin.com/feed", "ligadin", "LigadIn"), (EnderecoClima, "clima", "Clima"),
+                ("doghub.com/eu", "doghub", "DogHub"), ("ligadin.com/feed", "ligadin", "LigadIn"), (RoteiroPilha.Endereco, "pilha", "pileunderflow"), (EnderecoClima, "clima", "Clima"),
             };
             for (int i = 0; i < atalhos.Length; i++)
             {
                 var a = atalhos[i];
                 var b = UIKit.Botao(p, fonte, a.nome, () => Navegar(a.url, true), Color.white, corTexto, 13);
-                UIKit.Posicionar((RectTransform)b.transform, 216f + i * 104f, 262f, 96f, 92f);
+                UIKit.Posicionar((RectTransform)b.transform, 524f - atalhos.Length * 52f + i * 104f, 262f, 96f, 92f);
                 var t = b.GetComponentInChildren<Text>();
                 t.alignment = TextAnchor.LowerCenter;
                 UIKit.Ancorar(t.rectTransform, Vector2.zero, Vector2.one, new Vector2(2, 6), new Vector2(-2, 0));
@@ -161,11 +163,13 @@ namespace AIBox
 
         static string SemAcento(string s) => RoteiroChat.Normalizar(s);
 
-        static List<ResultadoBusca> Buscar(string q)
+        List<ResultadoBusca> Buscar(string q)
         {
             var r = new List<(ResultadoBusca, int)>();
             var palavras = SemAcento(q).Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries);
-            foreach (var item in indiceBusca)
+            var indice = new List<ResultadoBusca>(indiceBusca);
+            foreach (var p in RoteiroPilha.Perguntas(estado)) indice.Add(new ResultadoBusca(p.Url, p.titulo + " · pileunderflow", p.corpo, TextoDeBusca(p)));
+            foreach (var item in indice)
             {
                 string alvo = SemAcento(item.titulo + " " + item.descricao + " " + item.chaves + " " + item.url);
                 int pontos = 0;
@@ -367,6 +371,7 @@ namespace AIBox
             string host = minusculo.Split('/', '?')[0];
 
             // sites que já existiam (abas): o endereço leva ao número do site
+            if (host == RoteiroPilha.Endereco) { AbrirPilha(url, cobrarTempo); return; }
             var enderecos = RoteiroSites.Enderecos;
             for (int i = 0; i < enderecos.Length; i++)
             {

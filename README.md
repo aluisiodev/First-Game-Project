@@ -27,6 +27,8 @@ Protótipo de um jogo de terror psicológico em primeira pessoa, feito na Unity.
 | Usar / interagir | E |
 | Sair de uma tela, soltar o mouse | Esc |
 | Menu no monitor | Setas, Enter e Esc (ou mouse) |
+| Terminal do notebook | Enter roda, setas ↑ ↓ percorrem o histórico, Tab completa |
+| Peep Studio (IDE do notebook) | F5 executa (só no DEV mode), Tab insere 2 espaços |
 
 Atalhos de teste no protótipo: **F8** avança uma hora e **F9** encerra o dia.
 
