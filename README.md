@@ -26,6 +26,10 @@ The code is in English. The main language of the game is English, with Portugues
 - The texts are in Unity's own localization tables, in `Assets/AIBox/Localization` (**Window > Localization > Resource Tables** in Unity). The code asks for a text by its key: `Loc.T("Menu/new_game")`.
 - **AI-Box > Localization > Check texts** finds missing translations and details that should exist only in the Portuguese version. **Forget the chosen language** makes the next Play open in the language of Windows again.
 
+## Related repository
+
+- **[lume-playtest](https://github.com/aluisiodev/lume-playtest):** a small web page to chat with Lume, the AI of this game, in English or Portuguese. It tests the language model that will help her understand what the player types. That model is not part of this prototype yet.
+
 ## Controls
 
 | Action | Key |
