@@ -53,7 +53,7 @@ for (let i = 1; i < registro.length; i++) {
   }
 }
 console.log('buracos: ' + buracos);
-// todo dia no mesmo lugar. perguntar pro Diego.
+// todo dia no mesmo lugar. perguntar pro Federico.
 ",
             PushTest =>
 @"// o assistente da empresa insiste em push[x].

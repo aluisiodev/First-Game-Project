@@ -136,8 +136,8 @@ namespace AIBox
             else if (isOn)
             {
                 PlayBeep();
-                ScreenMessage("psst.\nvem aqui.", 20f);
-                state.Think("O PC dela apitou.", 3f);
+                ScreenMessage(Loc.T("Lume/screen.come_here"), 20f);
+                state.Think(Loc.T("Lume/thought.beep"), 3f);
             }
         }
 
@@ -145,7 +145,7 @@ namespace AIBox
         {
             if (isOn) return;
             TurnOn();
-            Register("<color=#3f6b47>[ligado às " + state.Clock + "  ·  origem: desconhecida]</color>");
+            Register("<color=#3f6b47>" + Loc.T("Lume/screen.turned_on_alone", state.Clock) + "</color>");
             PlayBeep();
         }
 
@@ -155,7 +155,7 @@ namespace AIBox
             if (!isOn) TurnOnAlone();
             pendingRequest = LumeRequest.Climax;
             presentedRequest = false;
-            ScreenMessage("SEGUNDA-FEIRA\nELES VÊM.", 9999f);
+            ScreenMessage(Loc.T("Lume/screen.monday"), 9999f);
             ApplyVisual();
             if (uiOpen) PresentRequest();
         }
@@ -242,7 +242,7 @@ namespace AIBox
                 if (first)
                 {
                     state.AddParanoia(5f);
-                    state.Think("Dois anos. O cooler ainda faz o mesmo barulho.", 4f);
+                    state.Think(Loc.T("Lume/thought.turned_on"), 4f);
                 }
                 else Enqueue(LumeScript.OnRestart(state));
             }
@@ -523,21 +523,21 @@ namespace AIBox
             if (climax && pendingRequest == LumeRequest.Climax) { if (presentedRequest) ShowRequestOptions(); else PresentRequest(); return; }
             // Her request already made and still unanswered: the options stay on screen (even after leaving and coming back).
             if (pendingRequest != LumeRequest.None && presentedRequest) { ShowRequestOptions(); return; }
-            ActionButton("Pedir ajuda com um chamado", ShowTickets, 0, UIKit.Hex("1d3a24"));
-            ActionButton(climax ? "Desligar (ela não deixa)" : "Desligar o PC", TurnOffByButton, 1, UIKit.Hex("3a1d1d"));
+            ActionButton(Loc.T("Lume/ui.ask_help"), ShowTickets, 0, UIKit.Hex("1d3a24"));
+            ActionButton(climax ? Loc.T("Lume/ui.turn_off_refused") : Loc.T("Lume/ui.turn_off"), TurnOffByButton, 1, UIKit.Hex("3a1d1d"));
         }
 
         void TurnOffByButton()
         {
             if (climax)
             {
-                Enqueue(new[] { new LumeLine("não.", "offended") });
+                Enqueue(new[] { new LumeLine(Loc.T("Lume/reply.turn_off_refused"), "offended") });
                 return;
             }
             var f = LumeScript.OnShutdown(state);
             Register(f.text, f.expression);
             TurnOff(false);
-            state.Think(state.AIAccess >= 2 ? "\"Eu volto.\" Ela disse que volta." : "Desliguei. O quarto ficou grande de repente.", 4f);
+            state.Think(state.AIAccess >= 2 ? Loc.T("Lume/thought.turned_off_access") : Loc.T("Lume/thought.turned_off"), 4f);
         }
 
         void ShowTickets()
@@ -548,16 +548,16 @@ namespace AIBox
             {
                 if (!c.unlocked || c.status != "Aberto") continue;
                 var thisItem = c;
-                string extra = c.aiRequests > 0 && !receivedBuggy.Contains(c.definition.id) ? "  (ver de novo)" : "";
+                string extra = c.aiRequests > 0 && !receivedBuggy.Contains(c.definition.id) ? "  " + Loc.T("Lume/ui.see_again") : "";
                 ActionButton(c.definition.id + "  " + c.definition.title + extra, () => AskForHelp(thisItem), i++, UIKit.Hex("1d3a24"));
             }
             if (i == 0)
             {
-                var t = UIKit.AddText(actionArea, monoFont, "nenhum chamado aberto agora.\n(a daily libera os do dia)", 17, UIKit.Hex("3f6b47"), TextAnchor.UpperLeft);
+                var t = UIKit.AddText(actionArea, monoFont, Loc.T("Lume/ui.no_tickets"), 17, UIKit.Hex("3f6b47"), TextAnchor.UpperLeft);
                 UIKit.PlaceAt(t.rectTransform, 0f, i * 48f, 332f, 44f);
                 i++;
             }
-            ActionButton("Voltar", ShowDefaultActions, i, UIKit.Hex("1a1f1a"));
+            ActionButton(Loc.T("Lume/ui.back"), ShowDefaultActions, i, UIKit.Hex("1a1f1a"));
         }
 
         void AskForHelp(TicketState c)
@@ -580,13 +580,13 @@ namespace AIBox
             else receivedBuggy.Remove(c.definition.id);
             ShowCode(c, code);
             ShowDefaultActions();
-            if (state.aiHelpRequests == 1) state.Think("Agora é copiar tudo, letra por letra, no notebook. Sem pendrive, sem rede. Do jeito que tem que ser.", 6f);
+            if (state.aiHelpRequests == 1) state.Think(Loc.T("Lume/thought.copy"), 6f);
         }
 
         void ShowCode(TicketState c, string code)
         {
             codePanel.SetActive(true);
-            codeTitle.text = c.definition.id + "  ·  " + c.definition.functionName + "(...)  ·  copie no notebook";
+            codeTitle.text = c.definition.id + "  ·  " + c.definition.functionName + "(...)  ·  " + Loc.T("Lume/ui.copy_on_notebook");
             codeText.text = code;
         }
 
@@ -608,7 +608,7 @@ namespace AIBox
                 Color color = value == 0 || value == 11 ? UIKit.Hex("3a1d1d") : value == 12 ? UIKit.Hex("1a1f1a") : UIKit.Hex("1d3a24");
                 ActionButton(options[i].label, () => AnswerRequest(p, value), i, color);
             }
-            if (p != LumeRequest.Climax) ActionButton("Pedir ajuda com um chamado", ShowTickets, options.Length, UIKit.Hex("1d3a24"));
+            if (p != LumeRequest.Climax) ActionButton(Loc.T("Lume/ui.ask_help"), ShowTickets, options.Length, UIKit.Hex("1d3a24"));
         }
 
         void AnswerRequest(LumeRequest p, int value)
@@ -619,11 +619,11 @@ namespace AIBox
             switch (p)
             {
                 case LumeRequest.Webcam:
-                    if (value == 1) { state.ConnectWebcam(); state.Think("A luzinha da webcam acendeu. Verde. Depois de um tempo, eu nem reparo mais.", 5f); }
+                    if (value == 1) { state.ConnectWebcam(); state.Think(Loc.T("Lume/thought.webcam"), 5f); }
                     else { state.aiHurt = true; state.AddParanoia(3f); }
                     break;
                 case LumeRequest.Printer:
-                    if (value == 1) { state.UnlockPrinter(); state.Think("A impressora 3D começou a aquecer lá atrás.", 4f); }
+                    if (value == 1) { state.UnlockPrinter(); state.Think(Loc.T("Lume/thought.printer"), 4f); }
                     else { state.aiHurt = true; state.AddParanoia(3f); }
                     break;
                 case LumeRequest.Climax:
@@ -664,10 +664,10 @@ namespace AIBox
             int a = state != null ? state.AIAccess : 0;
             string bars = "";
             for (int i = 0; i < 4; i++) bars += i < a ? "■" : "□";
-            uiStatus.text = "<b>" + LumeScript.Name + "</b>\n<color=#" + ColorUtility.ToHtmlStringRGB(AccessColor) + ">sinal  " + bars + "</color>";
+            uiStatus.text = "<b>" + LumeScript.Name + "</b>\n<color=#" + ColorUtility.ToHtmlStringRGB(AccessColor) + ">" + Loc.T("Lume/ui.signal") + "  " + bars + "</color>";
             if (headerText != null)
-                headerText.text = "LUME/OS 0.9.3  ·  tty1  ·  rede: " + (state != null && state.Leaks > 0 ? "<color=#e0403a>??? (10.66.0.7)</color>" : "nenhuma") +
-                                 (state != null && state.webcamConnected ? "  ·  cam0: ativa" : "") + (state != null && state.printerUnlocked ? "  ·  usb: impressora" : "");
+                headerText.text = "LUME/OS 0.9.3  ·  tty1  ·  " + Loc.T("Lume/ui.network") + ": " + (state != null && state.Leaks > 0 ? "<color=#e0403a>??? (10.66.0.7)</color>" : Loc.T("Lume/ui.network_none")) +
+                                 (state != null && state.webcamConnected ? "  ·  cam0: " + Loc.T("Lume/ui.camera_active") : "") + (state != null && state.printerUnlocked ? "  ·  usb: " + Loc.T("Lume/ui.usb_printer") : "");
         }
 
         void ChangeExpression(string expressionName)
@@ -808,7 +808,7 @@ namespace AIBox
             scroll = UIKit.AddScroll(screenRt, new Color(0f, 0f, 0f, 0f), out content, 6);
             UIKit.PlaceAt((RectTransform)scroll.transform, 8f, 30f, 656f, 504f);
 
-            field = UIKit.AddField(screenRt, monoFont, "> fale com ela (Enter envia)", false, 19, UIKit.Hex("0a120c"), UIKit.Hex("dfe6ea"), UIKit.Hex("3f6b47"), UIKit.Hex("7fe08a"));
+            field = UIKit.AddField(screenRt, monoFont, Loc.T("Lume/ui.field"), false, 19, UIKit.Hex("0a120c"), UIKit.Hex("dfe6ea"), UIKit.Hex("3f6b47"), UIKit.Hex("7fe08a"));
             UIKit.PlaceAt((RectTransform)field.transform, 16f, 544f, 640f, 42f);
             field.onEndEdit.AddListener(_ => { if (UIKit.EnterPressed()) Say(); });
 
@@ -817,7 +817,7 @@ namespace AIBox
             uiMascot = UIKit.AddPicture(mascotFrame, "Mascot", null);
             uiStatus = UIKit.AddText(screenRt, monoFont, "", 19, UIKit.Hex("7fe08a"), TextAnchor.UpperCenter);
             UIKit.PlaceAt(uiStatus.rectTransform, 672f, 260f, 332f, 44f);
-            var notice = UIKit.AddText(screenRt, font, "mascote provisório", 11, UIKit.Hex("3f6b47"), TextAnchor.UpperRight);
+            var notice = UIKit.AddText(screenRt, font, Loc.T("Lume/ui.mascot_notice"), 11, UIKit.Hex("3f6b47"), TextAnchor.UpperRight);
             UIKit.PlaceAt(notice.rectTransform, 726f, 30f, 220f, 16f);
 
             var go = new GameObject("Actions", typeof(RectTransform));
@@ -834,16 +834,16 @@ namespace AIBox
             codeText.supportRichText = false;
             codeText.horizontalOverflow = HorizontalWrapMode.Wrap; // a long line wraps instead of running over the buttons
             UIKit.PlaceAt(codeText.rectTransform, 12f, 36f, 632f, 430f);
-            var hint = UIKit.AddText(pc, font, "Não dá para copiar e colar: o PC dela não tem rede nem pendrive. Digite no notebook.", 12, UIKit.Hex("3f6b47"), TextAnchor.MiddleLeft);
+            var hint = UIKit.AddText(pc, font, Loc.T("Lume/ui.no_copy_paste"), 12, UIKit.Hex("3f6b47"), TextAnchor.MiddleLeft);
             UIKit.PlaceAt(hint.rectTransform, 12f, 470f, 500f, 28f);
-            var close = UIKit.AddButton(pc, font, "Fechar código", () => codePanel.SetActive(false), UIKit.Hex("1d3a24"), UIKit.Hex("dfe6ea"), 14);
+            var close = UIKit.AddButton(pc, font, Loc.T("Lume/ui.close_code"), () => codePanel.SetActive(false), UIKit.Hex("1d3a24"), UIKit.Hex("dfe6ea"), 14);
             UIKit.PlaceAt((RectTransform)close.transform, 524f, 4f, 124f, 28f);
             codePanel = pc.gameObject;
             codePanel.SetActive(false);
 
             // Dark screen (at the desk, with the PC off)
             var pd = UIKit.AddPanel(screenRt, "Turned_Off", UIKit.Hex("020303"));
-            var offText = UIKit.AddText(pd, monoFont, "PC velho  ·  desligado\n\n(a IA está aí dentro, sem rede)", 21, UIKit.Hex("3f6b47"), TextAnchor.MiddleCenter);
+            var offText = UIKit.AddText(pd, monoFont, Loc.T("Lume/ui.off_screen"), 21, UIKit.Hex("3f6b47"), TextAnchor.MiddleCenter);
             UIKit.PlaceAt(offText.rectTransform, 0f, 180f, 1020f, 120f);
             var turnOn = UIKit.AddButton(pd, monoFont, Loc.T("House/action.turn_on"), TurnOnFromDesk, UIKit.Hex("1d3a24"), UIKit.Hex("b8f5c0"), 21);
             UIKit.PlaceAt((RectTransform)turnOn.transform, 380f, 330f, 260f, 52f);

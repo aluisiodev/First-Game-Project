@@ -80,7 +80,7 @@ namespace AIBox
             Error(host + ": bloqueado pela política de rede da Vértice, item 4.2.") + "\n" + Faded + "A tentativa foi registrada." + End;
 
         // ---------------------------------------------------------------- refusals and secrets (not listed in the help)
-        public static readonly string Sudo = Error("voce não está no arquivo sudoers. Este incidente será reportado ao Rogério.");
+        public static readonly string Sudo = Error("voce não está no arquivo sudoers. Este incidente será reportado ao Ivo.");
         public static readonly string Rm = Error("permissão negada.") + " Para apagar, use a Lixeira. Ela lembra de onde as coisas vieram.";
         public static readonly string TurnOff = Error("bloqueado pela TI.") + " O expediente termina quando termina.";
         public const string Coffee = "a cafeteira fica na cozinha. levanta um pouco.";

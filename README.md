@@ -22,7 +22,7 @@ It is 2031. You work from home, in an apartment on the 22nd floor, and in your b
 The code is in English. The main language of the game is English, with Portuguese as an option.
 
 - The game opens in Portuguese when Windows is in Portuguese, and in English otherwise. The language can be changed only on the start screen (**Settings > Language**), and the choice is kept.
-- Done so far: the start screen, the PC boot, the credits and the house (objects, thoughts, notices, status line, TV, game console and building). The story, the AI, the notebook and the pictures (TV news, calendar and posters) still show Portuguese texts in both languages.
+- Done so far: the start screen, the PC boot, the credits and the house (objects, thoughts, notices, status line, TV, game console, building and corridors), the story (thoughts, calls, chat and endings) and the AI on the old PC. The notebook (system, apps, sites and tickets) and the pictures (TV news, calendar and posters) still show Portuguese texts in both languages.
 - The texts are in Unity's own localization tables, in `Assets/AIBox/Localization` (**Window > Localization > Resource Tables** in Unity). The code asks for a text by its key: `Loc.T("Menu/new_game")`.
 - **AI-Box > Localization > Check texts** finds missing translations and details that should exist only in the Portuguese version. **Forget the chosen language** makes the next Play open in the language of Windows again.
 

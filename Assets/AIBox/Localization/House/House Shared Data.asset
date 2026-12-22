@@ -1097,6 +1097,131 @@ MonoBehaviour:
     m_Flags: 0
     m_Metadata:
       m_Items: []
+  - m_Id: 95844777926656
+    m_Key: object.neighbor_2203
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926657
+    m_Key: action.neighbor_2203
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926658
+    m_Key: thought.neighbor_2203.day1
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926659
+    m_Key: thought.neighbor_2203.day2
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926660
+    m_Key: thought.neighbor_2203.day3
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926661
+    m_Key: object.neighbor_2204
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926662
+    m_Key: action.neighbor_2204
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926663
+    m_Key: thought.neighbor_2204.day1
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926664
+    m_Key: thought.neighbor_2204.day2
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926665
+    m_Key: thought.neighbor_2204.day3
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926666
+    m_Key: object.maintenance
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926667
+    m_Key: action.maintenance
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926668
+    m_Key: thought.maintenance.day1
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926669
+    m_Key: thought.maintenance.day2
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926670
+    m_Key: thought.maintenance.day3
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926671
+    m_Key: object.garbage_chute
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926672
+    m_Key: action.garbage_chute
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926673
+    m_Key: thought.garbage_chute.day1
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926674
+    m_Key: thought.garbage_chute.day2
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926675
+    m_Key: thought.garbage_chute.day3
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926676
+    m_Key: object.corridor_window
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926677
+    m_Key: action.corridor_window
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926678
+    m_Key: thought.corridor_window.day1
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926679
+    m_Key: thought.corridor_window.day2
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926680
+    m_Key: thought.corridor_window.day3
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   references:

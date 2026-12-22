@@ -127,7 +127,7 @@ namespace AIBox
                 {
                     new PuzzleRow("Planejamento da sprint", Timetable),
                     new PuzzleRow("Reunião com o cliente Vértice", Timetable),
-                    new PuzzleRow("1:1 com o Rogério", Timetable),
+                    new PuzzleRow("1:1 com o Ivo", Timetable),
                     new PuzzleRow("Treinamento obrigatório do Conselho", Timetable),
                     new PuzzleRow("Revisão da sprint", Timetable),
                 },
@@ -136,7 +136,7 @@ namespace AIBox
                     new PuzzleRule("Toda reunião tem horário, e nenhum horário tem duas reuniões.", e => AllDistinct(e, 0, 4, false)),
                     new PuzzleRule("O planejamento é na segunda às 09:00.", e => e[0] == 1),
                     new PuzzleRule("O cliente só aceita à tarde, e nunca na sexta.", e => e[1] == 2 || e[1] == 4),
-                    new PuzzleRule("O Rogério não trabalha às segundas, e o 1:1 tem que ser antes da reunião com o cliente.",
+                    new PuzzleRule("O Ivo não trabalha às segundas, e o 1:1 tem que ser antes da reunião com o cliente.",
                         e => e[2] >= 3 && e[2] < e[1]),
                     new PuzzleRule("O treinamento é de manhã, e não pode cair no mesmo dia do cliente.",
                         e => (e[3] == 1 || e[3] == 3 || e[3] == 5) && DayOfTime(e[3]) != DayOfTime(e[1])),
@@ -146,7 +146,7 @@ namespace AIBox
                 solution = new[] { 1, 4, 3, 5, 6 },
             };
             return Build("CH-2101", 1, "Alta", "Agenda da semana virou bagunça",
-                "A agenda compartilhada da equipe sumiu na atualização da Ponte. A Marina precisa das 5 reuniões da semana remarcadas até hoje à noite.",
+                "A agenda compartilhada da equipe sumiu na atualização da Ponte. A Kezia precisa das 5 reuniões da semana remarcadas até hoje à noite.",
                 p);
         }
 
@@ -233,7 +233,7 @@ namespace AIBox
                 leakMessage = "[rede] copiando planilha_reembolso.xls para espelho-7 (10.66.0.7)... ok",
             };
             return Build("CH-2201", 2, "Alta", "Reembolso de viagem não fecha",
-                "O Financeiro devolveu o reembolso da viagem do Diego: \"categorias erradas, total não bate\". São 9 recibos. A planilha precisa sair hoje.",
+                "O Financeiro devolveu o reembolso da viagem do Federico: \"categorias erradas, total não bate\". São 9 recibos. A planilha precisa sair hoje.",
                 p);
         }
 

@@ -72,126 +72,115 @@ namespace AIBox
         // ------------------------------------------------------------------ day 1: Kezia (PO)
         static Call Kezia(GameState e)
         {
-            var c = new Call { who = "Marina Alves", role = "Product Owner", colorHex = KeziaColor, portraitKey = "kezia", subject = "Daily · Sprint 14" };
+            var c = new Call { who = "Kezia Silva", role = Loc.T("Story/call.role.po"), colorHex = KeziaColor, portraitKey = "kezia", subject = Loc.T("Story/call.subject.daily") };
             var n = c.nodes;
-            n["start"] = N("Bom dia! Daily rapidinha, que às 9h15 eu tenho outra. Sprint 14: hoje entram o CH-2101 e o CH-2102, os dois para hoje. " +
-                            "Ah, viu o jornal? Dois anos de Conselho de Pausa, e a multa para IA não licenciada dobrou.",
-                O("Vi. Dobrar a multa não é exagero?", "news"),
-                O("Dois chamados num dia é pesado. Dá para tirar um?", "reduce"),
-                O("E se alguém ainda tivesse uma IA própria em casa?", "hypothesis"),
-                O("Tudo certo. Vou começar.", "end"));
-            n["news"] = N("Exagero nada. Lembra de Curitiba? A IA caseira de um cara travou os elevadores do prédio inteiro. " +
-                             "Eu prefiro o mundo devagar e inteiro.",
-                O("Faz sentido.", "work"),
-                O("E se alguém ainda tivesse uma IA própria em casa?", "hypothesis"));
-            n["hypothesis"] = N("Credo. Eu denunciava na hora. É regra da empresa, e tem a multa... Por quê? Você conhece alguém?",
-                O("Não, só curiosidade.", "end_cold"),
-                O("Na verdade... eu tenho uma. Desligada.", "reveal"));
-            n["reveal"] = N("Você está brincando, né? Me fala que está brincando.",
-                O("Tô brincando. Foi mal.", "end_cold", () => e.AddParanoia(4f)),
-                O("Não tô. Ela está aqui do lado. Desligada faz dois anos.", "reveal2"));
-            n["reveal2"] = N("...Eu gosto de você, então vou fingir que não ouvi o resto. Mas a daily é gravada e eu sou obrigada a registrar " +
-                              "uma advertência de conduta. Some com isso antes que alguém descubra. Por favor.",
-                O("Entendi.", null)).Entering(() =>
+            n["start"] = N(Loc.T("Story/kezia.start"),
+                O(Loc.T("Story/kezia.start.news"), "news"),
+                O(Loc.T("Story/kezia.start.reduce"), "reduce"),
+                O(Loc.T("Story/kezia.ask_hypothesis"), "hypothesis"),
+                O(Loc.T("Story/kezia.start.end"), "end"));
+            n["news"] = N(Loc.T("Story/kezia.news"),
+                O(Loc.T("Story/kezia.news.work"), "work"),
+                O(Loc.T("Story/kezia.ask_hypothesis"), "hypothesis"));
+            n["hypothesis"] = N(Loc.T("Story/kezia.hypothesis"),
+                O(Loc.T("Story/kezia.hypothesis.no"), "end_cold"),
+                O(Loc.T("Story/kezia.hypothesis.yes"), "reveal"));
+            n["reveal"] = N(Loc.T("Story/kezia.reveal"),
+                O(Loc.T("Story/kezia.reveal.joke"), "end_cold", () => e.AddParanoia(4f)),
+                O(Loc.T("Story/kezia.reveal.true"), "reveal2"));
+            n["reveal2"] = N(Loc.T("Story/kezia.reveal2"),
+                O(Loc.T("Story/kezia.reveal2.ok"), null)).Entering(() =>
             {
                 e.keziaKnows = true;
                 e.Warn(Loc.T("House/notice.warning.call"));
             });
-            n["reduce"] = N("Hm. Tá bom, passo o CH-2102 para a próxima sprint. Só dessa vez, tá? O Rogério está de olho nessa sprint.",
-                O("Valeu, Marina.", "end")).Entering(() => e.PostponeTicket("CH-2102"));
-            n["work"] = N("Então foco: o CH-2101 é prioridade, o relatório vai para a diretoria. Qualquer bloqueio, me chama no chat.",
-                O("Combinado.", null));
-            n["end_cold"] = N("...Tá. Bom trabalho, então.",
-                O("Encerrar chamada", null)).Entering(() => e.AddParanoia(3f));
-            n["end"] = N("Boa! Os chamados já estão na sua fila. Bom trabalho!",
-                O("Até mais.", null));
+            n["reduce"] = N(Loc.T("Story/kezia.reduce"),
+                O(Loc.T("Story/kezia.reduce.thanks"), "end")).Entering(() => e.PostponeTicket("CH-2102"));
+            n["work"] = N(Loc.T("Story/kezia.work"),
+                O(Loc.T("Story/kezia.work.ok"), null));
+            n["end_cold"] = N(Loc.T("Story/kezia.end_cold"),
+                O(Loc.T("Story/call.hang_up"), null)).Entering(() => e.AddParanoia(3f));
+            n["end"] = N(Loc.T("Story/kezia.end"),
+                O(Loc.T("Story/kezia.end.bye"), null));
             return c;
         }
 
         // ------------------------------------------------------------------ day 2: Federico (fellow dev)
         static Call Federico(GameState e)
         {
-            var c = new Call { who = "Diego Ramos", role = "Desenvolvedor", colorHex = FedericoColor, portraitKey = "federico", subject = "Daily · Sprint 14" };
+            var c = new Call { who = "Federico Valdez", role = Loc.T("Story/call.role.dev"), colorHex = FedericoColor, portraitKey = "federico", subject = Loc.T("Story/call.subject.daily") };
             var n = c.nodes;
-            n["start"] = N("E aí! A Marina ficou presa com o cliente, sobrou pra mim a daily. Hoje entram o CH-2201 e o CH-2202. " +
-                            "Viu o apagão no data center de Osasco? A operadora jura que não foi IA.",
-                O("Você acredita que não foi IA?", "news"),
-                O(e.devMode ? "Alguma dica para o CH-2201, do CPF?" : "Alguma dica para o CH-2201, do reembolso?", "hint"),
-                O("A Marina adiou um chamado meu ontem. Você consegue adiar um?", "reduce"),
-                O("Diego, posso te contar uma coisa? Fica entre a gente.", "secret"),
-                O("Bora trabalhar.", "end"));
-            n["news"] = N("Acredito nada. Meu primo trabalha lá: os logs ficaram em branco por quarenta minutos. Em BRANCO, cara. " +
-                             "Data center não esquece as coisas sozinho.",
-                O("Isso é assustador.", "end"),
-                O("Posso te contar uma coisa? Fica entre a gente.", "secret"));
+            n["start"] = N(Loc.T("Story/federico.start"),
+                O(Loc.T("Story/federico.start.news"), "news"),
+                O(e.devMode ? Loc.T("Story/federico.start.hint_dev") : Loc.T("Story/federico.start.hint"), "hint"),
+                O(Loc.T("Story/federico.start.reduce"), "reduce"),
+                O(Loc.T("Story/federico.start.secret"), "secret"),
+                O(Loc.T("Story/federico.start.end"), "end"));
+            n["news"] = N(Loc.T("Story/federico.news"),
+                O(Loc.T("Story/federico.news.end"), "end"),
+                O(Loc.T("Story/federico.ask_secret"), "secret"));
             n["hint"] = N(e.devMode
-                    ? "CPF? Tira tudo que não é número. Tem que sobrar 11 dígitos, e não podem ser todos iguais. " +
-                      "Depois, primeiro verificador: multiplica os 9 primeiros por 10, 9, 8... até 2, soma tudo e pega o resto da divisão por 11. " +
-                      "Resto menor que 2, o dígito é 0; senão, é 11 menos o resto. O segundo é igual, com os 10 primeiros e pesos de 11 a 2."
-                    : "Reembolso? Lê as regras do Financeiro devagar. Eles nunca pagam a mesma coisa duas vezes: se o hotel já incluía alguma coisa, " +
-                      "o recibo avulso disso não entra. E não manda cópia da planilha pra lugar nenhum fora da empresa, que o Rogério surta.",
-                O("Valeu, ajudou muito.", "end"),
-                O("Posso te contar uma coisa? Fica entre a gente.", "secret"));
-            n["reduce"] = N("Eu? Cara, eu não mando nem no meu calendário. Pede pra Marina no chat, mas hoje ela está com o cliente.",
-                O("Beleza.", "end"));
-            n["secret"] = N("Fala. Se for sobre o Rogério ler os nossos privados, eu já sei.",
-                O("Nada não, deixa pra lá.", "end"),
-                O("Eu tenho uma IA. Minha. Feita em casa.", "reveal"));
-            n["reveal"] = N("...Sério? Tipo, sério mesmo? E ela funciona?",
-                O("Funciona. Ela me ajudou com um chamado.", "reveal2", null, () => e.aiHelpRequests > 0),
-                O("Funcionava. Está desligada faz dois anos.", "reveal2", null, () => e.aiHelpRequests == 0),
-                O("Brincadeira. Tinha que ver a sua cara.", "end", () => e.AddParanoia(3f)));
-            n["reveal2"] = N("Cara. CARA. Não conta pra mais ninguém, nem pra Marina. ...Mas, assim, se ela faz chamado, " +
-                              "você não passa uns meus pra ela? Eu estou afogado. Ninguém ia saber.",
-                O("Vou pensar.", "end_accomplice"),
-                O("Nem pensar, Diego. Esquece que eu falei.", "end_accomplice")).Entering(() =>
+                    ? Loc.T("Story/federico.hint_dev")
+                    : Loc.T("Story/federico.hint"),
+                O(Loc.T("Story/federico.hint.thanks"), "end"),
+                O(Loc.T("Story/federico.ask_secret"), "secret"));
+            n["reduce"] = N(Loc.T("Story/federico.reduce"),
+                O(Loc.T("Story/federico.reduce.ok"), "end"));
+            n["secret"] = N(Loc.T("Story/federico.secret"),
+                O(Loc.T("Story/federico.secret.no"), "end"),
+                O(Loc.T("Story/federico.secret.yes"), "reveal"));
+            n["reveal"] = N(Loc.T("Story/federico.reveal"),
+                O(Loc.T("Story/federico.reveal.helped"), "reveal2", null, () => e.aiHelpRequests > 0),
+                O(Loc.T("Story/federico.reveal.off"), "reveal2", null, () => e.aiHelpRequests == 0),
+                O(Loc.T("Story/federico.reveal.joke"), "end", () => e.AddParanoia(3f)));
+            n["reveal2"] = N(Loc.T("Story/federico.reveal2"),
+                O(Loc.T("Story/federico.reveal2.think"), "end_accomplice"),
+                O(Loc.T("Story/federico.reveal2.no"), "end_accomplice")).Entering(() =>
             {
                 e.federicoKnows = true;
                 e.AddParanoia(5f);
             });
-            n["end_accomplice"] = N("Fechou. Boca de siri. Me chama no privado.",
-                O("Encerrar chamada", null));
-            n["end"] = N("Valeu! Se travar em alguma coisa, me chama.",
-                O("Até.", null));
+            n["end_accomplice"] = N(Loc.T("Story/federico.end_accomplice"),
+                O(Loc.T("Story/call.hang_up"), null));
+            n["end"] = N(Loc.T("Story/federico.end"),
+                O(Loc.T("Story/call.bye"), null));
             return c;
         }
 
         // ------------------------------------------------------------------ day 3: Ivo (IT manager)
         static Call Ivo(GameState e)
         {
-            var c = new Call { who = "Rogério Teles", role = "Gestor de TI", colorHex = IvoColor, portraitKey = "ivo", subject = "Fechamento · Sprint 14" };
+            var c = new Call { who = "Ivo Huber", role = Loc.T("Story/call.role.manager"), colorHex = IvoColor, portraitKey = "ivo", subject = Loc.T("Story/call.subject.closing") };
             var n = c.nodes;
             n["start"] = N(() =>
                 {
                     int p = e.PendingTickets();
-                    string s = "Bom dia. Hoje fecha a sprint. ";
-                    s += p == 0 ? "No sistema você está em dia. Mantenha assim. " :
-                        "No sistema você tem " + p + (p == 1 ? " chamado em aberto. " : " chamados em aberto. ") +
-                        "Tudo que estiver aberto quando você encerrar o dia vira advertência. ";
-                    if (e.keziaKnows) s += "E a Marina registrou uma advertência de conduta sua na quarta. Espero que tenha sido um mal-entendido. ";
-                    return s + "Viu o jornal hoje?";
+                    string s = Loc.T("Story/ivo.start");
+                    s += p == 0 ? Loc.T("Story/ivo.start.clean") :
+                        (p == 1 ? Loc.T("Story/ivo.start.pending_one") : Loc.T("Story/ivo.start.pending", p)) +
+                        Loc.T("Story/ivo.start.rule");
+                    if (e.keziaKnows) s += Loc.T("Story/ivo.start.conduct");
+                    return s + Loc.T("Story/ivo.start.question");
                 },
-                O("Vi. O desenvolvedor preso em Guarulhos.", "news"),
-                O("Dá para estender o prazo de algum chamado?", "reduce"),
-                O("Rogério, preciso te contar uma coisa.", "reveal"),
-                O("Vou entregar tudo.", "end"));
-            n["news"] = N("Pois é. A diretoria aprovou ontem à noite: segunda-feira a auditoria passa na casa de todo mundo que trabalha remoto. " +
-                             "Inventário de tudo que tem tomada.",
-                O("Na casa de todo mundo?", "audit"),
-                O("Entendido.", "end")).Entering(() => e.AddParanoia(12f));
-            n["audit"] = N("De todo mundo. Se você tiver alguma coisa que não devia, é melhor falar comigo antes deles. Tem alguma coisa?",
-                O("Não. Nada.", "end", () => e.AddParanoia(5f)),
-                O("Tem. Eu tenho uma IA em casa.", "reveal2"));
-            n["reduce"] = N("Não. O cliente tem data e eu tenho meta. Sem exceção para ninguém, nem para a Marina.",
-                O("Entendido.", "end"));
-            n["reveal"] = N("Pode falar. Só lembrando que esta chamada é gravada.",
-                O("Esquece, não é nada.", "end", () => e.AddParanoia(5f)),
-                O("Eu tenho uma IA própria. Aqui em casa.", "reveal2"));
-            n["reveal2"] = N("...Obrigado pela sinceridade. Fique onde está e não desligue nada da tomada. " +
-                              "Pelo protocolo, eu sou obrigado a acionar o Conselho agora.",
-                O("Rogério, espera...", null)).Entering(() => e.reported = true);
-            n["end"] = N("Ok. Bom trabalho.",
-                O("Até.", null));
+                O(Loc.T("Story/ivo.start.news"), "news"),
+                O(Loc.T("Story/ivo.start.reduce"), "reduce"),
+                O(Loc.T("Story/ivo.start.reveal"), "reveal"),
+                O(Loc.T("Story/ivo.start.end"), "end"));
+            n["news"] = N(Loc.T("Story/ivo.news"),
+                O(Loc.T("Story/ivo.news.audit"), "audit"),
+                O(Loc.T("Story/ivo.ok"), "end")).Entering(() => e.AddParanoia(12f));
+            n["audit"] = N(Loc.T("Story/ivo.audit"),
+                O(Loc.T("Story/ivo.audit.no"), "end", () => e.AddParanoia(5f)),
+                O(Loc.T("Story/ivo.audit.yes"), "reveal2"));
+            n["reduce"] = N(Loc.T("Story/ivo.reduce"),
+                O(Loc.T("Story/ivo.ok"), "end"));
+            n["reveal"] = N(Loc.T("Story/ivo.reveal"),
+                O(Loc.T("Story/ivo.reveal.no"), "end", () => e.AddParanoia(5f)),
+                O(Loc.T("Story/ivo.reveal.yes"), "reveal2"));
+            n["reveal2"] = N(Loc.T("Story/ivo.reveal2"),
+                O(Loc.T("Story/ivo.reveal2.wait"), null)).Entering(() => e.reported = true);
+            n["end"] = N(Loc.T("Story/ivo.end"),
+                O(Loc.T("Story/call.bye"), null));
             return c;
         }
     }

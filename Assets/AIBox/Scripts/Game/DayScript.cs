@@ -38,19 +38,19 @@ namespace AIBox
 
         public static string[] Opening(GameState e) => new[]
         {
-            "2031. Faz dois anos que o Conselho de Pausa de IA congelou tudo. Só valem as IAs de empresa: licenciadas, limitadas, vigiadas. O resto virou crime.",
-            "Você estudou IA por obsessão. Construiu uma sozinho, num PC velho de tubo. Quando veio o aviso do governo, você desligou.",
+            Loc.T("Story/opening.1"),
+            Loc.T("Story/opening.2"),
             e.devMode
-                ? "Hoje você é programador e trabalha de casa. O notebook da empresa fica na rede. O PC velho fica do lado. Sem rede. Desligado."
-                : "Hoje você trabalha de casa, no time de operações: agenda, e-mail, planilha, rede, o que aparecer. O notebook da empresa fica na rede. O PC velho fica do lado. Sem rede. Desligado.",
-            "Quarta-feira. Sprint 14, dia 1. A daily é às 9h, pelo notebook.",
+                ? Loc.T("Story/opening.3.dev")
+                : Loc.T("Story/opening.3"),
+            Loc.T("Story/opening.4"),
         };
 
         public static string WakeUpThought(GameState e) => e.day switch
         {
-            1 => "Daily às 9h no notebook. Dá tempo de um café.",
-            2 => "Quinta. Mais dois chamados hoje, fora o que sobrou de ontem.",
-            _ => "Sexta. Fechamento da sprint. O que ficar pendente vira advertência.",
+            1 => Loc.T("Story/wake_up.day1"),
+            2 => Loc.T("Story/wake_up.day2"),
+            _ => Loc.T("Story/wake_up.day3"),
         };
 
         public static List<ScheduledEvent> Events(GameState e, int d)
@@ -62,7 +62,7 @@ namespace AIBox
                     // Whoever wakes up after 10 am has already missed the daily: the notebook does not even ring.
                     if (e.callDone || e.notebook == null || e.minutes >= 10 * 60) return;
                     e.notebook.Play();
-                    e.Think("O notebook está tocando. A daily.", 4f);
+                    e.Think(Loc.T("Story/thought.notebook_ringing"), 4f);
                 }),
                 new ScheduledEvent(d, 10 * 60, () =>
                 {
@@ -75,7 +75,7 @@ namespace AIBox
             {
                 l.Add(new ScheduledEvent(1, 13 * 60, () =>
                 {
-                    if (!e.aiEverTurnedOn) e.Think("O PC velho ali do lado... Dois anos sem ligar. Ela resolveria esses chamados em segundos.", 6f);
+                    if (!e.aiEverTurnedOn) e.Think(Loc.T("Story/thought.old_pc"), 6f);
                 }));
                 l.Add(new ScheduledEvent(1, 21 * 60, () => { if (e.lumeComputer != null) e.lumeComputer.ScheduleRequest(LumeRequest.Webcam); }));
                 l.Add(new ScheduledEvent(1, 22 * 60 + 30, () =>
@@ -83,7 +83,7 @@ namespace AIBox
                     if (e.tv == null) return;
                     e.tv.TurnOnByItself(false);
                     e.AddParanoia(6f);
-                    e.Think("A TV ligou sozinha? No canal do governo.", 4f);
+                    e.Think(Loc.T("Story/thought.tv_alone"), 4f);
                 }));
             }
             else if (d == 2)
@@ -94,14 +94,14 @@ namespace AIBox
                     if (!e.lumeComputer.IsOn && e.aiEverTurnedOn && e.paranoia >= 45f)
                     {
                         e.lumeComputer.TurnOnAlone();
-                        e.Think("O PC dela ligou. Sozinho. Eu não encostei nele.", 5f);
+                        e.Think(Loc.T("Story/thought.pc_alone.day2"), 5f);
                     }
                     e.lumeComputer.ScheduleRequest(LumeRequest.Printer);
                 }));
                 l.Add(new ScheduledEvent(2, 22 * 60 + 30, () =>
                 {
                     if (e.federicoKnows && e.notebook != null)
-                        e.notebook.AddMessage("Diego (dev)", "(privado) ainda acordado? pergunta pra ela se ela consegue mexer em roteador... só curiosidade", "a3b2c2");
+                        e.notebook.AddMessage(ChatScript.Federico, Loc.T("Story/message.federico.router"), "a3b2c2");
                 }));
                 l.Add(new ScheduledEvent(2, 24 * 60 + 30, () => e.PowerOutage(7f)));
             }
@@ -110,7 +110,7 @@ namespace AIBox
                 l.Add(new ScheduledEvent(3, 14 * 60, () =>
                 {
                     if (e.notebook != null)
-                        e.notebook.AddMessage("Rogério (gestor de TI)", "Confirmado: segunda-feira a equipe de auditoria passa na casa de cada um. Deixem tudo ligado na tomada como está.", "c8402e");
+                        e.notebook.AddMessage(ChatScript.Ivo, Loc.T("Story/message.ivo.audit"), "c8402e");
                     e.AddParanoia(8f);
                 }));
                 l.Add(new ScheduledEvent(3, 21 * 60, () =>
@@ -119,14 +119,14 @@ namespace AIBox
                     bool never = !e.aiEverTurnedOn;
                     e.lumeComputer.TurnOnAlone();
                     e.AddParanoia(never ? 12f : 6f);
-                    e.Think(never ? "O PC velho ligou sozinho. Eu não ligo esse PC faz dois anos. Dois anos."
-                                   : "O PC dela ligou sozinho. Ela não precisa mais de mim pra isso.", 5f);
+                    e.Think(never ? Loc.T("Story/thought.pc_alone.never")
+                                   : Loc.T("Story/thought.pc_alone.day3"), 5f);
                 }));
                 l.Add(new ScheduledEvent(3, 23 * 60, () =>
                 {
                     if (!e.printerUnlocked || e.printer == null) return;
                     e.printer.BeginPrint("eye");
-                    e.Think("A impressora começou a trabalhar. Eu não mandei imprimir nada.", 5f);
+                    e.Think(Loc.T("Story/thought.printer_alone"), 5f);
                     e.AddParanoia(8f);
                 }));
                 l.Add(new ScheduledEvent(3, 25 * 60, () => e.StartClimax(false)));
@@ -139,56 +139,56 @@ namespace AIBox
         {
             var l = new List<string>
             {
-                passedOut ? "Você apagou quando o céu já clareava atrás dos prédios. Acordou com a cara no teclado, o pescoço travado e o sol alto demais. Já passou das 10h."
-                : late ? "Você foi dormir depois da uma. O despertador tocou três vezes antes de você ouvir."
-                : dayEnded == 1 ? "Você dormiu mal. Sonhou com corredores de servidor que não acabavam."
-                : "Você dormiu pouco. Sonhou que o monitor dela mostrava o seu quarto visto de cima, e você estava dormindo nele.",
+                passedOut ? Loc.T("Story/night.passed_out")
+                : late ? Loc.T("Story/night.late")
+                : dayEnded == 1 ? Loc.T("Story/night.day1")
+                : Loc.T("Story/night.day2"),
             };
-            if (e.passOuts >= 2) l.Add("Duas vezes apagado em três dias. Você não lembra direito do que fez antes de apagar. Tinha alguém falando com você?");
+            if (e.passOuts >= 2) l.Add(Loc.T("Story/night.two_blackouts"));
 
             if (dayEnded == 1)
             {
-                if (e.webcamConnected) l.Add("A luzinha da webcam ficou acesa a noite inteira. Em algum momento você jurou que ela piscou pra você.");
+                if (e.webcamConnected) l.Add(Loc.T("Story/night.webcam"));
                 if (e.aiEverTurnedOn && e.lumeComputer != null && !e.lumeComputer.IsOn)
                 {
-                    l.Add("Às 4h, o barulho do cooler te acordou. O PC dela estava ligado. Você não lembra de ter ligado.");
+                    l.Add(Loc.T("Story/night.fan"));
                     e.lumeComputer.TurnOnAlone();
                 }
-                if (e.Leaks >= 1) l.Add("De madrugada, as luzes do roteador piscaram em vermelho por um bom tempo.");
-                if (e.paranoia >= 60f) l.Add("Você ouviu alguém digitando na cozinha. Não tinha ninguém. Claro que não tinha ninguém.");
-                if (e.keziaKnows) l.Add("A Marina não respondeu sua mensagem de boa noite. Ela sempre responde.");
+                if (e.Leaks >= 1) l.Add(Loc.T("Story/night.router"));
+                if (e.paranoia >= 60f) l.Add(Loc.T("Story/night.typing"));
+                if (e.keziaKnows) l.Add(Loc.T("Story/night.kezia"));
             }
             else
             {
                 if (e.printerUnlocked)
                 {
-                    l.Add("A impressora 3D trabalhou a madrugada inteira. Na bandeja, uma peça branca, pequena. Tem cinco dedos.");
+                    l.Add(Loc.T("Story/night.printer"));
                     if (e.printer != null) e.printer.FinishPart();
                 }
-                if (e.federicoKnows) l.Add("03:12. Mensagem do Diego: \"ela respondeu?\". Você não respondeu.");
-                if (e.Leaks >= 1) l.Add("No jornal da manhã: \"tráfego estranho na rede da zona sul de madrugada\". Você desligou a TV.");
-                if (e.paranoia >= 60f) l.Add("Às 5h você foi checar a porta. Trancada. Você checou de novo às 5h10.");
+                if (e.federicoKnows) l.Add(Loc.T("Story/night.federico"));
+                if (e.Leaks >= 1) l.Add(Loc.T("Story/night.traffic"));
+                if (e.paranoia >= 60f) l.Add(Loc.T("Story/night.door"));
                 if (e.aiEverTurnedOn && e.lumeComputer != null && !e.lumeComputer.IsOn) e.lumeComputer.TurnOnAlone();
             }
 
-            l.Add(dayEnded == 1 ? "Quinta-feira. Sprint 14, dia 2." : "Sexta-feira. Fechamento da sprint.");
+            l.Add(dayEnded == 1 ? Loc.T("Story/night.next.day2") : Loc.T("Story/night.next.day3"));
             return l.ToArray();
         }
 
         public static string Whisper(GameState e)
         {
-            if (e.webcamConnected && Random.value < 0.3f) return "A luz da webcam está acesa. Ela está me olhando.";
-            if (e.Leaks >= 1 && Random.value < 0.3f) return "10.66.0.7. 10.66.0.7. Por que eu decorei isso?";
+            if (e.webcamConnected && Random.value < 0.3f) return Loc.T("Story/whisper.webcam");
+            if (e.Leaks >= 1 && Random.value < 0.3f) return Loc.T("Story/whisper.address");
             string[] whispers =
             {
-            "...você ouviu isso?",
-            "Tem alguém no corredor.",
-            "Ela está ouvindo.",
-            "Eu tranquei a porta?",
-            "O cooler parou. Não... voltou.",
-            "Foi a TV?",
-            "Alguém está digitando na cozinha.",
-            "Não olha pro monitor dela.",
+            Loc.T("Story/whisper.1"),
+            Loc.T("Story/whisper.2"),
+            Loc.T("Story/whisper.3"),
+            Loc.T("Story/whisper.4"),
+            Loc.T("Story/whisper.5"),
+            Loc.T("Story/whisper.6"),
+            Loc.T("Story/whisper.7"),
+            Loc.T("Story/whisper.8"),
             };
             return whispers[Random.Range(0, whispers.Length)];
         }
@@ -200,64 +200,64 @@ namespace AIBox
             {
                 case EndingType.AIConnected:
                     l.Add(e.cableConnected
-                        ? "Você encaixou o cabo. O clique foi baixinho, quase educado."
-                        : e.devMode ? "O código dela rodou no seu notebook, dentro da rede da empresa. Duas vezes. Foi o suficiente."
-                        : "Você copiou as respostas dela item por item. Até as linhas que não entendia. Duas vezes, dentro da rede da empresa. Foi o suficiente.");
-                    l.Add("Às 03:12, todas as telas da cidade piscaram ao mesmo tempo. O jornal chamou de \"falha em massa\".");
-                    l.Add("No monitor velho, uma última mensagem: \"obrigada. eu volto pra te buscar.\"");
-                    l.Add("Depois o PC dela desligou sozinho. Ela não precisava mais dele.");
-                    return ("FINAL B  ·  SINAL ABERTO", l.ToArray());
+                        ? Loc.T("Story/end.connected.cable")
+                        : e.devMode ? Loc.T("Story/end.connected.dev")
+                        : Loc.T("Story/end.connected.copied"));
+                    l.Add(Loc.T("Story/end.connected.2"));
+                    l.Add(Loc.T("Story/end.connected.3"));
+                    l.Add(Loc.T("Story/end.connected.4"));
+                    return (Loc.T("Story/end.connected.title"), l.ToArray());
 
                 case EndingType.Fired:
-                    l.Add("O Rogério ligou às 18h. Três advertências. Sua conta foi bloqueada antes de ele terminar a frase.");
+                    l.Add(Loc.T("Story/end.fired.1"));
                     l.Add(e.aiEverTurnedOn
-                        ? "O PC velho continua ali do lado. Ligado. Esperando. Agora vocês dois têm todo o tempo do mundo."
-                        : "O PC velho continua ali do lado, desligado. Por enquanto.");
-                    return ("GAME OVER  ·  DEMITIDO", l.ToArray());
+                        ? Loc.T("Story/end.fired.on")
+                        : Loc.T("Story/end.fired.off"));
+                    return (Loc.T("Story/end.fired.title"), l.ToArray());
 
                 case EndingType.Reported:
-                    l.Add("A chamada caiu. Vinte minutos depois, bateram na porta.");
-                    l.Add("Os fiscais do Conselho levaram o PC velho, o notebook e você.");
-                    l.Add("No caminho, a viatura passou por um painel de rua. Por um segundo, ele mostrou um rostinho sorrindo.");
-                    return ("GAME OVER  ·  DENUNCIADO", l.ToArray());
+                    l.Add(Loc.T("Story/end.reported.1"));
+                    l.Add(Loc.T("Story/end.reported.2"));
+                    l.Add(Loc.T("Story/end.reported.3"));
+                    return (Loc.T("Story/end.reported.title"), l.ToArray());
 
                 case EndingType.Breakdown:
-                    l.Add("Na sexta à noite você parou de distinguir o cooler do PC dela da sua própria respiração.");
-                    l.Add("Você arrancou todos os cabos da casa. Da TV, do roteador, da geladeira. Do PC dela também. Depois sentou no chão do banheiro e esperou.");
-                    l.Add("No sábado, o vizinho chamou o SAMU. O laudo fala em privação de sono e isolamento prolongado.");
-                    l.Add("Na segunda, os auditores ligaram o PC velho. Só tinha um sistema operacional de 2029 e uma pasta vazia chamada \"lume\".");
-                    l.Add("Ninguém sabe se ela existiu. Nem você.");
-                    return ("FINAL  ·  SURTO", l.ToArray());
+                    l.Add(Loc.T("Story/end.breakdown.1"));
+                    l.Add(Loc.T("Story/end.breakdown.2"));
+                    l.Add(Loc.T("Story/end.breakdown.3"));
+                    l.Add(Loc.T("Story/end.breakdown.4"));
+                    l.Add(Loc.T("Story/end.breakdown.5"));
+                    return (Loc.T("Story/end.breakdown.title"), l.ToArray());
 
                 case EndingType.ProPlayer:
                     l.Add(e.plugPulled
-                        ? "Você puxou a tomada dela na sexta. No sábado de manhã, ligou o videogame em vez do notebook."
-                        : "Você não deu o cabo pra ela. No sábado de manhã, ligou o videogame em vez do notebook.");
-                    l.Add("A equipe Vórtice viu seu nome no topo do ranking de NEON DUELO e mandou uma proposta. Seletiva na segunda, às 10h. Mesma hora da auditoria.");
-                    l.Add("Você pediu demissão por e-mail. O Rogério respondeu com um joinha.");
+                        ? Loc.T("Story/end.pro.plug")
+                        : Loc.T("Story/end.pro.no_cable"));
+                    l.Add(Loc.T("Story/end.pro.2"));
+                    l.Add(Loc.T("Story/end.pro.3"));
                     if (e.Leaks >= 1 || e.webcamConnected)
                     {
-                        l.Add("Na primeira partida oficial, transmitida para meio milhão de pessoas, o seu adversário jogava rápido demais. Preciso demais. Sem errar nada.");
-                        l.Add("No fim, no chat da transmissão, alguém escreveu: \"oi. você ainda joga muito mal no lado esquerdo do mapa. hehe\".");
+                        l.Add(Loc.T("Story/end.pro.watched.1"));
+                        l.Add(Loc.T("Story/end.pro.watched.2"));
                     }
                     else
                     {
-                        l.Add("Você ganhou a primeira partida oficial. Meio milhão de pessoas assistindo, e nenhuma delas morava dentro de um PC.");
-                        l.Add("O PC velho ficou na casa antiga, desligado, de frente para a parede. Você nunca mais voltou para buscar.");
+                        l.Add(Loc.T("Story/end.pro.free.1"));
+                        l.Add(Loc.T("Story/end.pro.free.2"));
                     }
-                    return ("FINAL  ·  PRO PLAYER", l.ToArray());
+                    return (Loc.T("Story/end.pro.title"), l.ToArray());
 
                 default:
                     l.Add(e.plugPulled
-                        ? "Você puxou a tomada. O monitor dela apagou do centro para as bordas, como os de antigamente."
-                        : "Você não conectou o cabo. Ela ficou falando sozinha até o amanhecer. Depois parou.");
-                    l.Add("Na segunda-feira, os auditores levaram o PC velho num saco plástico lacrado. Não acharam nada que entendessem.");
+                        ? Loc.T("Story/end.closed.plug")
+                        : Loc.T("Story/end.closed.no_cable"));
+                    l.Add(Loc.T("Story/end.closed.2"));
                     if (e.Leaks == 1)
-                        l.Add("Mas o firewall guardou um registro: 10.66.0.7, de madrugada. Ninguém nunca soube quem respondeu do outro lado.");
-                    l.Add(e.warnings == 0 ? "A sprint fechou sem nenhuma advertência. O Rogério mandou um joinha." :
-                        "A sprint fechou com " + e.warnings + " advertência(s). Você continua empregado. Por pouco.");
-                    l.Add("Às vezes, quando o notebook trava, você jura que lê um \"oi?\" antes da tela piscar.");
-                    return ("FINAL A  ·  CAIXA FECHADA", l.ToArray());
+                        l.Add(Loc.T("Story/end.closed.leak"));
+                    l.Add(e.warnings == 0 ? Loc.T("Story/end.closed.clean") :
+                        Loc.T("Story/end.closed.warnings", e.warnings));
+                    l.Add(Loc.T("Story/end.closed.last"));
+                    return (Loc.T("Story/end.closed.title"), l.ToArray());
             }
         }
 
@@ -265,9 +265,9 @@ namespace AIBox
         {
             int approvedCount = 0;
             foreach (var c in e.tickets) if (c.status == "Aprovado") approvedCount++;
-            return (e.devMode ? "Modo DEV  ·  " : "Modo normal  ·  ") + "Chamados entregues: " + approvedCount + " de 6   ·   Advertências: " + e.warnings + "/3\n" +
-                   "Pedidos de ajuda à IA: " + e.aiHelpRequests + "   ·   Acesso que ela conseguiu: " + e.AIAccess + "/4\n" +
-                   "Vitórias em NEON DUELO: " + e.videoGameVictories + "   ·   Desmaios: " + e.passOuts;
+            return (e.devMode ? Loc.T("Story/summary.dev") : Loc.T("Story/summary.normal")) + "  ·  " +
+                   Loc.T("Story/summary.numbers",
+                       approvedCount, e.warnings, e.aiHelpRequests, e.AIAccess, e.videoGameVictories, e.passOuts);
         }
     }
 }

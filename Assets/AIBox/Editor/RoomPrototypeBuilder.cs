@@ -131,6 +131,7 @@ namespace AIBox.EditorTools
             Cylinder("Ashtray", window, new Vector3(2.42f, 0.94f, 0.52f), 0.05f, 0.012f, mMetal);
             Box("Cigarette_Butt", window, new Vector3(2.43f, 0.95f, 0.53f), new Vector3(0.035f, 0.008f, 0.008f), mMug);
             var cigaretteObject = HouseItem(cigarettePack, HouseObjectType.Cigarette, "House/object.cigarettes");
+            AimArea(cigarettePack.transform, window, new Vector3(2.4f, 1.02f, 0.44f), new Vector3(0.2f, 0.22f, 0.36f));
 
             // Baseboards
             Box("Baseboard_North", bedroom, new Vector3(0f, 0.04f, 1.995f), new Vector3(5f, 0.08f, 0.02f), mBaseboard);
@@ -347,6 +348,7 @@ namespace AIBox.EditorTools
             var videoGameComponent = videoGame.gameObject.AddComponent<VideoGame>();
             videoGameComponent.displayName = "House/object.console";
             videoGameComponent.tv = interactiveTV;
+            AimArea(videoGame, tvCorner, new Vector3(1.76f, 0.58f, -1.66f), new Vector3(0.38f, 0.32f, 0.46f));
             Box("Rug", tvCorner, new Vector3(1.35f, 0.005f, -0.75f), new Vector3(1.6f, 0.01f, 1.2f), mRug);
             var beanbag = Sphere("Beanbag", tvCorner, new Vector3(1.35f, 0.2f, -0.45f), new Vector3(0.75f, 0.42f, 0.75f), mBeanbag);
             Label(beanbag, "House/object.beanbag");
@@ -355,6 +357,7 @@ namespace AIBox.EditorTools
             var controllerComponent = controller2.AddComponent<VideoGame>();
             controllerComponent.displayName = "House/object.controller";
             controllerComponent.redirectTo = videoGameComponent;
+            AimArea(controller2.transform, tvCorner, new Vector3(1.0f, 0.08f, -0.7f), new Vector3(0.34f, 0.16f, 0.3f));
 
             // ---------- City outside (concrete jungle) ----------
             var city = Group("City");
@@ -475,7 +478,9 @@ namespace AIBox.EditorTools
             houseObjects.Add(HouseItem(sink, HouseObjectType.Sink, "House/object.bathroom_sink"));
             var mirror = Box("Mirror", bathroom, new Vector3(-1.45f, 1.55f, -4.33f), new Vector3(0.45f, 0.6f, 0.02f), mMirror);
             houseObjects.Add(HouseItem(mirror, HouseObjectType.Mirror, "House/object.mirror"));
-            var smallCabinet = Box("Medicine_Cabinet", bathroom, new Vector3(-2.0f, 1.5f, -4.27f), new Vector3(0.36f, 0.46f, 0.12f), mWhite);
+            // On the wall with the doorway, facing the shower: next to the sink there is no room, and behind the shower it could not be aimed at.
+            var smallCabinet = Box("Medicine_Cabinet", bathroom, new Vector3(-1.02f, 1.5f, -3.68f), new Vector3(0.36f, 0.46f, 0.12f), mWhite);
+            smallCabinet.transform.localEulerAngles = new Vector3(0f, -90f, 0f);
             Box("Cross", smallCabinet.transform, new Vector3(0f, 0f, 0.55f), new Vector3(0.3f, 0.08f, 0.1f), mRedLed);
             Box("Cross_V", smallCabinet.transform, new Vector3(0f, 0f, 0.55f), new Vector3(0.08f, 0.24f, 0.1f), mRedLed);
             houseObjects.Add(HouseItem(smallCabinet, HouseObjectType.Medicine, "House/object.medicine_cabinet"));
@@ -516,6 +521,8 @@ namespace AIBox.EditorTools
             Box("Door_Leaf", apartmentHinge, new Vector3(0f, 1.025f, -0.45f), new Vector3(0.05f, 2.05f, 0.9f), mDoor);
             Box("Handle_Inside", apartmentHinge, new Vector3(-0.05f, 1.0f, -0.8f), new Vector3(0.06f, 0.02f, 0.12f), mMetal);
             Box("Handle_Outside", apartmentHinge, new Vector3(0.05f, 1.0f, -0.8f), new Vector3(0.06f, 0.02f, 0.12f), mMetal);
+            // On the leaf itself, so it turns with the door (loose in the doorway it floated and blocked the way).
+            Box("Number_2201", apartmentHinge, new Vector3(0.03f, 1.6f, -0.45f), new Vector3(0.01f, 0.08f, 0.2f), mSteel);
             Box("Chain", apartmentHinge, new Vector3(-0.035f, 1.35f, -0.72f), new Vector3(0.01f, 0.03f, 0.18f), mSteel);
             var apartmentDoor = apartmentHinge.gameObject.AddComponent<ApartmentDoor>();
             apartmentDoor.displayName = "House/object.apartment_door";
@@ -530,10 +537,10 @@ namespace AIBox.EditorTools
             Box("Floor_Hallway", hallway, new Vector3(5.9f, -0.15f, -3.375f), new Vector3(6.2f, 0.3f, 1.65f), mCeramicFloor);
             Box("Ceiling_Hallway", hallway, new Vector3(5.9f, 2.75f, -3.375f), new Vector3(6.2f, 0.3f, 1.65f), mCeiling);
             Box("Wall_North_Hallway", hallway, new Vector3(5.975f, 1.3f, -2.4f), new Vector3(6.65f, 3.0f, 0.3f), mWall);
-            Box("Wall_South_Hallway", hallway, new Vector3(5.975f, 1.3f, -4.35f), new Vector3(6.65f, 3.0f, 0.3f), mWall);
+            // The south wall has an opening (x 7.6 to 9.0) to the corridors that go around the apartment.
+            Box("Wall_South_Hallway", hallway, new Vector3(5.125f, 1.3f, -4.35f), new Vector3(4.95f, 3.0f, 0.3f), mWall);
             Box("Wall_Hallway_End", hallway, new Vector3(9.15f, 1.3f, -3.375f), new Vector3(0.3f, 3.0f, 2.25f), mWall);
             Box("Doormat", hallway, new Vector3(3.15f, 0.01f, -3.15f), new Vector3(0.45f, 0.02f, 0.8f), mBlanket);
-            Box("Number_2201", hallway, new Vector3(2.81f, 1.75f, -3.15f), new Vector3(0.01f, 0.08f, 0.2f), mSteel);
 
             // Elevator (north wall)
             var elevator = Group("Elevator", hallway);
@@ -582,6 +589,8 @@ namespace AIBox.EditorTools
                 "House/thought.neighbor.day2",
                 "House/thought.neighbor.day3",
             };
+
+            var corridorLights = Corridors(hallway, streetY, mWall, mCeramicFloor, mCeiling, mFrame, mDoor, mSteel, mMetal, mConcrete1, mLightBulb);
 
             var hallwayLight = NewLight("Hallway_Light", hallway, LightType.Point, new Vector3(5.9f, 2.35f, -3.375f), new Color(0.82f, 0.92f, 1f), 1.1f, 4.5f);
             Cylinder("Ceiling_Lamp_Hallway", hallway, new Vector3(5.9f, 2.58f, -3.375f), 0.16f, 0.06f, mLightBulb);
@@ -747,7 +756,7 @@ namespace AIBox.EditorTools
             state.printer = printerComponent;
             state.textScreen = textScreen;
             state.wakePoint = wakePoint;
-            state.houseLights = new[] { lampLight, kitchenLight, bathroomLight, skyLight, kitchenSkyLight, hallwayLight };
+            state.houseLights = new[] { lampLight, kitchenLight, bathroomLight, skyLight, kitchenSkyLight, hallwayLight, corridorLights[0], corridorLights[1], corridorLights[2] };
             state.minutesPerSecond = 0.2f; // 1 game hour = 5 real minutes
             deskComponent.state = state;
             apartmentDoor.state = state;
@@ -852,6 +861,121 @@ namespace AIBox.EditorTools
                 textureImporter.SaveAndReimport();
             }
             return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+        }
+
+        /// <summary>
+        /// The rest of the 22nd floor: from the end of the hallway, a corridor goes south, another west (behind the kitchen)
+        /// and a last one north, up to a locked door. It goes around the apartment by the sides without a bedroom window;
+        /// the south corridor has windows on both sides, so the kitchen still sees the city through them.
+        /// Returns the three lights (the building ones go out in the blackout too).
+        /// </summary>
+        static Light[] Corridors(Transform hallway, float streetY, Material wall, Material floor, Material ceiling, Material frame,
+            Material door, Material steel, Material metal, Material concrete, Material bulb)
+        {
+            var g = Group("Corridors", hallway);
+            // South: x 7.6 to 9.0, z -4.2 to -8.4. West: z -8.4 to -9.8, x -4.4 to 9.0. North: x -4.4 to -3.0, z -8.4 to -1.0.
+            FloorAndCeiling(g, "South", 7.3f, 9.3f, -8.4f, -4.2f, floor, ceiling);
+            FloorAndCeiling(g, "West", -4.7f, 9.3f, -10.1f, -8.4f, floor, ceiling);
+            FloorAndCeiling(g, "North", -4.7f, -2.8f, -8.4f, -0.7f, floor, ceiling);
+
+            // South corridor: both walls with the same window (z -5.7 to -4.4, height 0.9 to 2.0), lined up with the kitchen one.
+            foreach (float x in new[] { 7.45f, 9.15f })
+            {
+                string side = x < 8f ? "_Inner" : "_Outer";
+                float end = x < 8f ? -8.4f : -10.1f; // the outer wall also closes the corner
+                WallZ(g, "Wall_South" + side + "_Lower", x, end, -4.2f, -0.2f, 0.9f, wall);
+                WallZ(g, "Wall_South" + side + "_Upper", x, end, -4.2f, 2.0f, 2.8f, wall);
+                WallZ(g, "Wall_South" + side + "_Far", x, end, -5.7f, 0.9f, 2.0f, wall);
+                WallZ(g, "Wall_South" + side + "_Near", x, -4.4f, -4.2f, 0.9f, 2.0f, wall);
+                Box("Corridor_Sill" + side, g, new Vector3(x, 0.91f, -5.05f), new Vector3(0.36f, 0.04f, 1.34f), frame);
+                Box("Corridor_Upright" + side, g, new Vector3(x, 1.45f, -5.05f), new Vector3(0.05f, 1.1f, 0.04f), frame);
+            }
+            var windowAim = new GameObject("Corridor_Window");
+            windowAim.transform.SetParent(g, false);
+            windowAim.transform.localPosition = new Vector3(9.15f, 1.45f, -5.05f);
+            windowAim.AddComponent<BoxCollider>().size = new Vector3(0.1f, 1.1f, 1.3f); // solid: nobody falls 22 floors
+            BuildingThoughts(windowAim, "corridor_window");
+            var glass = new GameObject("Inner_Window_Barrier");
+            glass.transform.SetParent(g, false);
+            glass.transform.localPosition = new Vector3(7.45f, 1.45f, -5.05f);
+            glass.AddComponent<BoxCollider>().size = new Vector3(0.1f, 1.1f, 1.3f);
+
+            // West corridor
+            WallX(g, "Wall_West_Inner", -8.25f, -3.0f, 7.6f, wall);
+            WallX(g, "Wall_West_Outer", -9.95f, -4.7f, 9.3f, wall);
+            // North corridor (the apartment's own west wall ends at x -2.8)
+            WallZ(g, "Wall_North_Outer", -4.55f, -10.1f, -0.7f, -0.2f, 2.8f, wall);
+            WallZ(g, "Wall_North_Inner", -2.9f, -8.4f, -0.7f, -0.2f, 2.8f, wall);
+            Box("Wall_North_End", g, new Vector3(-3.75f, 1.3f, -0.85f), new Vector3(1.9f, 3.0f, 0.3f), wall);
+
+            // Doors of the neighbors and what is left of the floor
+            CorridorDoor(g, "Apartment_2203", new Vector3(4.6f, 0f, -9.78f), 0f, "neighbor_2203", door, steel, metal);
+            CorridorDoor(g, "Apartment_2204", new Vector3(-0.6f, 0f, -9.78f), 0f, "neighbor_2204", door, steel, metal);
+            CorridorDoor(g, "Maintenance_Door", new Vector3(-3.7f, 0f, -1.02f), 180f, "maintenance", metal, steel, metal);
+            var chute = Box("Garbage_Chute", g, new Vector3(1.9f, 1.1f, -8.42f), new Vector3(0.5f, 0.45f, 0.05f), steel);
+            Box("Chute_Handle", chute.transform, new Vector3(0f, 0.35f, -0.8f), new Vector3(0.5f, 0.08f, 0.8f), metal);
+            BuildingThoughts(chute, "garbage_chute");
+
+            // The tower goes down to the street under the corridors; the space in the middle is an air shaft.
+            float height = -0.3f - streetY, middle = streetY + height * 0.5f;
+            Tower("Tower_Corridor_South", g, new Vector3(8.3f, middle, -6.45f), new Vector3(2f, height, 3.9f), concrete);
+            Tower("Tower_Corridor_West", g, new Vector3(2.3f, middle, -9.25f), new Vector3(14f, height, 1.7f), concrete);
+            Tower("Tower_Corridor_North", g, new Vector3(-3.75f, middle, -4.55f), new Vector3(1.9f, height, 7.7f), concrete);
+
+            var spots = new[] { new Vector3(8.3f, 2.58f, -6.9f), new Vector3(2.0f, 2.58f, -9.1f), new Vector3(-3.7f, 2.58f, -5.2f) };
+            var lights = new Light[spots.Length];
+            for (int i = 0; i < spots.Length; i++)
+            {
+                Cylinder("Ceiling_Lamp_Corridor_" + (i + 1), g, spots[i], 0.16f, 0.06f, bulb);
+                lights[i] = NewLight("Corridor_Light_" + (i + 1), g, LightType.Point, spots[i] + Vector3.down * 0.23f,
+                    new Color(0.82f, 0.92f, 1f), i == 2 ? 0.55f : 0.95f, i == 1 ? 7f : 5f);
+            }
+            return lights;
+        }
+
+        static void FloorAndCeiling(Transform g, string name, float x0, float x1, float z0, float z1, Material floor, Material ceiling)
+        {
+            var center = new Vector3((x0 + x1) * 0.5f, 0f, (z0 + z1) * 0.5f);
+            var size = new Vector3(x1 - x0, 0.3f, z1 - z0);
+            Box("Floor_" + name, g, center + Vector3.down * 0.15f, size, floor);
+            Box("Ceiling_" + name, g, center + Vector3.up * 2.75f, size, ceiling);
+        }
+
+        /// <summary>Wall along the Z axis, 0.3 m thick.</summary>
+        static void WallZ(Transform g, string name, float x, float z0, float z1, float y0, float y1, Material m) =>
+            Box(name, g, new Vector3(x, (y0 + y1) * 0.5f, (z0 + z1) * 0.5f), new Vector3(0.3f, y1 - y0, z1 - z0), m);
+
+        /// <summary>Wall along the X axis, 0.3 m thick, from the floor to the ceiling.</summary>
+        static void WallX(Transform g, string name, float z, float x0, float x1, Material m) =>
+            Box(name, g, new Vector3((x0 + x1) * 0.5f, 1.3f, z), new Vector3(x1 - x0, 3.0f, 0.3f), m);
+
+        static void Tower(string name, Transform g, Vector3 center, Vector3 size, Material m)
+        {
+            var tower = Box(name, g, center, size, m);
+            Object.DestroyImmediate(tower.GetComponent<Collider>());
+        }
+
+        /// <summary>Door of the building that does not open: E only gives the thought of the day.</summary>
+        static void CorridorDoor(Transform g, string name, Vector3 floorPoint, float yaw, string key, Material leaf, Material handle, Material frame)
+        {
+            var d = Group(name, g);
+            d.localPosition = floorPoint;
+            d.localEulerAngles = new Vector3(0f, yaw, 0f);
+            Box("Leaf", d, new Vector3(0f, 1.025f, 0f), new Vector3(0.9f, 2.05f, 0.05f), leaf);
+            Box("Door_Frame", d, new Vector3(0f, 1.05f, -0.01f), new Vector3(1.0f, 2.12f, 0.04f), frame);
+            Box("Door_Handle", d, new Vector3(0.35f, 1.0f, 0.04f), new Vector3(0.12f, 0.02f, 0.06f), handle);
+            Box("Plate", d, new Vector3(0f, 1.6f, 0.03f), new Vector3(0.2f, 0.08f, 0.01f), handle);
+            BuildingThoughts(d.gameObject, key);
+        }
+
+        /// <summary>Name, action and one thought per day, all from the House table: object.X, action.X, thought.X.day1 to day3.</summary>
+        static void BuildingThoughts(GameObject g, string key)
+        {
+            var o = g.AddComponent<BuildingObject>();
+            o.displayName = "House/" + "object." + key;
+            o.action = "House/" + "action." + key;
+            o.thoughtsByDay = new string[3];
+            for (int day = 1; day <= 3; day++) o.thoughtsByDay[day - 1] = "House/" + "thought." + key + ".day" + day;
         }
 
         static HouseObject HouseItem(GameObject g, HouseObjectType type, string name)
@@ -1047,6 +1171,22 @@ namespace AIBox.EditorTools
             foreach (float sx in new[] { -1f, 1f })
             foreach (float sz in new[] { -1f, 1f })
                 Box("Leg", parent, floorCenter + new Vector3(sx * dx, hp * 0.5f, sz * dz), new Vector3(0.04f, hp, 0.04f), mLegs);
+        }
+
+        /// <summary>
+        /// Invisible area that makes a small object easy to aim at: the pack and the console are only a few centimeters wide.
+        /// It is a trigger (does not block walking), a child of the object. Position and size in the space of "space".
+        /// </summary>
+        static void AimArea(Transform target, Transform space, Vector3 center, Vector3 size)
+        {
+            var g = new GameObject("Aim_Area");
+            g.transform.SetParent(space, false);
+            g.transform.localPosition = center;
+            g.transform.localScale = size;
+            g.transform.rotation = target.rotation; // same rotation as the object: a turned child of a stretched parent would be skewed
+            var c = g.AddComponent<BoxCollider>();
+            c.isTrigger = true;
+            g.transform.SetParent(target, true);
         }
 
         static void Label(GameObject g, string text)

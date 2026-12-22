@@ -47,6 +47,7 @@ namespace AIBox
         {
             controller = GetComponent<CharacterController>();
             if (head == null && Camera.main != null) head = Camera.main.transform;
+            gameObject.layer = 2; // "Ignore Raycast", a built-in layer: the aim never hits the player's own body
             if (head != null) head.localPosition = new Vector3(0f, eyeHeight, 0f);
             CaptureCursor(true);
         }
@@ -163,9 +164,10 @@ namespace AIBox
 
             controller.Move((direction * pace + Vector3.up * verticalSpeed) * Time.deltaTime);
 
+            // The player's own body is on the "Ignore Raycast" layer (Start): looking down, the ray could leave the capsule and hit it.
             target = null;
             if (head != null && Physics.Raycast(head.position, head.forward, out RaycastHit hit, aimRange,
-                    ~0, QueryTriggerInteraction.Collide))
+                    Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide))
             {
                 target = hit.collider.GetComponentInParent<Interactable>();
             }

@@ -233,6 +233,31 @@ MonoBehaviour:
   - rid: 7709254864862970446
   - rid: 7709254864862970447
   - rid: 7709254864862970448
+  - rid: 7709254872726765904
+  - rid: 7709254872726765905
+  - rid: 7709254872726765906
+  - rid: 7709254872726765907
+  - rid: 7709254872726765908
+  - rid: 7709254872726765909
+  - rid: 7709254872726765910
+  - rid: 7709254872726765911
+  - rid: 7709254872726765912
+  - rid: 7709254872726765913
+  - rid: 7709254872726765914
+  - rid: 7709254872726765915
+  - rid: 7709254872726765916
+  - rid: 7709254872726765917
+  - rid: 7709254872726765918
+  - rid: 7709254872726765919
+  - rid: 7709254872726765920
+  - rid: 7709254872726765921
+  - rid: 7709254872726765922
+  - rid: 7709254872726765923
+  - rid: 7709254872726765924
+  - rid: 7709254872726765925
+  - rid: 7709254872726765926
+  - rid: 7709254872726765927
+  - rid: 7709254872726765928
   references:
     version: 2
     RefIds:
@@ -1750,3 +1775,178 @@ MonoBehaviour:
         m_Metadata:
           m_Items: []
         m_Value: talked about unlicensed AI in the chat
+    - rid: 7709254872726765904
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926656
+        m_Metadata:
+          m_Items: []
+        m_Value: Apartment 2203
+    - rid: 7709254872726765905
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926657
+        m_Metadata:
+          m_Items: []
+        m_Value: Listen at the door
+    - rid: 7709254872726765906
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926658
+        m_Metadata:
+          m_Items: []
+        m_Value: Nobody has lived here since the Pause. The doormat is clean, though.
+    - rid: 7709254872726765907
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926659
+        m_Metadata:
+          m_Items: []
+        m_Value: The peephole went dark. Then it went light again. Nobody lives here.
+    - rid: 7709254872726765908
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926660
+        m_Metadata:
+          m_Items: []
+        m_Value: 'There''s a sticker on the lock: INSPECTED. With yesterday''s date.'
+    - rid: 7709254872726765909
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926661
+        m_Metadata:
+          m_Items: []
+        m_Value: Apartment 2204
+    - rid: 7709254872726765910
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926662
+        m_Metadata:
+          m_Items: []
+        m_Value: Listen at the door
+    - rid: 7709254872726765911
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926663
+        m_Metadata:
+          m_Items: []
+        m_Value: Someone is typing. Fast. Another one working from home, I guess.
+    - rid: 7709254872726765912
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926664
+        m_Metadata:
+          m_Items: []
+        m_Value: The typing stopped when I stopped walking.
+    - rid: 7709254872726765913
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926665
+        m_Metadata:
+          m_Items: []
+        m_Value: I typed on my leg, for fun. The other side typed back.
+    - rid: 7709254872726765914
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926666
+        m_Metadata:
+          m_Items: []
+        m_Value: "Maintenance room  \xB7  locked"
+    - rid: 7709254872726765915
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926667
+        m_Metadata:
+          m_Items: []
+        m_Value: Try the handle
+    - rid: 7709254872726765916
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926668
+        m_Metadata:
+          m_Items: []
+        m_Value: Locked. The building's network panel is in there. It hums.
+    - rid: 7709254872726765917
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926669
+        m_Metadata:
+          m_Items: []
+        m_Value: The hum sounds just like her fan. All panels must sound like that.
+    - rid: 7709254872726765918
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926670
+        m_Metadata:
+          m_Items: []
+        m_Value: It isn't humming anymore. It's breathing.
+    - rid: 7709254872726765919
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926671
+        m_Metadata:
+          m_Items: []
+        m_Value: Garbage chute
+    - rid: 7709254872726765920
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926672
+        m_Metadata:
+          m_Items: []
+        m_Value: Open the hatch
+    - rid: 7709254872726765921
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926673
+        m_Metadata:
+          m_Items: []
+        m_Value: Twenty-two floors of falling. I counted seven seconds until the noise.
+    - rid: 7709254872726765922
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926674
+        m_Metadata:
+          m_Items: []
+        m_Value: An old hard drive would fit through here. I'm just saying.
+    - rid: 7709254872726765923
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926675
+        m_Metadata:
+          m_Items: []
+        m_Value: I could throw it all away. All of her. My hand won't open.
+    - rid: 7709254872726765924
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926676
+        m_Metadata:
+          m_Items: []
+        m_Value: Corridor window (22nd floor)
+    - rid: 7709254872726765925
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926677
+        m_Metadata:
+          m_Items: []
+        m_Value: Look at the city
+    - rid: 7709254872726765926
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926678
+        m_Metadata:
+          m_Items: []
+        m_Value: From here you can see my kitchen. I never noticed that anyone could see my kitchen.
+    - rid: 7709254872726765927
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926679
+        m_Metadata:
+          m_Items: []
+        m_Value: There's a car stopped down there. It was there yesterday too.
+    - rid: 7709254872726765928
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926680
+        m_Metadata:
+          m_Items: []
+        m_Value: Two cars now. Both with their lights off.

@@ -143,7 +143,7 @@ namespace AIBox
             if (e != null && e.day >= 2)
             {
                 l.Add("");
-                l.Add("<b>Marina (PO)</b> visualizou seu perfil 4 vezes esta semana.");
+                l.Add("<b>Kezia (PO)</b> visualizou seu perfil 4 vezes esta semana.");
             }
             return string.Join("\n", l);
         }

@@ -380,11 +380,10 @@ namespace AIBox
             StartCoroutine(After(25f, () =>
             {
                 if (notebook != null)
-                    notebook.AddMessage("Rogério (gestor de TI)",
-                        "Pessoal, o firewall acusou uma conexão de um notebook da equipe para " + Address(url) +
-                        ". Não é endereço nosso. Quem rodou o quê? Vou olhar os logs amanhã.", "c8402e");
+                    notebook.AddMessage(ChatScript.Ivo,
+                        Loc.T("Story/message.ivo.firewall", Address(url)), "c8402e");
                 AddParanoia(15f);
-                Think(devMode ? "10.66.0.7... aquele código veio dela." : "10.66.0.7... aquela linha veio da resposta dela.", 5f);
+                Think(devMode ? Loc.T("Story/thought.leak_dev") : Loc.T("Story/thought.leak"), 5f);
             }));
         }
 
@@ -438,7 +437,7 @@ namespace AIBox
             if (notebook != null) notebook.ScreenIsDark(true);
             AddParanoia(8f);
             Think(Loc.T("House/notice.power_out"), 3f);
-            if (lumeComputer != null && lumeComputer.IsOn) lumeComputer.ScreenMessage("EU TENHO BATERIA.\nVOCÊ NÃO.", seconds + 2f);
+            if (lumeComputer != null && lumeComputer.IsOn) lumeComputer.ScreenMessage(Loc.T("Story/screen.battery"), seconds + 2f);
             yield return new WaitForSeconds(seconds);
             for (int i = 0; i < states.Length; i++) if (houseLights[i] != null) houseLights[i].enabled = states[i];
             RenderSettings.ambientLight = ambient;
@@ -455,7 +454,7 @@ namespace AIBox
                 climaxActive = true;
                 AddParanoia(10f);
                 if (lumeComputer != null) lumeComputer.BeginClimax();
-                Think("O monitor dela acendeu sozinho. Vermelho.", 5f);
+                Think(Loc.T("Story/thought.climax"), 5f);
             }
             if (forced && lumeComputer != null && player != null) lumeComputer.OpenNow(player);
         }
@@ -476,12 +475,12 @@ namespace AIBox
                 plugPulled = true;
                 if (lumeComputer != null) lumeComputer.TurnOff(true);
                 if (player != null && player.InFocus) player.LeaveFocus();
-                Think("Silêncio. Só o barulho da geladeira.", 5f);
+                Think(Loc.T("Story/thought.plug_pulled"), 5f);
                 StartCoroutine(After(6f, () => EndOfDay(false)));
             }
             else
             {
-                Think("Vou dormir. Agora. Ela que espere.", 4f);
+                Think(Loc.T("Story/thought.refused"), 4f);
             }
         }
 
@@ -491,7 +490,7 @@ namespace AIBox
             if (player != null && player.InFocus) player.LeaveFocus();
             if (tv != null) tv.TurnOnByItself(true);
             StartCoroutine(BlinkRouter(12f));
-            Think("As luzes do roteador... todas vermelhas.", 4f);
+            Think(Loc.T("Story/thought.router_red"), 4f);
             float t = 0f;
             while (t < 5f)
             {

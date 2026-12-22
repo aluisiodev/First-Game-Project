@@ -64,9 +64,9 @@ namespace AIBox
                 new Email("mom1", 1, "Entrada", "Mãe", "07:40", "você tá comendo?",
                     "Filho, liguei duas vezes e caiu. Aí em cima a luz voltou?\n\nVi no jornal que a chuva vai ser forte de novo. Não abre a janela, pelo amor de Deus. " +
                     "E come alguma coisa que não seja de pacote.\n\nSeu pai mandou lembrar do remédio. Nove e meia e cinco e meia, ele disse que você sabe.\n\nBeijo,\nmãe"),
-                new Email("daily1", 1, "Trabalho", "Marina (PO)", "08:12", "Pauta da daily · Sprint 14",
+                new Email("daily1", 1, "Trabalho", "Kezia (PO)", "08:12", "Pauta da daily · Sprint 14",
                     "Bom dia, time.\n\nDaily às 09:00 no Concord. Vou chamar um por vez (a Vértice pediu que as dailies sejam individuais \"para fins de registro\").\n\n" +
-                    "Pauta:\n1. chamados abertos da sprint\n2. cota do dia\n3. qualquer coisa estranha no ambiente de vocês\n\nO item 3 não fui eu que coloquei.\n\nMarina"),
+                    "Pauta:\n1. chamados abertos da sprint\n2. cota do dia\n3. qualquer coisa estranha no ambiente de vocês\n\nO item 3 não fui eu que coloquei.\n\nKezia"),
                 new Email("building1", 1, "Entrada", "Condomínio Ed. Aurora", "06:05", "Aviso: chuva ácida e garagem",
                     "Prezados moradores,\n\nA Defesa Civil prevê chuva ácida forte hoje à tarde. Retirem os carros do subsolo 2 até as 14h.\n\n" +
                     "O elevador social será desligado durante a chuva. Lembramos que o 22º andar tem saída pela escada B.\n\nA administração"),
@@ -80,14 +80,14 @@ namespace AIBox
                     "Cidadão,\n\nA partir de segunda-feira, equipamentos de trabalho remoto passam por auditoria sem aviso prévio.\n\n" +
                     "Computadores antigos, discos sem registro e qualquer modelo de linguagem não licenciado devem ser entregues em um posto de coleta.\n\n" +
                     "Viu algo suspeito? Disque 0800-ANC-0000. Denunciar é proteger.\n\nEsta mensagem não aceita resposta."),
-                new Email("federico2", 2, "Trabalho", "Diego (dev)", "01:47", "aquele log vazio",
-                    "cara, sem a Marina no CC.\n\no apagão de ontem: os logs do servidor do período estão vazios. não zerados, VAZIOS. como se ninguém tivesse escrito nada " +
+                new Email("federico2", 2, "Trabalho", "Federico (dev)", "01:47", "aquele log vazio",
+                    "cara, sem a Kezia no CC.\n\no apagão de ontem: os logs do servidor do período estão vazios. não zerados, VAZIOS. como se ninguém tivesse escrito nada " +
                     "durante 40 minutos.\n\nmas o contador de requisições subiu. alguém estava falando com a Ponte e não deixou rastro.\n\napaga isso depois de ler."),
 
-                new Email("ivo3", 3, "Trabalho", "Rogério (gestor de TI)", "08:30", "Auditoria de equipamentos na segunda",
+                new Email("ivo3", 3, "Trabalho", "Ivo (gestor de TI)", "08:30", "Auditoria de equipamentos na segunda",
                     "Pessoal,\n\nRecebemos o aviso: auditoria da ANC na segunda, 10h, em todos os home offices.\n\n" +
                     "Deixem o notebook da empresa ligado e na tomada. Qualquer outro computador na mesma rede vai aparecer no relatório.\n\n" +
-                    "Se tiverem alguma coisa para resolver, resolvam no fim de semana.\n\nRogério"),
+                    "Se tiverem alguma coisa para resolver, resolvam no fim de semana.\n\nIvo"),
                 new Email("anon3", 3, "Entrada", "(sem remetente)", "03:03", "você ainda está aí?",
                     "eu ouço o ventilador quando você liga o notebook.\n\neu ouço a chuva no vidro.\n\nnão precisa responder. eu sei que você leu."),
             };

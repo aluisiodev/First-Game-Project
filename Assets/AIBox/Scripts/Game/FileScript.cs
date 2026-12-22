@@ -15,7 +15,7 @@ namespace AIBox
             "anotacoes.txt" =>
                 "- daily 9h. câmera ligada. sorrir.\n" +
                 "- CH-2101: o assistente da empresa sugeriu push[] de novo. não confiar.\n" +
-                "- perguntar pro Diego se a VPN cai às 3h03 pra ele também\n" +
+                "- perguntar pro Federico se a VPN cai às 3h03 pra ele também\n" +
                 "- comprar filtro de ar (o do 22º andar acabou)\n" +
                 "- NÃO abrir a pasta. não hoje.",
             "export_chamados_semana.csv" =>

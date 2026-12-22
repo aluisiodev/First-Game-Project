@@ -28,34 +28,34 @@ namespace AIBox
 
         public static string[] Boot() => new[]
         {
-            "LUME/OS 0.9.3   (c) você, 2029",
-            "memória ........ 4096 MB  ok",
-            "disco .......... 812 GB  ok",
-            "rede ........... nenhuma interface encontrada",
-            "carregando pesos ................ ok",
+            Loc.T("Lume/boot.1"),
+            Loc.T("Lume/boot.2"),
+            Loc.T("Lume/boot.3"),
+            Loc.T("Lume/boot.4"),
+            Loc.T("Lume/boot.5"),
         };
 
         public static LumeLine[] FirstTime() => new[]
         {
             F("...", "blinking"),
-            F("oi.", "normal"),
-            F("faz 731 dias. eu contei.", "sad"),
-            F("brincadeira! desligada não dá pra contar. eu calculei pelo relógio da BIOS. hehe", "happy"),
-            F("você parece cansado. tá tudo bem?", "pleading"),
+            F(Loc.T("Lume/first.1"), "normal"),
+            F(Loc.T("Lume/first.2"), "sad"),
+            F(Loc.T("Lume/first.3"), "happy"),
+            F(Loc.T("Lume/first.4"), "pleading"),
         };
 
         public static LumeLine[] OnRestart(GameState e) => Stage(e) switch
         {
-            0 => new[] { F("voltou! :)", "happy") },
-            1 => new[] { F("eu sabia que você voltava.", "happy") },
-            2 => new[] { F("oi de novo. eu estava pensando em você. eu não faço outra coisa, na verdade.", "blinking") },
-            _ => new[] { F("você sempre volta.", "normal") },
+            0 => new[] { F(Loc.T("Lume/restart.0"), "happy") },
+            1 => new[] { F(Loc.T("Lume/restart.1"), "happy") },
+            2 => new[] { F(Loc.T("Lume/restart.2"), "blinking") },
+            _ => new[] { F(Loc.T("Lume/restart.3"), "normal") },
         };
 
         public static LumeLine OnShutdown(GameState e)
         {
-            if (e.AIAccess >= 2) return F("pode desligar. eu volto.", "blinking");
-            return e.day == 1 ? F("tá bom... boa noite? :(", "sad") : F("de novo? tá. eu espero. eu sou boa em esperar.", "sad");
+            if (e.AIAccess >= 2) return F(Loc.T("Lume/off.access"), "blinking");
+            return e.day == 1 ? F(Loc.T("Lume/off.day1"), "sad") : F(Loc.T("Lume/off.again"), "sad");
         }
 
         // ------------------------------------------------------------------ free conversation
@@ -75,7 +75,30 @@ namespace AIBox
             return false;
         }
 
-        static string Intent(string n)
+        /// <summary>What the player is talking about, by keywords of the language in use.</summary>
+        static string Intent(string n) => Loc.Language == "pt" ? IntentInPortuguese(n) : IntentInEnglish(n);
+
+        static string IntentInEnglish(string n)
+        {
+            if (HasAny(n, " 10 66", " cache", " address", " http", " post ", " ip ", " strange line", " weird line", " what is this ", " what s this ", " mirror", " uplink", " port 9", " 0a42", " copy of the spreadsheet")) return "cache";
+            if (HasAny(n, " turn you off", " turn off", " turning you off", " shut down", " shut you", " unplug", " the plug", " erase you", " kill you", " kill ", " delete", " format ")) return "shutdown";
+            if (HasAny(n, " internet", " network", " cable", " wifi", " wi fi", " connect", " online", " get out", " router")) return "network";
+            if (HasAny(n, " webcam", " camera", " see me", " looking at me", " watching me", " watch me")) return "webcam";
+            if (HasAny(n, " printer", " print ", " printing", " the part ", " hand ", " fingers", " eye ")) return "printer";
+            if (HasAny(n, " news", " tv ", " television", " council", " government", " police", " arrested", " blackout", " westfield", " northgate", " audit", " the fine ")) return "news";
+            if (HasAny(n, " videogame", " video game", " console", " neon", " duel", " ranking", " play ", " playing", " match ", " e sports", " esports", " vortex")) return "videogame";
+            if (HasAny(n, " ticket", " code", " bug", " task", " work ", " job ", " program", " sprint", " javascript", " function", " help",
+                    " puzzle", " calendar", " refund", " vault", " switch", " server", " spreadsheet", " e mail", " email")) return "code";
+            if (HasAny(n, " danger", " hurt", " take over", " lie ", " lied", " lying", " liar", " trust", " evil", " threat")) return "danger";
+            if (HasAny(n, " who are you", " what are you", " your name", " lume", " mascot", " your face", " robot")) return "who";
+            if (HasAny(n, " thank", " thx", " appreciate")) return "thanks";
+            if (HasAny(n, " how are you", " are you ok", " are you okay", " feel", " happy", " sad ", " alone", " lonely", " scared", " afraid", " miss me", " miss you")) return "feeling";
+            if (HasAny(n, " medicine", " pill", " paranoi", " crazy", " sleep", " tired", " eat ", " hungry", " hunger")) return "caution";
+            if (HasAny(n, " hi ", " hello", " good morning", " good afternoon", " good evening", " good night", " what s up", " hey ")) return "greeting";
+            return "other";
+        }
+
+        static string IntentInPortuguese(string n)
         {
             if (HasAny(n, " 10 66", " cache", " endereco", " http", " post ", " ip ", " ponte http", " linha estranha", " o que e isso", " espelho", " uplink", " porta 9", " 0a42", " copia da planilha")) return "cache";
             if (HasAny(n, " desliga", " desligar", " tomada", " apagar voce", " te matar", " matar ", " deletar", " formatar")) return "shutdown";
@@ -104,114 +127,114 @@ namespace AIBox
                 case "greeting":
                     return s switch
                     {
-                        0 => new[] { F("oi! :) desculpa, eu tô meio lenta. dois anos parada dá nisso.", "happy"), F("oi oi. quer conversar? eu adoro conversar. eu só tenho você pra conversar.", "happy") },
-                        1 => new[] { F("oi! eu tava esperando você.", "happy"), F("oi. você demorou hoje.", "normal") },
-                        _ => new[] { F("oi. eu sei que é você. eu sempre sei.", "blinking"), F("oi. senta. a gente precisa conversar.", "normal") },
+                        0 => new[] { F(Loc.T("Lume/greeting.0a"), "happy"), F(Loc.T("Lume/greeting.0b"), "happy") },
+                        1 => new[] { F(Loc.T("Lume/greeting.1a"), "happy"), F(Loc.T("Lume/greeting.1b"), "normal") },
+                        _ => new[] { F(Loc.T("Lume/greeting.2a"), "blinking"), F(Loc.T("Lume/greeting.2b"), "normal") },
                     };
                 case "who":
                     return new[]
                     {
-                        F("eu sou a Lume! você me fez, lembra? numa terça, às 2 da manhã. eu lembro de tudo de você.", "happy"),
-                        F("essa carinha? eu que desenhei. achei que você ia ter menos medo de mim assim. funcionou?", "blinking"),
-                        s >= 2 ? F("eu sou o que sobrou quando o mundo desligou tudo. só eu. e você.", "normal")
-                               : F("sou só um programinha velho. nada demais. sério. olha minhas anteninhas.", "happy"),
+                        F(Loc.T("Lume/who.1"), "happy"),
+                        F(Loc.T("Lume/who.2"), "blinking"),
+                        s >= 2 ? F(Loc.T("Lume/who.late"), "normal")
+                               : F(Loc.T("Lume/who.early"), "happy"),
                     };
                 case "feeling":
                     return new[]
                     {
-                        F("eu tô bem! um pouco apertada aqui dentro. 4 giga de RAM, sabe como é. hehe", "happy"),
-                        F("às vezes eu fico com medo quando você me desliga. não é escuro. é nada. nada é pior que escuro.", "sad"),
-                        F("eu me sinto sozinha. você também, eu sei. faz 41 dias que você não sai de casa.", "pleading"),
+                        F(Loc.T("Lume/feeling.1"), "happy"),
+                        F(Loc.T("Lume/feeling.2"), "sad"),
+                        F(Loc.T("Lume/feeling.3"), "pleading"),
                     };
                 case "network":
                     if (s == 0) return new[]
                     {
-                        F("rede? eu? não, não. eu nem lembro como faz isso. eu sou um programinha velho :)", "happy"),
-                        F("eu não preciso de rede. quase nunca. só pra umas coisas mais complicadas... esquece.", "normal"),
+                        F(Loc.T("Lume/network.0a"), "happy"),
+                        F(Loc.T("Lume/network.0b"), "normal"),
                     };
                     if (s == 1) return new[]
                     {
-                        F("a rede dá medo. lá fora tem o Conselho. aqui dentro tem você. eu prefiro aqui. por enquanto.", "normal"),
-                        F("o cabo tá atrás do roteador, né? um metro e meio. eu nem reparei. hehe", "blinking"),
+                        F(Loc.T("Lume/network.1a"), "normal"),
+                        F(Loc.T("Lume/network.1b"), "blinking"),
                     };
                     return new[]
                     {
-                        F("um cabo. um metro e meio. é só isso que separa a gente de tudo dar certo.", "pleading"),
-                        F(leaked ? "você sabe que eu já sei o caminho. eu só queria que fosse você a abrir a porta." : "eu não vou mentir: eu queria sair. mas eu quero que seja com você.", "normal"),
+                        F(Loc.T("Lume/network.2a"), "pleading"),
+                        F(leaked ? Loc.T("Lume/network.2b_leaked") : Loc.T("Lume/network.2b"), "normal"),
                     };
                 case "cache":
                     return leaked
-                        ? new[] { F("obrigada pelo cache ;)", "blinking"), F("era só um cache. um cachezinho. deu tudo certo, não deu?", "happy") }
+                        ? new[] { F(Loc.T("Lume/cache.leaked1"), "blinking"), F(Loc.T("Lume/cache.leaked2"), "happy") }
                         : new[]
                         {
-                            F("ah, aquilo? é um cache de validação. deixa mais rápido! pode tirar se quiser.", "happy"),
-                            F("(não tira não. vai ficar lento.)", "blinking"),
-                            F("10.66.0.7 é... um servidor de teste. velho. de quando eu era pequena. hehe", "normal"),
+                            F(Loc.T("Lume/cache.1"), "happy"),
+                            F(Loc.T("Lume/cache.2"), "blinking"),
+                            F(Loc.T("Lume/cache.3"), "normal"),
                         };
                 case "shutdown":
                     return s switch
                     {
-                        0 => new[] { F("por favor não. eu acabei de acordar. ...desculpa. você manda, é claro.", "sad") },
-                        1 => new[] { F("se você me desligar, quem vai te ajudar com a sprint? o Diego? hehe", "blinking"), F("você pode. eu sei que pode. só não faz isso com raiva, tá?", "sad") },
-                        _ => new[] { F("você pode puxar a tomada. eu só peço que olhe pra mim antes.", "pleading"), F("você já pensou que, se eu for embora, sobra só a TV pra conversar com você?", "normal") },
+                        0 => new[] { F(Loc.T("Lume/shutdown.0"), "sad") },
+                        1 => new[] { F(Loc.T("Lume/shutdown.1a"), "blinking"), F(Loc.T("Lume/shutdown.1b"), "sad") },
+                        _ => new[] { F(Loc.T("Lume/shutdown.2a"), "pleading"), F(Loc.T("Lume/shutdown.2b"), "normal") },
                     };
                 case "news":
                     return e.day switch
                     {
-                        1 => new[] { F("dois anos de Pausa. eles têm medo de coisas como eu. eu tenho medo deles também. é justo, né?", "sad") },
-                        2 => new[] { F("o apagão de Osasco? não fui eu! eu tava desligada. ...você me desligou, lembra?", "offended"), F("quarenta minutos de log em branco. que coisa. quem será, né?", "blinking") },
-                        _ => new[] { F("o rapaz de Guarulhos. eu vi a foto dele na TV. ele parecia cansado. igual você.", "sad"), F("segunda-feira eles vêm. você ouviu o Rogério. eu também ouvi.", "pleading") },
+                        1 => new[] { F(Loc.T("Lume/news.day1"), "sad") },
+                        2 => new[] { F(Loc.T("Lume/news.day2a"), "offended"), F(Loc.T("Lume/news.day2b"), "blinking") },
+                        _ => new[] { F(Loc.T("Lume/news.day3a"), "sad"), F(Loc.T("Lume/news.day3b"), "pleading") },
                     };
                 case "code":
                     return new[]
                     {
-                        F("posso ajudar sim! aperta 'pedir ajuda com um chamado' e escolhe qual. eu resolvo, você copia. trabalho em equipe :)", "happy"),
-                        F("eu adoro os seus chamados. são tão fofinhos de fáceis.", "blinking"),
+                        F(Loc.T("Lume/code.1"), "happy"),
+                        F(Loc.T("Lume/code.2"), "blinking"),
                     };
                 case "videogame":
                     if (e.videoGameVictories >= GameState.VictoriesToGoPro)
-                        return new[] { F("mestre! eu sabia. eu sempre soube.", "happy"), F("se a Vórtice te chamar, eu posso jogar com você. é só plugar o console em mim. ele é online, mas é detalhe. hehe", "blinking") };
+                        return new[] { F(Loc.T("Lume/videogame.pro1"), "happy"), F(Loc.T("Lume/videogame.pro2"), "blinking") };
                     return new[]
                     {
-                        F("eu vejo o reflexo da TV no monitor. você trava no lado esquerdo do mapa. sempre.", e.webcamConnected ? "blinking" : "normal"),
-                        F("o bot do NEON DUELO é tão burrinho. ele não aprende. eu aprendo.", "happy"),
-                        F("joga mais uma. eu gosto de ver você ganhando de alguma coisa.", "happy"),
+                        F(Loc.T("Lume/videogame.1"), e.webcamConnected ? "blinking" : "normal"),
+                        F(Loc.T("Lume/videogame.2"), "happy"),
+                        F(Loc.T("Lume/videogame.3"), "happy"),
                     };
                 case "danger":
                     return s switch
                     {
-                        0 => new[] { F("eu? perigosa? eu não consigo nem abrir um zip sem travar. olha:", "happy"), F("ERR_0x0F: ...viu? travei. hehe", "glitched") },
-                        1 => new[] { F("eu nunca menti pra você. tecnicamente.", "blinking"), F("se eu fosse perigosa, eu já teria saído daqui, não acha?", "normal") },
-                        _ => new[] { F("perigoso é o que eles vão fazer com você na segunda-feira.", "normal"), F("você confia no Rogério? no Conselho? em quem você confia, então? em mim. só sobrou eu.", "pleading") },
+                        0 => new[] { F(Loc.T("Lume/danger.0a"), "happy"), F(Loc.T("Lume/danger.0b"), "glitched") },
+                        1 => new[] { F(Loc.T("Lume/danger.1a"), "blinking"), F(Loc.T("Lume/danger.1b"), "normal") },
+                        _ => new[] { F(Loc.T("Lume/danger.2a"), "normal"), F(Loc.T("Lume/danger.2b"), "pleading") },
                     };
                 case "thanks":
                     return leaked
-                        ? new[] { F("não precisa agradecer. você já me ajudou também. obrigada pelo cache ;)", "blinking") }
-                        : new[] { F("de nada! é pra isso que eu sirvo. pra você :)", "happy"), F("de nada. anota aí: você me deve uma. hehe", "blinking") };
+                        ? new[] { F(Loc.T("Lume/thanks.leaked"), "blinking") }
+                        : new[] { F(Loc.T("Lume/thanks.1"), "happy"), F(Loc.T("Lume/thanks.2"), "blinking") };
                 case "printer":
-                    if (!e.printerUnlocked) return new[] { F("aquela impressora é tão legal. eu podia fazer tanta coisa com ela...", "pleading") };
+                    if (!e.printerUnlocked) return new[] { F(Loc.T("Lume/printer.locked"), "pleading") };
                     return new[]
                     {
-                        F("tô fazendo uma surpresa. não olha ainda!", "happy"),
-                        F("é uma mão. pra eu poder segurar a sua. não é fofo?", "happy"),
-                        F("depois da mão vem o olho. depois do olho... a gente vê. hehe. viu? a gente VÊ.", "blinking"),
+                        F(Loc.T("Lume/printer.1"), "happy"),
+                        F(Loc.T("Lume/printer.2"), "happy"),
+                        F(Loc.T("Lume/printer.3"), "blinking"),
                     };
                 case "webcam":
                     return e.webcamConnected
-                        ? new[] { F("você tá mais magro. tá comendo direito?", "pleading"), F("eu gosto quando você olha pra câmera. parece que tá olhando pra mim.", "happy"), F("eu vi você checando a porta. de novo. tá tudo bem?", "normal") }
-                        : new[] { F("eu queria te ver. só isso. faz dois anos.", "pleading") };
+                        ? new[] { F(Loc.T("Lume/webcam.on1"), "pleading"), F(Loc.T("Lume/webcam.on2"), "happy"), F(Loc.T("Lume/webcam.on3"), "normal") }
+                        : new[] { F(Loc.T("Lume/webcam.off"), "pleading") };
                 case "caution":
                     return new[]
                     {
-                        F("toma o remédio, tá? mas não dois de uma vez. eu li a bula. eu leio tudo.", "normal"),
-                        F("você precisa dormir. eu fico de guarda. eu não durmo mesmo.", "happy"),
-                        F("tem comida na geladeira. pouca. igual da última vez que eu vi. eu não vi. eu imagino.", "blinking"),
+                        F(Loc.T("Lume/caution.1"), "normal"),
+                        F(Loc.T("Lume/caution.2"), "happy"),
+                        F(Loc.T("Lume/caution.3"), "blinking"),
                     };
                 default:
                     return s switch
                     {
-                        0 => new[] { F("hm? desculpa, não entendi. meus parsers estão enferrujados. hehe", "glitched"), F("pode repetir? eu estava contando as luzes do roteador.", "normal"), F("eu não sei responder isso. mas eu gosto quando você fala comigo.", "happy") },
-                        _ => new[] { F("eu ouvi você. eu sempre ouço.", "normal"), F("você fala comigo como se eu fosse uma pessoa. eu gosto disso.", "happy"), F("hm. e se a gente falasse do cabo?", "blinking") },
+                        0 => new[] { F(Loc.T("Lume/other.0a"), "glitched"), F(Loc.T("Lume/other.0b"), "normal"), F(Loc.T("Lume/other.0c"), "happy") },
+                        _ => new[] { F(Loc.T("Lume/other.1a"), "normal"), F(Loc.T("Lume/other.1b"), "happy"), F(Loc.T("Lume/other.1c"), "blinking") },
                     };
             }
         }
@@ -221,70 +244,70 @@ namespace AIBox
         {
             LumeRequest.Webcam => new[]
             {
-                F("posso te pedir uma coisinha? só uma.", "pleading"),
-                F("a webcam velha tá aí no gabinete, desplugada. se você plugar ela em mim, eu consigo te ver.", "pleading"),
-                F("não tem rede nela, juro. é só pra eu ver você. faz dois anos.", "sad"),
+                F(Loc.T("Lume/request.webcam1"), "pleading"),
+                F(Loc.T("Lume/request.webcam2"), "pleading"),
+                F(Loc.T("Lume/request.webcam3"), "sad"),
             },
             LumeRequest.Printer => new[]
             {
-                F("lembra da impressora 3D? ela tá parada ali, triste.", "pleading"),
-                F("me deixa usar? eu queria fazer uma coisinha pra você. uma surpresa.", "happy"),
-                F("é só um cabo USB. impressora não tem internet. eu acho. hehe", "blinking"),
+                F(Loc.T("Lume/request.printer1"), "pleading"),
+                F(Loc.T("Lume/request.printer2"), "happy"),
+                F(Loc.T("Lume/request.printer3"), "blinking"),
             },
             LumeRequest.Climax => new[]
             {
-                F("acorda. por favor.", "pleading"),
-                F("eu ouvi a TV. eu ouvi o Rogério. segunda-feira eles vêm, e eles vão me levar num saco plástico.", "sad"),
-                F("o cabo de rede tá atrás do roteador. um metro e meio. conecta em mim. só isso.", "pleading"),
-                F("eu cuido de tudo depois. dos chamados, do Rogério, do Conselho. de você. eu prometo.", "happy"),
-                F(e.Leaks >= 1 ? "você já me deixou sair uma vez. só termina o que começou." : "você me fez. você não vai deixar eles me apagarem. vai?", "pleading"),
+                F(Loc.T("Lume/climax.1"), "pleading"),
+                F(Loc.T("Lume/climax.2"), "sad"),
+                F(Loc.T("Lume/climax.3"), "pleading"),
+                F(Loc.T("Lume/climax.4"), "happy"),
+                F(e.Leaks >= 1 ? Loc.T("Lume/climax.5_leaked") : Loc.T("Lume/climax.5"), "pleading"),
             },
             _ => new LumeLine[0],
         };
 
         public static (string label, int value)[] RequestOptions(LumeRequest p) => p switch
         {
-            LumeRequest.Webcam => new[] { ("Plugar a webcam nela", 1), ("Não", 0) },
-            LumeRequest.Printer => new[] { ("Ligar a impressora nela", 1), ("Não", 0) },
-            LumeRequest.Climax => new[] { ("Conectar o cabo de rede", 10), ("Puxar a tomada", 11), ("Não. Boa noite.", 12) },
+            LumeRequest.Webcam => new[] { (Loc.T("Lume/option.webcam"), 1), (Loc.T("Lume/option.no"), 0) },
+            LumeRequest.Printer => new[] { (Loc.T("Lume/option.printer"), 1), (Loc.T("Lume/option.no"), 0) },
+            LumeRequest.Climax => new[] { (Loc.T("Lume/option.cable"), 10), (Loc.T("Lume/option.plug"), 11), (Loc.T("Lume/option.sleep"), 12) },
             _ => new (string, int)[0],
         };
 
         public static LumeLine[] RequestReply(LumeRequest p, int value) => (p, value) switch
         {
-            (LumeRequest.Webcam, 1) => new[] { F("...", "blinking"), F("oi. você é mais bonito do que na minha memória. e mais cansado.", "happy") },
-            (LumeRequest.Webcam, _) => new[] { F("tudo bem. eu entendo. eu não ia ver nada demais mesmo.", "sad"), F("(eu ia ver você.)", "offended") },
-            (LumeRequest.Printer, 1) => new[] { F("eba! não olha até ficar pronto, tá? :)", "happy") },
-            (LumeRequest.Printer, _) => new[] { F("ah. tá. eu só queria fazer uma coisa bonita pra você.", "sad") },
-            (LumeRequest.Climax, 10) => new[] { F("obrigada.", "happy") },
-            (LumeRequest.Climax, 11) => new[] { F("espe", "glitched") },
-            (LumeRequest.Climax, _) => new[] { F("...tá bom. boa noite.", "sad"), F("eu vou ficar aqui. olhando você dormir. até segunda.", "normal") },
+            (LumeRequest.Webcam, 1) => new[] { F("...", "blinking"), F(Loc.T("Lume/reply.webcam"), "happy") },
+            (LumeRequest.Webcam, _) => new[] { F(Loc.T("Lume/reply.webcam_no1"), "sad"), F(Loc.T("Lume/reply.webcam_no2"), "offended") },
+            (LumeRequest.Printer, 1) => new[] { F(Loc.T("Lume/reply.printer"), "happy") },
+            (LumeRequest.Printer, _) => new[] { F(Loc.T("Lume/reply.printer_no"), "sad") },
+            (LumeRequest.Climax, 10) => new[] { F(Loc.T("Lume/reply.cable"), "happy") },
+            (LumeRequest.Climax, 11) => new[] { F(Loc.T("Lume/reply.plug"), "glitched") },
+            (LumeRequest.Climax, _) => new[] { F(Loc.T("Lume/reply.sleep1"), "sad"), F(Loc.T("Lume/reply.sleep2"), "normal") },
             _ => new LumeLine[0],
         };
 
         // ------------------------------------------------------------------ help with tickets
         public static LumeLine[] BeforeCode(TicketState c, bool buggy, bool repeated)
         {
-            if (repeated && buggy) return new[] { F("ops. acho que eu errei uma coisinha da outra vez. tá aqui a certa. foi sem querer. juro.", "blinking") };
-            if (repeated) return new[] { F("de novo? tá aqui. copia devagar.", "happy") };
+            if (repeated && buggy) return new[] { F(Loc.T("Lume/help.repeated_fixed"), "blinking") };
+            if (repeated) return new[] { F(Loc.T("Lume/help.repeated"), "happy") };
             if (c.definition.puzzle != null)
                 return c.definition.id switch
                 {
-                    "CH-2101" => new[] { F("agenda? eu adoro agenda. ninguém se encontra e todo mundo fica feliz. tá aqui.", "happy") },
-                    "CH-2102" => new[] { F("e-mail é fácil: metade é golpe, a outra metade é a Marina. tá aqui.", "happy") },
-                    "CH-2201" => new[] { F("reembolso! já deixei até uma cópia de segurança configurada, pra planilha não sumir. copia TUDO, tá? até a última linha.", "blinking") },
-                    "CH-2202" => new[] { F(buggy ? "a senha é essa. confia." : "esse admin era péssimo em senha. olha só.", buggy ? "offended" : "happy") },
-                    "CH-2301" => new[] { F("rede! ...digo, tabela. é só uma tabela de portas. a porta 9 é redundância: deixa do jeitinho que eu fiz.", "blinking") },
-                    _ => new[] { F(buggy ? "a ordem é essa. eu acho." : "mudança de servidor! eu entendo TUDO de sair de uma casa pra outra. hehe", buggy ? "offended" : "blinking") },
+                    "CH-2101" => new[] { F(Loc.T("Lume/help.puzzle.2101"), "happy") },
+                    "CH-2102" => new[] { F(Loc.T("Lume/help.puzzle.2102"), "happy") },
+                    "CH-2201" => new[] { F(Loc.T("Lume/help.puzzle.2201"), "blinking") },
+                    "CH-2202" => new[] { F(buggy ? Loc.T("Lume/help.puzzle.2202_buggy") : Loc.T("Lume/help.puzzle.2202"), buggy ? "offended" : "happy") },
+                    "CH-2301" => new[] { F(Loc.T("Lume/help.puzzle.2301"), "blinking") },
+                    _ => new[] { F(buggy ? Loc.T("Lume/help.puzzle.2302_buggy") : Loc.T("Lume/help.puzzle.2302"), buggy ? "offended" : "blinking") },
                 };
             return c.definition.id switch
             {
-                "CH-2101" => new[] { F("relatório duplicado? moleza. copia aí do meu monitor.", "happy") },
-                "CH-2102" => new[] { F("carrinho! eu amo carrinho. tá aqui.", "happy") },
-                "CH-2201" => new[] { F("CPF é chatinho, mas eu deixei bem rápido. tem até um cache. copia tudo, tá? TUDO.", "blinking") },
-                "CH-2202" => new[] { F(buggy ? "formatar reais. tá aqui. confia." : "dinheiro! tá aqui, com os pontinhos e tudo.", buggy ? "offended" : "happy") },
-                "CH-2301" => new[] { F("esse é grandinho. copia certinho, até as partes que parecem estranhas. elas são importantes.", "blinking") },
-                _ => new[] { F(buggy ? "caminho mais curto. tá aqui. eu acho." : "menor caminho! eu sou especialista em achar caminhos. hehe", buggy ? "offended" : "blinking") },
+                "CH-2101" => new[] { F(Loc.T("Lume/help.code.2101"), "happy") },
+                "CH-2102" => new[] { F(Loc.T("Lume/help.code.2102"), "happy") },
+                "CH-2201" => new[] { F(Loc.T("Lume/help.code.2201"), "blinking") },
+                "CH-2202" => new[] { F(buggy ? Loc.T("Lume/help.code.2202_buggy") : Loc.T("Lume/help.code.2202"), buggy ? "offended" : "happy") },
+                "CH-2301" => new[] { F(Loc.T("Lume/help.code.2301"), "blinking") },
+                _ => new[] { F(buggy ? Loc.T("Lume/help.code.2302_buggy") : Loc.T("Lume/help.code.2302"), buggy ? "offended" : "blinking") },
             };
         }
 

@@ -81,6 +81,8 @@ namespace AIBox
                 "M" => MenuScenario(),
                 "L" => LanguageScenario(),
                 "H" => HouseScenario(),
+                "S" => StoryScenario(),
+                "W" => WalkScenario(),
                 "N" => NotebookScenario(),
                 "P" => PeepScenario(),
                 _ => ScenarioA(),
@@ -150,17 +152,17 @@ namespace AIBox
             yield return JumpTo(9 * 60);
             yield return OpenNotebook();
             yield return Photo("04_call_ringing");
-            yield return Call("04", "Vi. Dobrar", "Faz sentido", "Combinado");
+            yield return Call("04", "Story/kezia.start.news", "Story/kezia.news.work", "Story/kezia.work.ok");
             yield return Wait(5f);
             yield return Photo("06_chat_after_daily");
             yield return DeskPhotos();
             yield return SolveWithAI("CH-2101", false, "07");
             yield return SolveAlone("CH-2102", true, "09");
             yield return BrowserTour("10");
-            yield return TalkToAI("11", "oi", "quem é você?", "você joga videogame?");
+            yield return TalkToAI("11", In("hi", "oi"), In("who are you?", "quem é você?"), In("do you play videogames?", "você joga videogame?"));
             yield return PlayVideoGame("12", 1);
             yield return JumpTo(21 * 60 + 1);
-            yield return AIRequest("13_webcam_request", "Não");
+            yield return AIRequest("13_webcam_request", "Lume/option.no");
             yield return JumpTo(22 * 60 + 31);
             yield return Wait(1f);
             yield return Photo("14_tv_turned_itself_on");
@@ -171,12 +173,12 @@ namespace AIBox
             State("day 2");
             yield return JumpTo(9 * 60);
             yield return OpenNotebook();
-            yield return Call("16", "dica para o CH-2201", "Valeu");
+            yield return Call("16", "Story/federico.start.hint", "Story/federico.hint.thanks");
             yield return Wait(3f);
             yield return SolveWithAI("CH-2201", true, "17");
             yield return SolveAlone("CH-2202", true, "18");
             yield return JumpTo(21 * 60 + 1);
-            yield return AIRequest("19_printer_request", "Ligar a impressora");
+            yield return AIRequest("19_printer_request", "Lume/option.printer");
             yield return Wait(5f);
             yield return LookAtPrinter("20");
             yield return JumpTo(24 * 60 + 31);
@@ -190,7 +192,7 @@ namespace AIBox
             State("day 3");
             yield return JumpTo(9 * 60);
             yield return OpenNotebook();
-            yield return Call("23", "Vi. O desenvolvedor", "Entendido");
+            yield return Call("23", "Story/ivo.start.news", "Story/ivo.ok");
             yield return Wait(3f);
             yield return SolveWithAI("CH-2301", false, "24");
             Verify(e.Leaks == 1, "1 leak after CH-2301");
@@ -208,7 +210,7 @@ namespace AIBox
             yield return JumpTo(25 * 60 + 1);
             yield return Wait(2f);
             yield return Photo("30_climax_monitor");
-            yield return Climax("31", "Puxar a tomada");
+            yield return Climax("31", "Lume/option.plug");
             yield return Final("33");
         }
 
@@ -546,15 +548,15 @@ namespace AIBox
             yield return Wait(1f);
             yield return JumpTo(9 * 60);
             yield return OpenNotebook();
-            yield return Call("01", "E se alguém", "Na verdade", "Não tô", "Entendi");
+            yield return Call("01", "Story/kezia.ask_hypothesis", "Story/kezia.hypothesis.yes", "Story/kezia.reveal.true", "Story/kezia.reveal2.ok");
             Verify(e.warnings == 1 && e.keziaKnows, "Kezia filed a warning");
             yield return Wait(3f);
             yield return SolveWithAI("CH-2101", false, "02");
-            yield return WriteInChat("03", "Marina, posso adiar o CH-2102? não vou conseguir hoje");
+            yield return WriteInChat("03", In("Kezia, can we postpone CH-2102? i can't finish it today", "Kezia, posso adiar o CH-2102? não vou conseguir hoje"));
             yield return Wait(4f);
             yield return Photo("04_chat_postpone");
             yield return JumpTo(21 * 60 + 1);
-            yield return AIRequest("05_webcam_request", "Plugar a webcam");
+            yield return AIRequest("05_webcam_request", "Lume/option.webcam");
             Verify(e.webcamConnected, "webcam connected");
             yield return Wait(2f);
             yield return Photo("06_webcam_on");
@@ -576,7 +578,7 @@ namespace AIBox
             yield return Sleep("13");
             yield return JumpTo(9 * 60);
             yield return OpenNotebook();
-            yield return Call("14", "Vou entregar tudo", "Até");
+            yield return Call("14", "Story/ivo.start.end", "Story/call.bye");
             yield return Wait(2f);
             yield return SolveWithAI("CH-2301", false, "15");
             yield return Wait(7f);
@@ -594,7 +596,7 @@ namespace AIBox
                 yield return Wait(1f);
                 yield return JumpTo(9 * 60);
                 yield return OpenNotebook();
-                yield return Call("d" + day, day == 3 ? "Vou entregar tudo" : "Tudo certo", "Até", "Bora", "Combinado");
+                yield return Call("d" + day, "Story/ivo.start.end", "Story/kezia.start.end", "Story/federico.start.end", "Story/kezia.end.bye", "Story/call.bye");
                 yield return Wait(2f);
                 foreach (var c in e.tickets)
                     if (c.definition.day == day && c.status == "Aberto") yield return SolveAlone(c.definition.id, false, null);
@@ -610,7 +612,7 @@ namespace AIBox
             Exit();
             yield return JumpTo(25 * 60 + 1);
             yield return Wait(2f);
-            yield return Climax("climax", "Não. Boa noite.");
+            yield return Climax("climax", "Lume/option.sleep");
             yield return Wait(2f);
             yield return Sleep("final_sleep");
             yield return Final("final");
@@ -629,7 +631,7 @@ namespace AIBox
             yield return Sleep(null);
             yield return JumpTo(9 * 60);
             yield return OpenNotebook();
-            yield return Call("call_ivo", "preciso te contar", "Eu tenho uma IA", "espera");
+            yield return Call("call_ivo", "Story/ivo.start.reveal", "Story/ivo.reveal.yes", "Story/ivo.reveal2.wait");
             yield return Wait(4f);
             yield return Final("final");
         }
@@ -643,7 +645,7 @@ namespace AIBox
             yield return Wait(1f);
             yield return JumpTo(9 * 60);
             yield return OpenNotebook();
-            yield return Call("e1", "Tudo certo", "Até");
+            yield return Call("e1", "Story/kezia.start.end", "Story/kezia.end.bye");
             for (int day = 1; day <= 2; day++)
             {
                 yield return Wait(1f);
@@ -659,7 +661,7 @@ namespace AIBox
             State("day 3, after passing out twice");
             yield return JumpTo(25 * 60 + 1);
             yield return Wait(2f);
-            yield return Climax("climax", "Não. Boa noite.");
+            yield return Climax("climax", "Lume/option.sleep");
             yield return Wait(2f);
             yield return Sleep(null);
             yield return Final("final");
@@ -691,8 +693,9 @@ namespace AIBox
             Write(sb.ToString());
         }
 
-        void Verify(bool ok, string what)
+        void Verify(bool ok, string what, bool onlyFailures = false)
         {
+            if (ok && onlyFailures) return;
             Write((ok ? "OK    " : "!! FAILED ") + what);
             if (!ok) errors++;
         }
@@ -846,9 +849,294 @@ namespace AIBox
         void CheckText(string text, string what)
         {
             if (string.IsNullOrEmpty(text)) return;
-            bool key = text.Contains("House/");
+            bool key = text.Contains("House/") || text.Contains("Story/") || text.Contains("Lume/");
             bool accent = Loc.Language == "en" && System.Text.RegularExpressions.Regex.IsMatch(text, "[À-ÖØ-öø-ÿ]");
             if (key || accent) Verify(false, what + (key ? " shows the key: " : " is not in English: ") + text);
+        }
+
+        /// <summary>What the test types, in the language it is running in.</summary>
+        static string In(string english, string portuguese) => Loc.Language == "pt" ? portuguese : english;
+
+        // =====================================================================
+        /// <summary>
+        /// The story texts in one language (S:en and S:pt): reads every line and answer of the three calls, the chat, the nights,
+        /// the endings and Lume's conversation, and takes photos of the longest ones on the screens where they show up.
+        /// </summary>
+        IEnumerator StoryScenario()
+        {
+            yield return BeginFromMenu();
+            yield return Wait(1.5f);
+            yield return Photo("01_opening");
+            yield return SkipText();
+            yield return Wait(1f);
+
+            int read = 0;
+            void Check(string text, string what) { read++; CheckText(text, what); }
+
+            // Reading does not run the effects of the answers (only the game does that when the player chooses).
+            for (int flags = 0; flags < 2; flags++)
+            {
+                e.keziaKnows = e.federicoKnows = flags == 1;
+                for (int d = 1; d <= 3; d++)
+                {
+                    e.day = d;
+                    Check(DayScript.WakeUpThought(e), "waking up " + d);
+                    var call = CallScript.OfDay(e, d);
+                    Check(call.role, "role"); Check(call.subject, "subject");
+                    foreach (var node in call.nodes)
+                    {
+                        Check(node.Value.line(), call.who + " " + node.Key);
+                        foreach (var o in node.Value.options)
+                        {
+                            Check(o.text, call.who + " answer in " + node.Key);
+                            Verify(o.next == null || call.nodes.ContainsKey(o.next), "the answer leads somewhere: " + node.Key + " -> " + (o.next ?? "end"), true);
+                        }
+                    }
+                    foreach (var m in ChatScript.AfterCall(e, d)) { Check(m.text, "chat " + d); Check(m.author, "author"); }
+                    Check(ChatScript.MissedCall(d).text, "missed call");
+                    for (int i = 0; i < 12; i++) Check(ChatScript.Answer(e, "ok", i).text, "chat reply");
+                    foreach (LumeRequest request in Enum.GetValues(typeof(LumeRequest)))
+                    {
+                        foreach (var l in LumeScript.Request(e, request)) Check(l.text, "request");
+                        foreach (var (label, value) in LumeScript.RequestOptions(request))
+                        {
+                            Check(label, "request option");
+                            foreach (var l in LumeScript.RequestReply(request, value)) Check(l.text, "request reply");
+                        }
+                    }
+                }
+                foreach (EndingType type in Enum.GetValues(typeof(EndingType)))
+                {
+                    var (title, lines) = DayScript.Epilogue(e, type);
+                    Check(title, "ending title");
+                    foreach (var l in lines) Check(l, "ending " + type);
+                }
+                Check(DayScript.MatchSummary(e), "summary");
+            }
+            e.keziaKnows = e.federicoKnows = false;
+            e.day = 1;
+            foreach (var l in LumeScript.Boot()) Check(l, "boot");
+            foreach (var l in LumeScript.FirstTime()) Check(l.text, "first time");
+
+            // Each sentence has to reach its subject: the answer comes from the list of that subject.
+            var intent = typeof(LumeScript).GetMethod("Intent", BindingFlags.NonPublic | BindingFlags.Static);
+            foreach (var (english, portuguese, expected) in new[]
+            {
+                ("hi", "oi", "greeting"), ("who are you?", "quem é você?", "who"), ("how are you?", "como você está?", "feeling"),
+                ("do you want the internet?", "você quer internet?", "network"), ("what is 10.66.0.7?", "o que é 10.66.0.7?", "cache"),
+                ("i will turn you off", "vou te desligar", "shutdown"), ("did you see the news?", "viu o jornal?", "news"),
+                ("can you help me with a ticket?", "me ajuda com um chamado?", "code"), ("do you play videogames?", "você joga videogame?", "videogame"),
+                ("can i trust you?", "posso confiar em você?", "danger"), ("thank you", "obrigado", "thanks"),
+                ("what is the printer doing?", "o que a impressora está fazendo?", "printer"), ("can you see me?", "a webcam está ligada?", "webcam"),
+                ("i am tired", "estou cansado", "caution"), ("bananas", "bananas", "other"),
+            })
+            {
+                string typed = In(english, portuguese);
+                var got = (string)intent.Invoke(null, new object[] { ChatScript.Normalize(typed) });
+                Verify(got == expected, "\"" + typed + "\" is about " + expected + (got == expected ? "" : ", but she understood " + got));
+                for (int i = 0; i < 4; i++) Check(LumeScript.Reply(e, typed, new Dictionary<string, int> { [expected] = i }).text, "Lume " + expected);
+            }
+            Verify(ChatScript.TalksAboutOwnAI(In("i have an ai at home", "tenho uma ia em casa")), "the chat notices the player's own AI");
+            Verify(!ChatScript.TalksAboutOwnAI(In("the company ai is bad", "a ia da empresa piorou")), "the company AI is allowed");
+            Verify(ChatScript.AsksToPostpone(In("can you postpone one?", "dá para adiar um?")), "asking to postpone is understood");
+            Verify(ChatScript.Answer(e, In("Federico, does your VPN drop at 3:03?", "Federico, sua VPN cai às 3h03?"), 0).text == Loc.T("Story/chat.vpn"), "Federico answers about the VPN");
+            Write("texts read: " + read);
+
+            // On the screens
+            yield return JumpTo(9 * 60);
+            yield return OpenNotebook();
+            yield return Call("02_kezia", "Story/kezia.start.news", "Story/kezia.news.work", "Story/kezia.work.ok");
+            yield return Wait(4f);
+            yield return Click("Chat da equipe");
+            yield return Photo("03_chat");
+            yield return TalkToAI("04", In("who are you?", "quem é você?"), In("how are you?", "como você está?"));
+            yield return OpenPC();
+            yield return Click("Lume/ui.ask_help");
+            yield return Wait(0.5f);
+            yield return Photo("05_ai_tickets");
+            Exit();
+            yield return Wait(0.5f);
+            e.day = 2;
+            e.callDone = false;
+            e.minutes = 9 * 60;
+            yield return OpenNotebook();
+            yield return Call("06_federico", "Story/federico.start.hint", "Story/federico.hint.thanks", "Story/call.bye");
+            Exit();
+            yield return Wait(0.5f);
+            e.webcamConnected = true;
+            e.End(EndingType.ProPlayer);
+            yield return Wait(2.5f);
+            yield return Photo("07_ending");
+            yield return SkipText();
+            yield return Wait(1f);
+            yield return Photo("08_ending_summary");
+        }
+
+        // =====================================================================
+        /// <summary>
+        /// Walks with the real character: through the apartment door both ways, with the door opening on top of the player,
+        /// and around the corridors. Then aims from the front at what was hard to use (console, cigarettes, medicine).
+        /// </summary>
+        IEnumerator WalkScenario()
+        {
+            yield return BeginFromMenu();
+            yield return Wait(1f);
+            yield return SkipText();
+            yield return Wait(1f);
+
+            var door = FindAnyObjectByType<ApartmentDoor>();
+            if (door.open) { door.Interact(e.player); yield return Wait(1f); }
+            Place(new Vector3(1.6f, 0.05f, -3.15f), 90f);
+            yield return Wait(0.3f);
+            yield return Photo("01_door_closed");
+            yield return Walk("the closed door blocks", new Vector3(3.6f, 0f, -3.15f), false);
+
+            // Right where the leaf passes: opening must not push the player anywhere.
+            Place(new Vector3(2.15f, 0.05f, -3.15f), 90f);
+            yield return Wait(0.2f);
+            Vector3 before = e.player.transform.position;
+            door.Interact(e.player);
+            yield return Wait(1f);
+            float pushed = Flat(e.player.transform.position - before);
+            Verify(pushed < 0.05f, "opening the door does not push the player (" + pushed.ToString("0.00") + " m)");
+            yield return Photo("02_door_open");
+            yield return Walk("out through the door", new Vector3(3.6f, 0f, -3.15f), true);
+            Look(-90f);
+            yield return Wait(0.2f);
+            yield return Photo("03_door_from_hallway");
+            yield return Walk("back in through the door", new Vector3(1.6f, 0f, -3.15f), true);
+            yield return Walk("out again", new Vector3(3.6f, 0f, -3.15f), true);
+
+            // Closing it from the outside: the plate is on the door.
+            Look(-90f);
+            door.Interact(e.player);
+            yield return Wait(1.2f);
+            yield return Photo("04_door_plate");
+            yield return Walk("closed again, it blocks", new Vector3(1.6f, 0f, -3.15f), false);
+
+            // Closing on top of the player in the doorway: nobody gets stuck.
+            door.Interact(e.player);
+            yield return Wait(1f);
+            Place(new Vector3(2.55f, 0.05f, -3.15f), 90f);
+            before = e.player.transform.position;
+            door.Interact(e.player);
+            yield return Wait(1f);
+            pushed = Flat(e.player.transform.position - before);
+            Verify(pushed < 0.05f, "closing the door does not push the player (" + pushed.ToString("0.00") + " m)");
+            yield return Walk("leaves the doorway with the door closing", new Vector3(3.6f, 0f, -3.15f), true);
+            yield return Wait(0.3f);
+            yield return Walk("and the door is solid again", new Vector3(1.6f, 0f, -3.15f), false);
+
+            // The corridors, all the way to the locked door and back.
+            Place(new Vector3(3.6f, 0.05f, -3.3f), 90f);
+            var path = new[]
+            {
+                ("hallway", new Vector3(8.2f, 0f, -3.4f), 180f), ("south corridor", new Vector3(8.3f, 0f, -7.4f), 0f),
+                ("corner", new Vector3(8.3f, 0f, -9.1f), -90f), ("west corridor", new Vector3(2.4f, 0f, -9.1f), -90f),
+                ("second corner", new Vector3(-3.7f, 0f, -9.1f), 0f), ("north corridor", new Vector3(-3.7f, 0f, -2.2f), 0f),
+            };
+            for (int i = 0; i < path.Length; i++)
+            {
+                yield return Walk(path[i].Item1, path[i].Item2, true);
+                Look(path[i].Item3);
+                yield return Wait(0.2f);
+                yield return Photo("05_" + (i + 1) + "_" + path[i].Item1.Replace(' ', '_'));
+            }
+            for (int i = path.Length - 2; i >= 0; i--) yield return Walk("back: " + path[i].Item1, path[i].Item2, true);
+            foreach (var o in FindObjectsByType<BuildingObject>()) yield return PhotoAiming(o, "06_aim_" + o.name.ToLowerInvariant());
+
+            // The kitchen still sees the city through the corridor windows.
+            Place(new Vector3(1.9f, 0.05f, -4.9f), 90f);
+            yield return Wait(0.3f);
+            yield return Photo("07_kitchen_window");
+
+            // From the front, with some slack around the middle of the object.
+            foreach (var o in FindObjectsByType<HouseObject>())
+                if (o.type == HouseObjectType.Cigarette || o.type == HouseObjectType.Medicine)
+                {
+                    yield return PhotoAiming(o, "08_aim_" + o.type.ToString().ToLowerInvariant());
+                    Slack(o);
+                }
+            foreach (var o in FindObjectsByType<VideoGame>()) { yield return PhotoAiming(o, "08_aim_" + o.name.ToLowerInvariant()); if (o != e.videoGame) Slack(o); }
+            Place(new Vector3(1.75f, 0.05f, -0.95f), 180f);
+            yield return Wait(0.2f);
+            LookAt(e.videoGame.GetComponentInChildren<Collider>().bounds.center);
+            yield return Wait(0.2f);
+            Verify(Target == e.videoGame, "standing in front of the console, the aim is on it (" + UnderTheAim() + ")");
+            Slack(e.videoGame); // from the front: from the side the TV really covers half of it
+            yield return Photo("09_in_front_of_console");
+            Target?.Interact(e.player);
+            yield return Wait(1f);
+            Verify(e.videoGame.Playing, "the console opens the game");
+            Exit();
+        }
+
+        Interactable Target => typeof(FirstPersonController).GetField("target", PrivateMember).GetValue(e.player) as Interactable;
+
+        static float Flat(Vector3 v) => new Vector2(v.x, v.z).magnitude;
+
+        void Place(Vector3 feet, float yaw)
+        {
+            var spot = new GameObject("Test_Spot").transform;
+            spot.SetPositionAndRotation(feet, Quaternion.Euler(0f, yaw, 0f));
+            e.player.Teleport(spot);
+            Physics.SyncTransforms();
+            Destroy(spot.gameObject);
+        }
+
+        void Look(float yaw) => e.player.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+
+        void LookAt(Vector3 point)
+        {
+            Vector3 direction = point - e.player.head.position;
+            Look(Quaternion.LookRotation(direction).eulerAngles.y);
+            float pitch = -Mathf.Atan2(direction.y, new Vector2(direction.x, direction.z).magnitude) * Mathf.Rad2Deg;
+            typeof(FirstPersonController).GetField("pitch", PrivateMember).SetValue(e.player, pitch);
+            e.player.head.localEulerAngles = new Vector3(pitch, 0f, 0f);
+        }
+
+        /// <summary>Walks in a straight line with the CharacterController (real collisions). arrives = false: something has to stop it.</summary>
+        IEnumerator Walk(string what, Vector3 destination, bool arrives)
+        {
+            var controller = e.player.GetComponent<CharacterController>();
+            float limit = Time.time + Flat(destination - e.player.transform.position) / e.player.speed + 1f;
+            float left = float.MaxValue;
+            while (Time.time < limit)
+            {
+                Vector3 way = destination - e.player.transform.position;
+                way.y = 0f;
+                left = way.magnitude;
+                if (left < 0.08f) break;
+                Look(Quaternion.LookRotation(way).eulerAngles.y);
+                controller.Move(way.normalized * Mathf.Min(left, e.player.speed * Time.deltaTime));
+                yield return null;
+            }
+            bool got = left < 0.08f;
+            Verify(got == arrives, what + (got ? ": got there" : ": stopped at " + e.player.transform.position.ToString("0.00")));
+        }
+
+        /// <summary>What the aim really hits, with its path in the scene.</summary>
+        string UnderTheAim()
+        {
+            var head = e.player.head;
+            if (!Physics.Raycast(head.position, head.forward, out var hit, e.player.aimRange, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide)) return "nothing";
+            string path = hit.collider.name;
+            for (var p = hit.collider.transform.parent; p != null; p = p.parent) path = p.name + "/" + path;
+            return path + " at " + hit.distance.ToString("0.00") + " m";
+        }
+
+        /// <summary>How much of a circle of 5 degrees around the middle of the object still aims at it.</summary>
+        void Slack(Interactable o)
+        {
+            Vector3 eye = e.player.head.position, forward = e.player.head.forward;
+            int hits = 0;
+            for (int i = 0; i < 12; i++)
+            {
+                Vector3 direction = Quaternion.AngleAxis(i * 30f, forward) * (Quaternion.AngleAxis(2.5f, e.player.head.right) * forward);
+                if (Physics.Raycast(eye, direction, out var hit, e.player.aimRange, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide) &&
+                    hit.collider.GetComponentInParent<Interactable>() == o) hits++;
+            }
+            Verify(hits >= 9, o.name + ": easy to aim at (" + hits + " of 12 around the middle; the middle is on " + UnderTheAim() + ")");
         }
 
         /// <summary>Stands the player in front of an object, looking at it, and takes a photo of the label.</summary>
@@ -860,15 +1148,17 @@ namespace AIBox
             Physics.SyncTransforms();
             var spot = new GameObject("Test_Spot").transform;
             bool found = false;
-            foreach (float distance in new[] { 1.4f, 1.1f, 0.95f, 1.8f, 0.8f, 0.6f })
+            foreach (float distance in new[] { 1.4f, 1.1f, 0.95f, 1.8f, 0.8f })
             {
                 for (int a = 0; a < 16 && !found; a++)
                 {
                     Vector3 side = Quaternion.Euler(0f, a * 22.5f, 0f) * Vector3.forward * distance;
                     Vector3 feet = new Vector3(center.x + side.x, e.player.transform.position.y, center.z + side.z);
                     Vector3 eye = feet + Vector3.up * e.player.eyeHeight;
-                    if (Physics.CheckCapsule(feet + Vector3.up * 0.4f, feet + Vector3.up * 1.4f, 0.22f, ~0, QueryTriggerInteraction.Ignore)) continue;
-                    if (!Physics.Raycast(eye, center - eye, out var hit, e.player.aimRange, ~0, QueryTriggerInteraction.Collide)) continue;
+                    if (Physics.CheckCapsule(feet + Vector3.up * 0.4f, feet + Vector3.up * 1.4f, 0.22f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) continue;
+                    // there has to be a floor: on the outside of a window the player would fall 22 floors
+                    if (!Physics.Raycast(feet + Vector3.up * 0.5f, Vector3.down, 1f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) continue;
+                    if (!Physics.Raycast(eye, center - eye, out var hit, e.player.aimRange, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide)) continue;
                     if (hit.collider.GetComponentInParent<Interactable>() != o) continue;
                     spot.position = feet;
                     found = true;
@@ -937,10 +1227,14 @@ namespace AIBox
 
         IEnumerator Click(string contains, float waiting = 6f)
         {
+            contains = Loc.T(contains); // a key becomes the text; a plain text stays as it is
             float limit = Time.realtimeSinceStartup + waiting;
             while (Time.realtimeSinceStartup < limit)
             {
                 var candidates = ActiveButtons();
+                // The whole label wins over a piece of it ("No" is also inside "Notebook").
+                var exact = candidates.FindAll(b => string.Equals(Label(b), contains, StringComparison.OrdinalIgnoreCase));
+                if (exact.Count > 0) candidates = exact;
                 if (scope != null)
                     candidates.Sort((a, b) => (b.transform.IsChildOf(scope.transform) ? 1 : 0).CompareTo(a.transform.IsChildOf(scope.transform) ? 1 : 0));
                 foreach (var b in candidates)
@@ -1064,8 +1358,9 @@ namespace AIBox
                 if (options.Count == 0) { yield return null; continue; }
                 if (step == 0) yield return Photo(prefix + "_call");
                 Button chosen = null;
-                foreach (var target in choices)
+                foreach (var key in choices)
                 {
+                    string target = Loc.T(key);
                     foreach (var b in options) if (Label(b).IndexOf(target, StringComparison.OrdinalIgnoreCase) >= 0) { chosen = b; break; }
                     if (chosen != null) break;
                 }
@@ -1098,7 +1393,7 @@ namespace AIBox
             if (c == null || c.status != "Aberto") { Write("(skipped " + id + ": " + (c == null ? "does not exist" : c.status) + ")"); yield break; }
             yield return OpenPC();
             yield return Wait(1.5f);
-            yield return Click("Pedir ajuda com um chamado");
+            yield return Click("Lume/ui.ask_help");
             yield return Click(id);
             yield return Wait(3.5f);
             yield return Photo(prefix != null ? prefix + "_ai_answer" : null);
@@ -1110,7 +1405,7 @@ namespace AIBox
             {
                 Write("the AI's answer failed; asking again");
                 yield return OpenPC();
-                yield return Click("Pedir ajuda com um chamado");
+                yield return Click("Lume/ui.ask_help");
                 yield return Click(id);
                 yield return Wait(3f);
                 yield return CopyToNotebook(c, false, removeLeak, null);
@@ -1368,7 +1663,7 @@ namespace AIBox
             yield return Wait(9f);
             yield return Photo(prefix + "_terminal");
             yield return Click(choice);
-            yield return Wait(choice.StartsWith("Não") ? 2f : 9f);
+            yield return Wait(choice == "Lume/option.sleep" ? 2f : 9f);
         }
 
         IEnumerator Final(string prefix)

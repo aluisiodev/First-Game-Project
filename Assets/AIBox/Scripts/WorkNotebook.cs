@@ -571,7 +571,7 @@ namespace AIBox
             for (int i = 0; i < msgs.Count; i++) scheduledReplies.Add((Time.time + 0.8f + i * 1.6f, msgs[i], false));
             tab = 0;
             RefreshScreen();
-            state.Think(state.TodayQuota() == 1 ? "Chat e chamados liberados. Um chamado para hoje." : "Chat e chamados liberados. Bora.", 4f);
+            state.Think(state.TodayQuota() == 1 ? Loc.T("Story/thought.unlocked_one") : Loc.T("Story/thought.unlocked"), 4f);
         }
 
         // =====================================================================
@@ -651,7 +651,7 @@ namespace AIBox
                 scheduledReplies.Add((Time.time + 2f, ChatScript.AINotice(second), false));
                 state.AddParanoia(second ? 6f : 10f);
                 if (second) StartCoroutine(state.After(2.2f, () => state.Warn(Loc.T("House/notice.warning.chat"))));
-                else state.Think("Burro. O canal é monitorado.", 4f);
+                else state.Think(Loc.T("Story/thought.monitored"), 4f);
                 return;
             }
             if (ChatScript.AsksToPostpone(text))
@@ -820,8 +820,8 @@ namespace AIBox
             BuildTicketTabs();
             RefreshTicketDetail();
             RefreshSprint();
-            if (state.PendingTickets() == 0) state.Think("Nada aberto na sprint. Pela primeira vez em semanas.", 4f);
-            else if (state.DeliveredToday() >= state.TodayQuota()) state.Think("Cota de hoje entregue.", 3f);
+            if (state.PendingTickets() == 0) state.Think(Loc.T("Story/thought.nothing_open"), 4f);
+            else if (state.DeliveredToday() >= state.TodayQuota()) state.Think(Loc.T("Story/thought.quota_done"), 3f);
         }
 
         // ---------------- puzzles (normal mode) ----------------
@@ -1069,7 +1069,7 @@ namespace AIBox
             // Chat
             var chatRt = UIKit.AddPanel(p, "Chat_Panel", windowColor);
             UIKit.PlaceAt(chatRt, 190f, 0f, 850f, 566f);
-            var header = UIKit.AddText(chatRt, font, "# equipe-produto   ·   Marina, Diego, Rogério e você   ·   canal monitorado", 14, fadedColor, TextAnchor.MiddleLeft);
+            var header = UIKit.AddText(chatRt, font, "# equipe-produto   ·   Kezia, Federico, Ivo e você   ·   canal monitorado", 14, fadedColor, TextAnchor.MiddleLeft);
             UIKit.PlaceAt(header.rectTransform, 14f, 6f, 820f, 26f);
             chatScroll = UIKit.AddScroll(chatRt, backgroundColor, out chatContent, 10);
             UIKit.PlaceAt((RectTransform)chatScroll.transform, 12f, 36f, 826f, 466f);

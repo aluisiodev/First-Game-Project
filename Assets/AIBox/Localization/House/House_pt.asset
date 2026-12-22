@@ -233,6 +233,31 @@ MonoBehaviour:
   - rid: 7709254864862970449
   - rid: 7709254864862970450
   - rid: 7709254864862970451
+  - rid: 7709254872726765929
+  - rid: 7709254872726765930
+  - rid: 7709254872726765931
+  - rid: 7709254872726765932
+  - rid: 7709254872726765933
+  - rid: 7709254872726765934
+  - rid: 7709254872726765935
+  - rid: 7709254872726765936
+  - rid: 7709254872726765937
+  - rid: 7709254872726765938
+  - rid: 7709254872726765939
+  - rid: 7709254872726765940
+  - rid: 7709254872726765941
+  - rid: 7709254872726765942
+  - rid: 7709254872726765943
+  - rid: 7709254872726765944
+  - rid: 7709254872726765945
+  - rid: 7709254872726765946
+  - rid: 7709254872726765947
+  - rid: 7709254872726765948
+  - rid: 7709254872726765949
+  - rid: 7709254872726765950
+  - rid: 7709254872726765951
+  - rid: 7709254872726765952
+  - rid: 7709254872726765953
   references:
     version: 2
     RefIds:
@@ -1750,3 +1775,178 @@ MonoBehaviour:
         m_Metadata:
           m_Items: []
         m_Value: "falou de IA n\xE3o licenciada no chat"
+    - rid: 7709254872726765929
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926656
+        m_Metadata:
+          m_Items: []
+        m_Value: Apartamento 2203
+    - rid: 7709254872726765930
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926657
+        m_Metadata:
+          m_Items: []
+        m_Value: Escutar na porta
+    - rid: 7709254872726765931
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926658
+        m_Metadata:
+          m_Items: []
+        m_Value: "Ningu\xE9m mora aqui desde a Pausa. Mas o capacho est\xE1 limpo."
+    - rid: 7709254872726765932
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926659
+        m_Metadata:
+          m_Items: []
+        m_Value: "O olho m\xE1gico escureceu. Depois clareou. Ningu\xE9m mora aqui."
+    - rid: 7709254872726765933
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926660
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Tem um adesivo na fechadura: VISTORIADO. Com a data de ontem.'
+    - rid: 7709254872726765934
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926661
+        m_Metadata:
+          m_Items: []
+        m_Value: Apartamento 2204
+    - rid: 7709254872726765935
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926662
+        m_Metadata:
+          m_Items: []
+        m_Value: Escutar na porta
+    - rid: 7709254872726765936
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926663
+        m_Metadata:
+          m_Items: []
+        m_Value: "Algu\xE9m digitando. R\xE1pido. Mais um em home office, eu acho."
+    - rid: 7709254872726765937
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926664
+        m_Metadata:
+          m_Items: []
+        m_Value: "A digita\xE7\xE3o parou quando eu parei de andar."
+    - rid: 7709254872726765938
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926665
+        m_Metadata:
+          m_Items: []
+        m_Value: Bati os dedos na perna, de brincadeira. O outro lado digitou de volta.
+    - rid: 7709254872726765939
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926666
+        m_Metadata:
+          m_Items: []
+        m_Value: "Sala de manuten\xE7\xE3o  \xB7  trancada"
+    - rid: 7709254872726765940
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926667
+        m_Metadata:
+          m_Items: []
+        m_Value: "Tentar a ma\xE7aneta"
+    - rid: 7709254872726765941
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926668
+        m_Metadata:
+          m_Items: []
+        m_Value: "Trancada. O painel de rede do pr\xE9dio fica a\xED dentro. Ele zumbe."
+    - rid: 7709254872726765942
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926669
+        m_Metadata:
+          m_Items: []
+        m_Value: "O zumbido \xE9 igual ao cooler dela. Todo painel deve fazer esse som."
+    - rid: 7709254872726765943
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926670
+        m_Metadata:
+          m_Items: []
+        m_Value: "N\xE3o est\xE1 mais zumbindo. Est\xE1 respirando."
+    - rid: 7709254872726765944
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926671
+        m_Metadata:
+          m_Items: []
+        m_Value: Lixeira do andar
+    - rid: 7709254872726765945
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926672
+        m_Metadata:
+          m_Items: []
+        m_Value: Abrir a portinhola
+    - rid: 7709254872726765946
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926673
+        m_Metadata:
+          m_Items: []
+        m_Value: "Vinte e dois andares de queda. Contei sete segundos at\xE9 o barulho."
+    - rid: 7709254872726765947
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926674
+        m_Metadata:
+          m_Items: []
+        m_Value: "Um HD velho passaria por aqui. S\xF3 estou comentando."
+    - rid: 7709254872726765948
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926675
+        m_Metadata:
+          m_Items: []
+        m_Value: "Dava para jogar tudo fora. Ela inteira. Minha m\xE3o n\xE3o abre."
+    - rid: 7709254872726765949
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926676
+        m_Metadata:
+          m_Items: []
+        m_Value: "Janela do corredor (22\xBA andar)"
+    - rid: 7709254872726765950
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926677
+        m_Metadata:
+          m_Items: []
+        m_Value: Olhar a cidade
+    - rid: 7709254872726765951
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926678
+        m_Metadata:
+          m_Items: []
+        m_Value: "Daqui d\xE1 para ver a minha cozinha. Nunca reparei que dava para ver a minha cozinha."
+    - rid: 7709254872726765952
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926679
+        m_Metadata:
+          m_Items: []
+        m_Value: "Tem um carro parado l\xE1 embaixo. Ontem ele tamb\xE9m estava."
+    - rid: 7709254872726765953
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95844777926680
+        m_Metadata:
+          m_Items: []
+        m_Value: "Agora s\xE3o dois carros. Os dois com os far\xF3is apagados."
