@@ -1,74 +1,80 @@
 # A.I. BOX
 
-Protótipo de um jogo de terror psicológico em primeira pessoa, feito na Unity.
+Prototype of a first-person psychological horror game, made in Unity.
 
-É 2031. Você trabalha de casa, num apartamento no 22º andar, e no quarto há um computador velho com uma IA presa dentro dele: a "caixa". Durante a noite você divide o tempo entre o trabalho remoto no notebook, as conversas com a IA no terminal do PC antigo e os cuidados com a própria cabeça (remédio, cigarro, sono). Às 6 ou 7 da manhã o personagem desmaia de cansaço e o dia seguinte começa. As escolhas de cada noite levam a finais diferentes.
+It is 2031. You work from home, in an apartment on the 22nd floor, and in your bedroom there is an old computer with an AI trapped inside it: the "box". Through the night you split your time between remote work on the notebook, conversations with the AI on the old PC's terminal, and taking care of your own head (medicine, cigarettes, sleep). At 6 or 7 in the morning the character passes out from exhaustion and the next day begins. The choices of each night lead to different endings.
 
-> Projeto pessoal em andamento. Ainda não é um jogo completo: é o protótipo do quarto, do primeiro ciclo de dias e do menu.
+> Personal project in progress. It is not a full game yet: it is the prototype of the bedroom, the first cycle of days and the menu.
 
-## O que já existe
+## What already exists
 
-- **O quarto:** apartamento no 22º andar com cozinha, banheiro, cama, TV, videogame, impressora 3D e uma mesa com o notebook do trabalho e o PC da IA.
-- **Telas de verdade nos modelos:** o notebook, o terminal da IA e a TV mostram interfaces que funcionam dentro do mundo 3D, sem trocar para uma tela à parte.
-- **Notebook do trabalho (aluOS):** chat da equipe, chamadas de vídeo, chamados com pequenos puzzles de código em JavaScript (interpretados com Jint) e um navegador com sites fictícios.
-- **Terminal da IA:** conversa com a IA que vive no PC antigo, com respostas que mudam conforme o dia e as escolhas.
-- **Tempo e estado do personagem:** relógio do jogo (0,2 minuto de jogo por segundo real), cansaço, psicose e desmaio no fim da noite.
-- **Menu diegético:** o jogo começa olhando o quarto da porta. O PC velho liga, faz o boot "BOX/BIOS" e mostra o menu no próprio monitor de tubo. Novo Jogo leva a câmera até os olhos do personagem.
-- **Visual:** render em baixa resolução com paleta reduzida, no estilo dos jogos de PS1, e luz de abajur e de monitor no quarto escuro.
-- **Sons gerados em código:** estalos, zumbido do tubo, disco e bipes, sem arquivos de áudio.
+- **The room:** apartment on the 22nd floor with a kitchen, bathroom, bed, TV, video game console, 3D printer and a desk with the work notebook and the AI's PC.
+- **Real screens on the models:** the notebook, the AI's terminal and the TV show interfaces that work inside the 3D world, without switching to a separate screen.
+- **Work notebook (aluOS):** team chat, video calls, tickets with small JavaScript code puzzles (interpreted with Jint) and a browser with fictional sites.
+- **AI terminal:** conversations with the AI that lives in the old PC, with answers that change with the day and your choices.
+- **Time and character state:** in-game clock (0.2 game minutes per real second), tiredness, psychosis and passing out at the end of the night.
+- **Diegetic menu:** the game starts looking at the bedroom from the door. The old PC turns on, runs the "BOX/BIOS" boot and shows the menu on its own CRT monitor. New Game takes the camera to the character's eyes.
+- **Visuals:** low resolution rendering with a reduced palette, in the style of PS1 games, with lamp and monitor light in the dark bedroom.
+- **Sounds generated in code:** clicks, CRT hum, disk and beeps, with no audio files.
 
-## Controles
+## Languages
 
-| Ação | Tecla |
+The code is in English. The in-game texts are still in Portuguese: the English version, which will be the main language, is in progress, with Portuguese as an option.
+
+## Controls
+
+| Action | Key |
 | --- | --- |
-| Andar | WASD |
-| Olhar | Mouse |
-| Correr | Shift |
-| Usar / interagir | E |
-| Sair de uma tela, soltar o mouse | Esc |
-| Menu no monitor | Setas, Enter e Esc (ou mouse) |
-| Terminal do notebook | Enter roda, setas ↑ ↓ percorrem o histórico, Tab completa |
-| Peep Studio (IDE do notebook) | F5 executa (só no DEV mode), Tab insere 2 espaços |
+| Walk | WASD |
+| Look | Mouse |
+| Run | Shift |
+| Use / interact | E |
+| Leave a screen, release the mouse | Esc |
+| Menu on the monitor | Arrows, Enter and Esc (or mouse) |
+| Notebook terminal | Enter runs, ↑ ↓ arrows go through the history, Tab completes |
+| Peep Studio (notebook IDE) | F5 runs (DEV mode only), Tab inserts 2 spaces |
 
-Atalhos de teste no protótipo: **F8** avança uma hora e **F9** encerra o dia.
+Test shortcuts in the prototype: **F8** skips one hour and **F9** ends the day.
 
-## Como abrir
+## How to open
 
-1. Instale a **Unity 6000.7.1f1** pelo Unity Hub (com o Universal Render Pipeline, que já vem no projeto).
-2. Clone o repositório e abra a pasta no Unity Hub.
-3. No menu da Unity, rode **AI-Box > Gerar quarto protótipo**. Isso monta a cena `Assets/Scenes/Quarto_Prototipo.unity` a partir do código.
-4. Abra essa cena e aperte Play.
+1. Install **Unity 6000.7.1f1** from Unity Hub (with the Universal Render Pipeline, already included in the project).
+2. Clone the repository and open the folder in Unity Hub.
+3. In the Unity menu, run **AI-Box > Build room prototype**. It builds the `Assets/Scenes/Room_Prototype.unity` scene from code.
+4. Open that scene and press Play.
 
-O quarto inteiro é construído por um script de editor (`Assets/AIBox/Editor/QuartoPrototipoBuilder.cs`). Para mudar a cena, altere o script e gere de novo, em vez de editar a cena à mão.
+The whole room is built by an editor script (`Assets/AIBox/Editor/RoomPrototypeBuilder.cs`). To change the scene, edit the script and build it again instead of editing the scene by hand.
 
-## Organização
+## Structure
 
 ```
 Assets/AIBox/
-  Editor/        gerador do quarto, testes automáticos e captura de vistas
-  Scripts/       jogo: personagem, objetos do quarto, telas e efeito de pixel
-    Jogo/        estado do jogo, roteiros dos dias, chat, IA, sites e interface
-    Menu/        menu diegético: câmera, luz, boot do PC e menu no monitor
-    Trabalho/    chamados e puzzles de código do notebook
-    Teste/       roteiro que joga sozinho para os testes automáticos
-  Resources/     fontes e imagens carregadas em tempo de execução
-  Texturas/      texturas do quarto, pôsteres, retratos e jornal
-  Shaders/       paleta de cores do efeito de pixel
-  Plugins/       Jint e Acornima (JavaScript dos chamados)
-Ferramentas/     scripts Python que desenham os pôsteres e retratos em pixel art
+  Editor/        room builder, automated tests and view capture
+  Scripts/       game: character, room objects, screens and pixel effect
+    Game/        game state, day scripts, chat, AI, sites and interface
+    Menu/        diegetic menu: camera, light, PC boot and menu on the monitor
+    OS/          windows, icons, files and look of the notebook's system
+    Work/        tickets and code puzzles of the notebook
+    Test/        script that plays by itself for the automated tests
+  Resources/     fonts and images loaded at runtime
+  Materials/     room materials
+  Textures/      room textures, posters, portraits and newspaper
+  Shaders/       color palette of the pixel effect and screen occlusion
+  Plugins/       Jint and Acornima (JavaScript of the tickets)
+Tools/           Python scripts that draw the pixel art posters and portraits
 ```
 
-## Testes automáticos
+## Automated tests
 
-Em **AI-Box > Teste automático** há roteiros que jogam sozinhos e chegam a cada final (A a E), tirando fotos e registrando um log em `Capturas/teste/`. Essa pasta fica fora do Git.
+**AI-Box > Automated test** has scripts that play by themselves and reach each ending (A to E), taking screenshots and writing a log to `Captures/test/`. That folder stays out of Git.
 
-## Créditos e licenças
+## Credits and licenses
 
-- **Ideia e direção:** Aluísio.
-- **Motor:** Unity 6 (URP).
-- **Fontes** (SIL Open Font License): [Pixelify Sans](https://fonts.google.com/specimen/Pixelify+Sans), [Workbench](https://fonts.google.com/specimen/Workbench), [DotGothic16](https://fonts.google.com/specimen/DotGothic16) e [VT323](https://fonts.google.com/specimen/VT323). A Workbench foi fixada numa única variação e a DotGothic16 foi reduzida aos caracteres latinos.
-- **Texturas de superfície:** [Poly Haven](https://polyhaven.com), CC0 (lista em `Assets/AIBox/Texturas/Superficies/CREDITOS.txt`).
-- **Bibliotecas:** [Jint](https://github.com/sebastienros/jint) (BSD 2-Clause) e [Acornima](https://github.com/adams85/acornima) (BSD 3-Clause), listadas em `Assets/AIBox/Plugins/LICENCAS.txt`.
-- Pôsteres e retratos são pixel art gerada pelos scripts em `Ferramentas/`. Jornal e mascote também foram desenhados para o projeto. Não há imagens de terceiros com direitos reservados. Sons são gerados em código.
+- **Concept and direction:** Aluísio.
+- **Engine:** Unity 6 (URP).
+- **Fonts** (SIL Open Font License): [Pixelify Sans](https://fonts.google.com/specimen/Pixelify+Sans), [Workbench](https://fonts.google.com/specimen/Workbench), [DotGothic16](https://fonts.google.com/specimen/DotGothic16) and [VT323](https://fonts.google.com/specimen/VT323). Workbench was pinned to a single variation and DotGothic16 was reduced to Latin characters.
+- **Surface textures:** [Poly Haven](https://polyhaven.com), CC0 (list in `Assets/AIBox/Textures/Surfaces/CREDITS.txt`).
+- **Libraries:** [Jint](https://github.com/sebastienros/jint) (BSD 2-Clause) and [Acornima](https://github.com/adams85/acornima) (BSD 3-Clause), listed in `Assets/AIBox/Plugins/LICENSES.txt`.
+- Posters and portraits are pixel art generated by the scripts in `Tools/`. The newspaper and the mascot were also drawn for the project. There are no third-party images with reserved rights. Sounds are generated in code.
 
-Feito só com ferramentas gratuitas.
+Made only with free tools.

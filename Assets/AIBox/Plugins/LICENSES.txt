@@ -1,0 +1,11 @@
+Third-party libraries used by the "Ponte server" (JavaScript compiler of the tickets):
+
+Jint 4.18.2 (JavaScript interpreter for .NET)
+  License: BSD 2-Clause. Author: Sébastien Ros and contributors.
+  https://github.com/sebastienros/jint
+
+Acornima 1.9.1 (JavaScript parser used by Jint)
+  License: BSD 3-Clause. Author: Adam Simon and contributors (derived from acorn, MIT).
+  https://github.com/adams85/acornima
+
+Before distributing the game, copy the full text of the licenses here (LICENSE files of the repositories above).
