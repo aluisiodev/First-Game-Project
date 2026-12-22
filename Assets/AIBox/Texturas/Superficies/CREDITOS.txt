@@ -1,9 +1,0 @@
-Texturas de superfície: Poly Haven (https://polyhaven.com), licença CC0 (domínio público).
-Reduzidas para baixa resolução e com cor média ajustada para a paleta do protótipo.
-Parede=painted_plaster_wall, Teto=white_plaster_02, Piso_Madeira=wood_floor_worn,
-Rodape/Madeira_Escura/Porta=wood_table_worn, Madeira_Clara=laminate_floor_02,
-Moldura_Branca/Concreto_3=plastered_wall_02, Metal_Escuro=rusty_painted_metal,
-Colchao=white_plaster_02, Travesseiro=cotton_jersey, Coberta=denim_fabric,
-Tapete=dirty_carpet, Puff=brown_leather, Concreto_1=concrete_wall_006,
-Concreto_2=concrete_tile_facade, Chao_Rua=asphalt_01.
-Azulejo=interior_tiles, Piso_Ceramica=worn_tile_floor (cozinha e banheiro).

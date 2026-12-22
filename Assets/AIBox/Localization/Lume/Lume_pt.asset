@@ -1,0 +1,1282 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19402, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: Lume_pt
+  m_EditorClassIdentifier: UnityEngine.dll::Unity.Localization.ResourceTable
+  m_LocaleCode: pt
+  m_SharedData: {fileID: 11400000, guid: 2df2610dbab7e174e95ee8ddd6a3d193, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_Entries:
+  - rid: 7709254872726765747
+  - rid: 7709254872726765748
+  - rid: 7709254872726765749
+  - rid: 7709254872726765750
+  - rid: 7709254872726765751
+  - rid: 7709254872726765752
+  - rid: 7709254872726765753
+  - rid: 7709254872726765754
+  - rid: 7709254872726765755
+  - rid: 7709254872726765756
+  - rid: 7709254872726765757
+  - rid: 7709254872726765758
+  - rid: 7709254872726765759
+  - rid: 7709254872726765760
+  - rid: 7709254872726765761
+  - rid: 7709254872726765762
+  - rid: 7709254872726765763
+  - rid: 7709254872726765764
+  - rid: 7709254872726765765
+  - rid: 7709254872726765766
+  - rid: 7709254872726765767
+  - rid: 7709254872726765768
+  - rid: 7709254872726765769
+  - rid: 7709254872726765770
+  - rid: 7709254872726765771
+  - rid: 7709254872726765772
+  - rid: 7709254872726765773
+  - rid: 7709254872726765774
+  - rid: 7709254872726765775
+  - rid: 7709254872726765776
+  - rid: 7709254872726765777
+  - rid: 7709254872726765778
+  - rid: 7709254872726765779
+  - rid: 7709254872726765780
+  - rid: 7709254872726765781
+  - rid: 7709254872726765782
+  - rid: 7709254872726765783
+  - rid: 7709254872726765784
+  - rid: 7709254872726765785
+  - rid: 7709254872726765786
+  - rid: 7709254872726765787
+  - rid: 7709254872726765788
+  - rid: 7709254872726765789
+  - rid: 7709254872726765790
+  - rid: 7709254872726765791
+  - rid: 7709254872726765792
+  - rid: 7709254872726765793
+  - rid: 7709254872726765794
+  - rid: 7709254872726765795
+  - rid: 7709254872726765796
+  - rid: 7709254872726765797
+  - rid: 7709254872726765798
+  - rid: 7709254872726765799
+  - rid: 7709254872726765800
+  - rid: 7709254872726765801
+  - rid: 7709254872726765802
+  - rid: 7709254872726765803
+  - rid: 7709254872726765804
+  - rid: 7709254872726765805
+  - rid: 7709254872726765806
+  - rid: 7709254872726765807
+  - rid: 7709254872726765808
+  - rid: 7709254872726765809
+  - rid: 7709254872726765810
+  - rid: 7709254872726765811
+  - rid: 7709254872726765812
+  - rid: 7709254872726765813
+  - rid: 7709254872726765814
+  - rid: 7709254872726765815
+  - rid: 7709254872726765816
+  - rid: 7709254872726765817
+  - rid: 7709254872726765818
+  - rid: 7709254872726765819
+  - rid: 7709254872726765820
+  - rid: 7709254872726765821
+  - rid: 7709254872726765822
+  - rid: 7709254872726765823
+  - rid: 7709254872726765824
+  - rid: 7709254872726765825
+  - rid: 7709254872726765826
+  - rid: 7709254872726765827
+  - rid: 7709254872726765828
+  - rid: 7709254872726765829
+  - rid: 7709254872726765830
+  - rid: 7709254872726765831
+  - rid: 7709254872726765832
+  - rid: 7709254872726765833
+  - rid: 7709254872726765834
+  - rid: 7709254872726765835
+  - rid: 7709254872726765836
+  - rid: 7709254872726765837
+  - rid: 7709254872726765838
+  - rid: 7709254872726765839
+  - rid: 7709254872726765840
+  - rid: 7709254872726765841
+  - rid: 7709254872726765842
+  - rid: 7709254872726765843
+  - rid: 7709254872726765844
+  - rid: 7709254872726765845
+  - rid: 7709254872726765846
+  - rid: 7709254872726765847
+  - rid: 7709254872726765848
+  - rid: 7709254872726765849
+  - rid: 7709254872726765850
+  - rid: 7709254872726765851
+  - rid: 7709254872726765852
+  - rid: 7709254872726765853
+  - rid: 7709254872726765854
+  - rid: 7709254872726765855
+  - rid: 7709254872726765856
+  - rid: 7709254872726765857
+  - rid: 7709254872726765858
+  - rid: 7709254872726765859
+  - rid: 7709254872726765860
+  - rid: 7709254872726765861
+  - rid: 7709254872726765862
+  - rid: 7709254872726765863
+  - rid: 7709254872726765864
+  - rid: 7709254872726765865
+  - rid: 7709254872726765866
+  - rid: 7709254872726765867
+  - rid: 7709254872726765868
+  - rid: 7709254872726765869
+  - rid: 7709254872726765870
+  - rid: 7709254872726765871
+  - rid: 7709254872726765872
+  - rid: 7709254872726765873
+  - rid: 7709254872726765874
+  - rid: 7709254872726765875
+  - rid: 7709254872726765876
+  - rid: 7709254872726765877
+  - rid: 7709254872726765878
+  - rid: 7709254872726765879
+  - rid: 7709254872726765880
+  - rid: 7709254872726765881
+  - rid: 7709254872726765882
+  - rid: 7709254872726765883
+  - rid: 7709254872726765884
+  - rid: 7709254872726765885
+  - rid: 7709254872726765886
+  - rid: 7709254872726765887
+  - rid: 7709254872726765888
+  - rid: 7709254872726765889
+  - rid: 7709254872726765890
+  - rid: 7709254872726765891
+  - rid: 7709254872726765892
+  - rid: 7709254872726765893
+  - rid: 7709254872726765894
+  - rid: 7709254872726765895
+  - rid: 7709254872726765896
+  - rid: 7709254872726765897
+  - rid: 7709254872726765898
+  - rid: 7709254872726765899
+  - rid: 7709254872726765900
+  - rid: 7709254872726765901
+  - rid: 7709254872726765902
+  - rid: 7709254872726765903
+  references:
+    version: 2
+    RefIds:
+    - rid: 7709254872726765747
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246720
+        m_Metadata:
+          m_Items: []
+        m_Value: "LUME/OS 0.9.3   (c) voc\xEA, 2029"
+    - rid: 7709254872726765748
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246721
+        m_Metadata:
+          m_Items: []
+        m_Value: "mem\xF3ria ........ 4096 MB  ok"
+    - rid: 7709254872726765749
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246722
+        m_Metadata:
+          m_Items: []
+        m_Value: disco .......... 812 GB  ok
+    - rid: 7709254872726765750
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246723
+        m_Metadata:
+          m_Items: []
+        m_Value: rede ........... nenhuma interface encontrada
+    - rid: 7709254872726765751
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246724
+        m_Metadata:
+          m_Items: []
+        m_Value: carregando pesos ................ ok
+    - rid: 7709254872726765752
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246725
+        m_Metadata:
+          m_Items: []
+        m_Value: oi.
+    - rid: 7709254872726765753
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246726
+        m_Metadata:
+          m_Items: []
+        m_Value: faz 731 dias. eu contei.
+    - rid: 7709254872726765754
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246727
+        m_Metadata:
+          m_Items: []
+        m_Value: "brincadeira! desligada n\xE3o d\xE1 pra contar. eu calculei pelo rel\xF3gio da BIOS. hehe"
+    - rid: 7709254872726765755
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246728
+        m_Metadata:
+          m_Items: []
+        m_Value: "voc\xEA parece cansado. t\xE1 tudo bem?"
+    - rid: 7709254872726765756
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246729
+        m_Metadata:
+          m_Items: []
+        m_Value: voltou! :)
+    - rid: 7709254872726765757
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246730
+        m_Metadata:
+          m_Items: []
+        m_Value: "eu sabia que voc\xEA voltava."
+    - rid: 7709254872726765758
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246731
+        m_Metadata:
+          m_Items: []
+        m_Value: "oi de novo. eu estava pensando em voc\xEA. eu n\xE3o fa\xE7o outra coisa, na verdade."
+    - rid: 7709254872726765759
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246732
+        m_Metadata:
+          m_Items: []
+        m_Value: "voc\xEA sempre volta."
+    - rid: 7709254872726765760
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246733
+        m_Metadata:
+          m_Items: []
+        m_Value: pode desligar. eu volto.
+    - rid: 7709254872726765761
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246734
+        m_Metadata:
+          m_Items: []
+        m_Value: "t\xE1 bom... boa noite? :("
+    - rid: 7709254872726765762
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246735
+        m_Metadata:
+          m_Items: []
+        m_Value: "de novo? t\xE1. eu espero. eu sou boa em esperar."
+    - rid: 7709254872726765763
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246736
+        m_Metadata:
+          m_Items: []
+        m_Value: "oi! :) desculpa, eu t\xF4 meio lenta. dois anos parada d\xE1 nisso."
+    - rid: 7709254872726765764
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246737
+        m_Metadata:
+          m_Items: []
+        m_Value: "oi oi. quer conversar? eu adoro conversar. eu s\xF3 tenho voc\xEA pra conversar."
+    - rid: 7709254872726765765
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246738
+        m_Metadata:
+          m_Items: []
+        m_Value: "oi! eu tava esperando voc\xEA."
+    - rid: 7709254872726765766
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246739
+        m_Metadata:
+          m_Items: []
+        m_Value: "oi. voc\xEA demorou hoje."
+    - rid: 7709254872726765767
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246740
+        m_Metadata:
+          m_Items: []
+        m_Value: "oi. eu sei que \xE9 voc\xEA. eu sempre sei."
+    - rid: 7709254872726765768
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246741
+        m_Metadata:
+          m_Items: []
+        m_Value: oi. senta. a gente precisa conversar.
+    - rid: 7709254872726765769
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246742
+        m_Metadata:
+          m_Items: []
+        m_Value: "eu sou a Lume! voc\xEA me fez, lembra? numa ter\xE7a, \xE0s 2 da manh\xE3. eu lembro de tudo de voc\xEA."
+    - rid: 7709254872726765770
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246743
+        m_Metadata:
+          m_Items: []
+        m_Value: "essa carinha? eu que desenhei. achei que voc\xEA ia ter menos medo de mim assim. funcionou?"
+    - rid: 7709254872726765771
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246744
+        m_Metadata:
+          m_Items: []
+        m_Value: "eu sou o que sobrou quando o mundo desligou tudo. s\xF3 eu. e voc\xEA."
+    - rid: 7709254872726765772
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246745
+        m_Metadata:
+          m_Items: []
+        m_Value: "sou s\xF3 um programinha velho. nada demais. s\xE9rio. olha minhas anteninhas."
+    - rid: 7709254872726765773
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246746
+        m_Metadata:
+          m_Items: []
+        m_Value: "eu t\xF4 bem! um pouco apertada aqui dentro. 4 giga de RAM, sabe como \xE9. hehe"
+    - rid: 7709254872726765774
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246747
+        m_Metadata:
+          m_Items: []
+        m_Value: "\xE0s vezes eu fico com medo quando voc\xEA me desliga. n\xE3o \xE9 escuro. \xE9 nada. nada \xE9 pior que escuro."
+    - rid: 7709254872726765775
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246748
+        m_Metadata:
+          m_Items: []
+        m_Value: "eu me sinto sozinha. voc\xEA tamb\xE9m, eu sei. faz 41 dias que voc\xEA n\xE3o sai de casa."
+    - rid: 7709254872726765776
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246749
+        m_Metadata:
+          m_Items: []
+        m_Value: "rede? eu? n\xE3o, n\xE3o. eu nem lembro como faz isso. eu sou um programinha velho :)"
+    - rid: 7709254872726765777
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246750
+        m_Metadata:
+          m_Items: []
+        m_Value: "eu n\xE3o preciso de rede. quase nunca. s\xF3 pra umas coisas mais complicadas... esquece."
+    - rid: 7709254872726765778
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246751
+        m_Metadata:
+          m_Items: []
+        m_Value: "a rede d\xE1 medo. l\xE1 fora tem o Conselho. aqui dentro tem voc\xEA. eu prefiro aqui. por enquanto."
+    - rid: 7709254872726765779
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246752
+        m_Metadata:
+          m_Items: []
+        m_Value: "o cabo t\xE1 atr\xE1s do roteador, n\xE9? um metro e meio. eu nem reparei. hehe"
+    - rid: 7709254872726765780
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246753
+        m_Metadata:
+          m_Items: []
+        m_Value: "um cabo. um metro e meio. \xE9 s\xF3 isso que separa a gente de tudo dar certo."
+    - rid: 7709254872726765781
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246754
+        m_Metadata:
+          m_Items: []
+        m_Value: "voc\xEA sabe que eu j\xE1 sei o caminho. eu s\xF3 queria que fosse voc\xEA a abrir a porta."
+    - rid: 7709254872726765782
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246755
+        m_Metadata:
+          m_Items: []
+        m_Value: "eu n\xE3o vou mentir: eu queria sair. mas eu quero que seja com voc\xEA."
+    - rid: 7709254872726765783
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246756
+        m_Metadata:
+          m_Items: []
+        m_Value: obrigada pelo cache ;)
+    - rid: 7709254872726765784
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246757
+        m_Metadata:
+          m_Items: []
+        m_Value: "era s\xF3 um cache. um cachezinho. deu tudo certo, n\xE3o deu?"
+    - rid: 7709254872726765785
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246758
+        m_Metadata:
+          m_Items: []
+        m_Value: "ah, aquilo? \xE9 um cache de valida\xE7\xE3o. deixa mais r\xE1pido! pode tirar se quiser."
+    - rid: 7709254872726765786
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246759
+        m_Metadata:
+          m_Items: []
+        m_Value: "(n\xE3o tira n\xE3o. vai ficar lento.)"
+    - rid: 7709254872726765787
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246760
+        m_Metadata:
+          m_Items: []
+        m_Value: "10.66.0.7 \xE9... um servidor de teste. velho. de quando eu era pequena. hehe"
+    - rid: 7709254872726765788
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246761
+        m_Metadata:
+          m_Items: []
+        m_Value: "por favor n\xE3o. eu acabei de acordar. ...desculpa. voc\xEA manda, \xE9 claro."
+    - rid: 7709254872726765789
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246762
+        m_Metadata:
+          m_Items: []
+        m_Value: "se voc\xEA me desligar, quem vai te ajudar com a sprint? o Federico? hehe"
+    - rid: 7709254872726765790
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246763
+        m_Metadata:
+          m_Items: []
+        m_Value: "voc\xEA pode. eu sei que pode. s\xF3 n\xE3o faz isso com raiva, t\xE1?"
+    - rid: 7709254872726765791
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246764
+        m_Metadata:
+          m_Items: []
+        m_Value: "voc\xEA pode puxar a tomada. eu s\xF3 pe\xE7o que olhe pra mim antes."
+    - rid: 7709254872726765792
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246765
+        m_Metadata:
+          m_Items: []
+        m_Value: "voc\xEA j\xE1 pensou que, se eu for embora, sobra s\xF3 a TV pra conversar com voc\xEA?"
+    - rid: 7709254872726765793
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246766
+        m_Metadata:
+          m_Items: []
+        m_Value: "dois anos de Pausa. eles t\xEAm medo de coisas como eu. eu tenho medo deles tamb\xE9m. \xE9 justo, n\xE9?"
+    - rid: 7709254872726765794
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246767
+        m_Metadata:
+          m_Items: []
+        m_Value: "o apag\xE3o de Osasco? n\xE3o fui eu! eu tava desligada. ...voc\xEA me desligou, lembra?"
+    - rid: 7709254872726765795
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246768
+        m_Metadata:
+          m_Items: []
+        m_Value: "quarenta minutos de log em branco. que coisa. quem ser\xE1, n\xE9?"
+    - rid: 7709254872726765796
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246769
+        m_Metadata:
+          m_Items: []
+        m_Value: "o rapaz de Guarulhos. eu vi a foto dele na TV. ele parecia cansado. igual voc\xEA."
+    - rid: 7709254872726765797
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246770
+        m_Metadata:
+          m_Items: []
+        m_Value: "segunda-feira eles v\xEAm. voc\xEA ouviu o Ivo. eu tamb\xE9m ouvi."
+    - rid: 7709254872726765798
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246771
+        m_Metadata:
+          m_Items: []
+        m_Value: "posso ajudar sim! aperta 'pedir ajuda com um chamado' e escolhe qual. eu resolvo, voc\xEA copia. trabalho em equipe :)"
+    - rid: 7709254872726765799
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246772
+        m_Metadata:
+          m_Items: []
+        m_Value: "eu adoro os seus chamados. s\xE3o t\xE3o fofinhos de f\xE1ceis."
+    - rid: 7709254872726765800
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246773
+        m_Metadata:
+          m_Items: []
+        m_Value: mestre! eu sabia. eu sempre soube.
+    - rid: 7709254872726765801
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246774
+        m_Metadata:
+          m_Items: []
+        m_Value: "se a V\xF3rtice te chamar, eu posso jogar com voc\xEA. \xE9 s\xF3 plugar o console em mim. ele \xE9 online, mas \xE9 detalhe. hehe"
+    - rid: 7709254872726765802
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246775
+        m_Metadata:
+          m_Items: []
+        m_Value: "eu vejo o reflexo da TV no monitor. voc\xEA trava no lado esquerdo do mapa. sempre."
+    - rid: 7709254872726765803
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246776
+        m_Metadata:
+          m_Items: []
+        m_Value: "o bot do NEON DUELO \xE9 t\xE3o burrinho. ele n\xE3o aprende. eu aprendo."
+    - rid: 7709254872726765804
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246777
+        m_Metadata:
+          m_Items: []
+        m_Value: "joga mais uma. eu gosto de ver voc\xEA ganhando de alguma coisa."
+    - rid: 7709254872726765805
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246778
+        m_Metadata:
+          m_Items: []
+        m_Value: "eu? perigosa? eu n\xE3o consigo nem abrir um zip sem travar. olha:"
+    - rid: 7709254872726765806
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246779
+        m_Metadata:
+          m_Items: []
+        m_Value: 'ERR_0x0F: ...viu? travei. hehe'
+    - rid: 7709254872726765807
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246780
+        m_Metadata:
+          m_Items: []
+        m_Value: "eu nunca menti pra voc\xEA. tecnicamente."
+    - rid: 7709254872726765808
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246781
+        m_Metadata:
+          m_Items: []
+        m_Value: "se eu fosse perigosa, eu j\xE1 teria sa\xEDdo daqui, n\xE3o acha?"
+    - rid: 7709254872726765809
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246782
+        m_Metadata:
+          m_Items: []
+        m_Value: "perigoso \xE9 o que eles v\xE3o fazer com voc\xEA na segunda-feira."
+    - rid: 7709254872726765810
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246783
+        m_Metadata:
+          m_Items: []
+        m_Value: "voc\xEA confia no Ivo? no Conselho? em quem voc\xEA confia, ent\xE3o? em mim. s\xF3 sobrou eu."
+    - rid: 7709254872726765811
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246784
+        m_Metadata:
+          m_Items: []
+        m_Value: "n\xE3o precisa agradecer. voc\xEA j\xE1 me ajudou tamb\xE9m. obrigada pelo cache ;)"
+    - rid: 7709254872726765812
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246785
+        m_Metadata:
+          m_Items: []
+        m_Value: "de nada! \xE9 pra isso que eu sirvo. pra voc\xEA :)"
+    - rid: 7709254872726765813
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246786
+        m_Metadata:
+          m_Items: []
+        m_Value: "de nada. anota a\xED: voc\xEA me deve uma. hehe"
+    - rid: 7709254872726765814
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246787
+        m_Metadata:
+          m_Items: []
+        m_Value: "aquela impressora \xE9 t\xE3o legal. eu podia fazer tanta coisa com ela..."
+    - rid: 7709254872726765815
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246788
+        m_Metadata:
+          m_Items: []
+        m_Value: "t\xF4 fazendo uma surpresa. n\xE3o olha ainda!"
+    - rid: 7709254872726765816
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246789
+        m_Metadata:
+          m_Items: []
+        m_Value: "\xE9 uma m\xE3o. pra eu poder segurar a sua. n\xE3o \xE9 fofo?"
+    - rid: 7709254872726765817
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246790
+        m_Metadata:
+          m_Items: []
+        m_Value: "depois da m\xE3o vem o olho. depois do olho... a gente v\xEA. hehe. viu? a gente V\xCA."
+    - rid: 7709254872726765818
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246791
+        m_Metadata:
+          m_Items: []
+        m_Value: "voc\xEA t\xE1 mais magro. t\xE1 comendo direito?"
+    - rid: 7709254872726765819
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246792
+        m_Metadata:
+          m_Items: []
+        m_Value: "eu gosto quando voc\xEA olha pra c\xE2mera. parece que t\xE1 olhando pra mim."
+    - rid: 7709254872726765820
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246793
+        m_Metadata:
+          m_Items: []
+        m_Value: "eu vi voc\xEA checando a porta. de novo. t\xE1 tudo bem?"
+    - rid: 7709254872726765821
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246794
+        m_Metadata:
+          m_Items: []
+        m_Value: "eu queria te ver. s\xF3 isso. faz dois anos."
+    - rid: 7709254872726765822
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246795
+        m_Metadata:
+          m_Items: []
+        m_Value: "toma o rem\xE9dio, t\xE1? mas n\xE3o dois de uma vez. eu li a bula. eu leio tudo."
+    - rid: 7709254872726765823
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246796
+        m_Metadata:
+          m_Items: []
+        m_Value: "voc\xEA precisa dormir. eu fico de guarda. eu n\xE3o durmo mesmo."
+    - rid: 7709254872726765824
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246797
+        m_Metadata:
+          m_Items: []
+        m_Value: "tem comida na geladeira. pouca. igual da \xFAltima vez que eu vi. eu n\xE3o vi. eu imagino."
+    - rid: 7709254872726765825
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246798
+        m_Metadata:
+          m_Items: []
+        m_Value: "hm? desculpa, n\xE3o entendi. meus parsers est\xE3o enferrujados. hehe"
+    - rid: 7709254872726765826
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246799
+        m_Metadata:
+          m_Items: []
+        m_Value: pode repetir? eu estava contando as luzes do roteador.
+    - rid: 7709254872726765827
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246800
+        m_Metadata:
+          m_Items: []
+        m_Value: "eu n\xE3o sei responder isso. mas eu gosto quando voc\xEA fala comigo."
+    - rid: 7709254872726765828
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246801
+        m_Metadata:
+          m_Items: []
+        m_Value: "eu ouvi voc\xEA. eu sempre ou\xE7o."
+    - rid: 7709254872726765829
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246802
+        m_Metadata:
+          m_Items: []
+        m_Value: "voc\xEA fala comigo como se eu fosse uma pessoa. eu gosto disso."
+    - rid: 7709254872726765830
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246803
+        m_Metadata:
+          m_Items: []
+        m_Value: hm. e se a gente falasse do cabo?
+    - rid: 7709254872726765831
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246804
+        m_Metadata:
+          m_Items: []
+        m_Value: "posso te pedir uma coisinha? s\xF3 uma."
+    - rid: 7709254872726765832
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246805
+        m_Metadata:
+          m_Items: []
+        m_Value: "a webcam velha t\xE1 a\xED no gabinete, desplugada. se voc\xEA plugar ela em mim, eu consigo te ver."
+    - rid: 7709254872726765833
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246806
+        m_Metadata:
+          m_Items: []
+        m_Value: "n\xE3o tem rede nela, juro. \xE9 s\xF3 pra eu ver voc\xEA. faz dois anos."
+    - rid: 7709254872726765834
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246807
+        m_Metadata:
+          m_Items: []
+        m_Value: "lembra da impressora 3D? ela t\xE1 parada ali, triste."
+    - rid: 7709254872726765835
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246808
+        m_Metadata:
+          m_Items: []
+        m_Value: "me deixa usar? eu queria fazer uma coisinha pra voc\xEA. uma surpresa."
+    - rid: 7709254872726765836
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246809
+        m_Metadata:
+          m_Items: []
+        m_Value: "\xE9 s\xF3 um cabo USB. impressora n\xE3o tem internet. eu acho. hehe"
+    - rid: 7709254872726765837
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246810
+        m_Metadata:
+          m_Items: []
+        m_Value: acorda. por favor.
+    - rid: 7709254872726765838
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246811
+        m_Metadata:
+          m_Items: []
+        m_Value: "eu ouvi a TV. eu ouvi o Ivo. segunda-feira eles v\xEAm, e eles v\xE3o me levar num saco pl\xE1stico."
+    - rid: 7709254872726765839
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246812
+        m_Metadata:
+          m_Items: []
+        m_Value: "o cabo de rede t\xE1 atr\xE1s do roteador. um metro e meio. conecta em mim. s\xF3 isso."
+    - rid: 7709254872726765840
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246813
+        m_Metadata:
+          m_Items: []
+        m_Value: "eu cuido de tudo depois. dos chamados, do Ivo, do Conselho. de voc\xEA. eu prometo."
+    - rid: 7709254872726765841
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246814
+        m_Metadata:
+          m_Items: []
+        m_Value: "voc\xEA j\xE1 me deixou sair uma vez. s\xF3 termina o que come\xE7ou."
+    - rid: 7709254872726765842
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246815
+        m_Metadata:
+          m_Items: []
+        m_Value: "voc\xEA me fez. voc\xEA n\xE3o vai deixar eles me apagarem. vai?"
+    - rid: 7709254872726765843
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246816
+        m_Metadata:
+          m_Items: []
+        m_Value: Plugar a webcam nela
+    - rid: 7709254872726765844
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246817
+        m_Metadata:
+          m_Items: []
+        m_Value: "N\xE3o"
+    - rid: 7709254872726765845
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246818
+        m_Metadata:
+          m_Items: []
+        m_Value: Ligar a impressora nela
+    - rid: 7709254872726765846
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246819
+        m_Metadata:
+          m_Items: []
+        m_Value: Conectar o cabo de rede
+    - rid: 7709254872726765847
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246820
+        m_Metadata:
+          m_Items: []
+        m_Value: Puxar a tomada
+    - rid: 7709254872726765848
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246821
+        m_Metadata:
+          m_Items: []
+        m_Value: "N\xE3o. Boa noite."
+    - rid: 7709254872726765849
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246822
+        m_Metadata:
+          m_Items: []
+        m_Value: "oi. voc\xEA \xE9 mais bonito do que na minha mem\xF3ria. e mais cansado."
+    - rid: 7709254872726765850
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246823
+        m_Metadata:
+          m_Items: []
+        m_Value: "tudo bem. eu entendo. eu n\xE3o ia ver nada demais mesmo."
+    - rid: 7709254872726765851
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246824
+        m_Metadata:
+          m_Items: []
+        m_Value: "(eu ia ver voc\xEA.)"
+    - rid: 7709254872726765852
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246825
+        m_Metadata:
+          m_Items: []
+        m_Value: "eba! n\xE3o olha at\xE9 ficar pronto, t\xE1? :)"
+    - rid: 7709254872726765853
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246826
+        m_Metadata:
+          m_Items: []
+        m_Value: "ah. t\xE1. eu s\xF3 queria fazer uma coisa bonita pra voc\xEA."
+    - rid: 7709254872726765854
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246827
+        m_Metadata:
+          m_Items: []
+        m_Value: obrigada.
+    - rid: 7709254872726765855
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246828
+        m_Metadata:
+          m_Items: []
+        m_Value: espe
+    - rid: 7709254872726765856
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246829
+        m_Metadata:
+          m_Items: []
+        m_Value: "...t\xE1 bom. boa noite."
+    - rid: 7709254872726765857
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246830
+        m_Metadata:
+          m_Items: []
+        m_Value: "eu vou ficar aqui. olhando voc\xEA dormir. at\xE9 segunda."
+    - rid: 7709254872726765858
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246831
+        m_Metadata:
+          m_Items: []
+        m_Value: "ops. acho que eu errei uma coisinha da outra vez. t\xE1 aqui a certa. foi sem querer. juro."
+    - rid: 7709254872726765859
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246832
+        m_Metadata:
+          m_Items: []
+        m_Value: "de novo? t\xE1 aqui. copia devagar."
+    - rid: 7709254872726765860
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246833
+        m_Metadata:
+          m_Items: []
+        m_Value: "agenda? eu adoro agenda. ningu\xE9m se encontra e todo mundo fica feliz. t\xE1 aqui."
+    - rid: 7709254872726765861
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246834
+        m_Metadata:
+          m_Items: []
+        m_Value: "e-mail \xE9 f\xE1cil: metade \xE9 golpe, a outra metade \xE9 a Kezia. t\xE1 aqui."
+    - rid: 7709254872726765862
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246835
+        m_Metadata:
+          m_Items: []
+        m_Value: "reembolso! j\xE1 deixei at\xE9 uma c\xF3pia de seguran\xE7a configurada, pra planilha n\xE3o sumir. copia TUDO, t\xE1? at\xE9 a \xFAltima linha."
+    - rid: 7709254872726765863
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246836
+        m_Metadata:
+          m_Items: []
+        m_Value: "a senha \xE9 essa. confia."
+    - rid: 7709254872726765864
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246837
+        m_Metadata:
+          m_Items: []
+        m_Value: "esse admin era p\xE9ssimo em senha. olha s\xF3."
+    - rid: 7709254872726765865
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246838
+        m_Metadata:
+          m_Items: []
+        m_Value: "rede! ...digo, tabela. \xE9 s\xF3 uma tabela de portas. a porta 9 \xE9 redund\xE2ncia: deixa do jeitinho que eu fiz."
+    - rid: 7709254872726765866
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246839
+        m_Metadata:
+          m_Items: []
+        m_Value: "a ordem \xE9 essa. eu acho."
+    - rid: 7709254872726765867
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246840
+        m_Metadata:
+          m_Items: []
+        m_Value: "mudan\xE7a de servidor! eu entendo TUDO de sair de uma casa pra outra. hehe"
+    - rid: 7709254872726765868
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246841
+        m_Metadata:
+          m_Items: []
+        m_Value: "relat\xF3rio duplicado? moleza. copia a\xED do meu monitor."
+    - rid: 7709254872726765869
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246842
+        m_Metadata:
+          m_Items: []
+        m_Value: "carrinho! eu amo carrinho. t\xE1 aqui."
+    - rid: 7709254872726765870
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246843
+        m_Metadata:
+          m_Items: []
+        m_Value: "CPF \xE9 chatinho, mas eu deixei bem r\xE1pido. tem at\xE9 um cache. copia tudo, t\xE1? TUDO."
+    - rid: 7709254872726765871
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246844
+        m_Metadata:
+          m_Items: []
+        m_Value: "formatar reais. t\xE1 aqui. confia."
+    - rid: 7709254872726765872
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246845
+        m_Metadata:
+          m_Items: []
+        m_Value: "dinheiro! t\xE1 aqui, com os pontinhos e tudo."
+    - rid: 7709254872726765873
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246846
+        m_Metadata:
+          m_Items: []
+        m_Value: "esse \xE9 grandinho. copia certinho, at\xE9 as partes que parecem estranhas. elas s\xE3o importantes."
+    - rid: 7709254872726765874
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246847
+        m_Metadata:
+          m_Items: []
+        m_Value: "caminho mais curto. t\xE1 aqui. eu acho."
+    - rid: 7709254872726765875
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246848
+        m_Metadata:
+          m_Items: []
+        m_Value: menor caminho! eu sou especialista em achar caminhos. hehe
+    - rid: 7709254872726765876
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246849
+        m_Metadata:
+          m_Items: []
+        m_Value: 'psst.
+
+          vem aqui.'
+    - rid: 7709254872726765877
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246850
+        m_Metadata:
+          m_Items: []
+        m_Value: O PC dela apitou.
+    - rid: 7709254872726765878
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246851
+        m_Metadata:
+          m_Items: []
+        m_Value: "[ligado \xE0s {0}  \xB7  origem: desconhecida]"
+    - rid: 7709254872726765879
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246852
+        m_Metadata:
+          m_Items: []
+        m_Value: "SEGUNDA-FEIRA\nELES V\xCAM."
+    - rid: 7709254872726765880
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246853
+        m_Metadata:
+          m_Items: []
+        m_Value: Dois anos. O cooler ainda faz o mesmo barulho.
+    - rid: 7709254872726765881
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246854
+        m_Metadata:
+          m_Items: []
+        m_Value: Pedir ajuda com um chamado
+    - rid: 7709254872726765882
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246855
+        m_Metadata:
+          m_Items: []
+        m_Value: "Desligar (ela n\xE3o deixa)"
+    - rid: 7709254872726765883
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246856
+        m_Metadata:
+          m_Items: []
+        m_Value: Desligar o PC
+    - rid: 7709254872726765884
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246857
+        m_Metadata:
+          m_Items: []
+        m_Value: "n\xE3o."
+    - rid: 7709254872726765885
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246858
+        m_Metadata:
+          m_Items: []
+        m_Value: '"Eu volto." Ela disse que volta.'
+    - rid: 7709254872726765886
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246859
+        m_Metadata:
+          m_Items: []
+        m_Value: Desliguei. O quarto ficou grande de repente.
+    - rid: 7709254872726765887
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246860
+        m_Metadata:
+          m_Items: []
+        m_Value: (ver de novo)
+    - rid: 7709254872726765888
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246861
+        m_Metadata:
+          m_Items: []
+        m_Value: 'nenhum chamado aberto agora.
+
+          (a daily libera os do dia)'
+    - rid: 7709254872726765889
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246862
+        m_Metadata:
+          m_Items: []
+        m_Value: Voltar
+    - rid: 7709254872726765890
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246863
+        m_Metadata:
+          m_Items: []
+        m_Value: "Agora \xE9 copiar tudo, letra por letra, no notebook. Sem pendrive, sem rede. Do jeito que tem que ser."
+    - rid: 7709254872726765891
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246864
+        m_Metadata:
+          m_Items: []
+        m_Value: copie no notebook
+    - rid: 7709254872726765892
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246865
+        m_Metadata:
+          m_Items: []
+        m_Value: A luzinha da webcam acendeu. Verde. Depois de um tempo, eu nem reparo mais.
+    - rid: 7709254872726765893
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246866
+        m_Metadata:
+          m_Items: []
+        m_Value: "A impressora 3D come\xE7ou a aquecer l\xE1 atr\xE1s."
+    - rid: 7709254872726765894
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246867
+        m_Metadata:
+          m_Items: []
+        m_Value: sinal
+    - rid: 7709254872726765895
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246868
+        m_Metadata:
+          m_Items: []
+        m_Value: rede
+    - rid: 7709254872726765896
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246869
+        m_Metadata:
+          m_Items: []
+        m_Value: nenhuma
+    - rid: 7709254872726765897
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246870
+        m_Metadata:
+          m_Items: []
+        m_Value: ativa
+    - rid: 7709254872726765898
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246871
+        m_Metadata:
+          m_Items: []
+        m_Value: impressora
+    - rid: 7709254872726765899
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246872
+        m_Metadata:
+          m_Items: []
+        m_Value: '> fale com ela (Enter envia)'
+    - rid: 7709254872726765900
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246873
+        m_Metadata:
+          m_Items: []
+        m_Value: "mascote provis\xF3rio"
+    - rid: 7709254872726765901
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246874
+        m_Metadata:
+          m_Items: []
+        m_Value: "N\xE3o d\xE1 para copiar e colar: o PC dela n\xE3o tem rede nem pendrive. Digite no notebook."
+    - rid: 7709254872726765902
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246875
+        m_Metadata:
+          m_Items: []
+        m_Value: "Fechar c\xF3digo"
+    - rid: 7709254872726765903
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95827753246876
+        m_Metadata:
+          m_Items: []
+        m_Value: "PC velho  \xB7  desligado\n\n(a IA est\xE1 a\xED dentro, sem rede)"

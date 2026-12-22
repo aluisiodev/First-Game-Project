@@ -1,0 +1,9 @@
+Surface textures: Poly Haven (https://polyhaven.com), CC0 license (public domain).
+Downsized to low resolution, with the average color adjusted to the prototype's palette.
+Wall=painted_plaster_wall, Ceiling=white_plaster_02, Wood_Floor=wood_floor_worn,
+Baseboard/Dark_Wood/Door=wood_table_worn, Light_Wood=laminate_floor_02,
+White_Trim/Concrete_3=plastered_wall_02, Dark_Metal=rusty_painted_metal,
+Mattress=white_plaster_02, Pillow=cotton_jersey, Blanket=denim_fabric,
+Rug=dirty_carpet, Beanbag=brown_leather, Concrete_1=concrete_wall_006,
+Concrete_2=concrete_tile_facade, Street_Ground=asphalt_01.
+Tile=interior_tiles, Ceramic_Floor=worn_tile_floor (kitchen and bathroom).

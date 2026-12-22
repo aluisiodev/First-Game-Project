@@ -113,5 +113,6 @@ InitTestScene*.unity*
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
 
-# Prints gerados pelo menu AI-Box > Capturar vistas
+# Screenshots from the AI-Box > Capture views menu and from the automated tests
+/[Cc]aptures/
 /[Cc]apturas/

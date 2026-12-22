@@ -1,0 +1,338 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19402, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: Menu_en
+  m_EditorClassIdentifier: UnityEngine.dll::Unity.Localization.ResourceTable
+  m_LocaleCode: en
+  m_SharedData: {fileID: 11400000, guid: 97c7fac000a45b14abe01d57b644456b, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_Entries:
+  - rid: 7709254864862969939
+  - rid: 7709254864862969940
+  - rid: 7709254864862969941
+  - rid: 7709254864862969942
+  - rid: 7709254864862969943
+  - rid: 7709254864862969944
+  - rid: 7709254864862969945
+  - rid: 7709254864862969946
+  - rid: 7709254864862969947
+  - rid: 7709254864862969948
+  - rid: 7709254864862969949
+  - rid: 7709254864862969950
+  - rid: 7709254864862969951
+  - rid: 7709254864862969952
+  - rid: 7709254864862969953
+  - rid: 7709254864862969954
+  - rid: 7709254864862969955
+  - rid: 7709254864862969956
+  - rid: 7709254864862969957
+  - rid: 7709254864862969958
+  - rid: 7709254864862969959
+  - rid: 7709254864862969960
+  - rid: 7709254864862969961
+  - rid: 7709254864862969962
+  - rid: 7709254864862969963
+  - rid: 7709254864862969964
+  - rid: 7709254864862969965
+  - rid: 7709254864862969966
+  - rid: 7709254864862969967
+  - rid: 7709254864862969968
+  - rid: 7709254864862969969
+  - rid: 7709254864862969970
+  - rid: 7709254864862969971
+  - rid: 7709254864862969972
+  - rid: 7709254864862969973
+  - rid: 7709254864862969974
+  - rid: 7709254864862969975
+  - rid: 7709254864862969976
+  - rid: 7709254864862969977
+  references:
+    version: 2
+    RefIds:
+    - rid: 7709254864862969939
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19053748224
+        m_Metadata:
+          m_Items: []
+        m_Value: NEW GAME
+    - rid: 7709254864862969940
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19066331136
+        m_Metadata:
+          m_Items: []
+        m_Value: Starts the first night.
+    - rid: 7709254864862969941
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19066331137
+        m_Metadata:
+          m_Items: []
+        m_Value: CONTINUE
+    - rid: 7709254864862969942
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19066331138
+        m_Metadata:
+          m_Items: []
+        m_Value: No saved progress on this computer.
+    - rid: 7709254864862969943
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525440
+        m_Metadata:
+          m_Items: []
+        m_Value: SETTINGS
+    - rid: 7709254864862969944
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525441
+        m_Metadata:
+          m_Items: []
+        m_Value: Language, audio, video and controls.
+    - rid: 7709254864862969945
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525442
+        m_Metadata:
+          m_Items: []
+        m_Value: CREDITS
+    - rid: 7709254864862969946
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525443
+        m_Metadata:
+          m_Items: []
+        m_Value: Who made it, and with what.
+    - rid: 7709254864862969947
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525444
+        m_Metadata:
+          m_Items: []
+        m_Value: 'DEV MODE: OFF'
+    - rid: 7709254864862969948
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525445
+        m_Metadata:
+          m_Items: []
+        m_Value: Tickets are everyday puzzles of someone who works from home. ENTER turns dev mode on.
+    - rid: 7709254864862969949
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525446
+        m_Metadata:
+          m_Items: []
+        m_Value: 'DEV MODE: ON'
+    - rid: 7709254864862969950
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525447
+        m_Metadata:
+          m_Items: []
+        m_Value: Tickets become JavaScript coding tasks (the code really compiles).
+    - rid: 7709254864862969951
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525448
+        m_Metadata:
+          m_Items: []
+        m_Value: SHUT DOWN
+    - rid: 7709254864862969952
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525449
+        m_Metadata:
+          m_Items: []
+        m_Value: Shuts down the computer and closes the game.
+    - rid: 7709254864862969953
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525450
+        m_Metadata:
+          m_Items: []
+        m_Value: BACK
+    - rid: 7709254864862969954
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525451
+        m_Metadata:
+          m_Items: []
+        m_Value: "BOX/BIOS 2.07  \xB7  startup"
+    - rid: 7709254864862969955
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525452
+        m_Metadata:
+          m_Items: []
+        m_Value: ARROWS select   ENTER confirms   ESC goes back
+    - rid: 7709254864862969956
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525453
+        m_Metadata:
+          m_Items: []
+        m_Value: LANGUAGE  < {0} >
+    - rid: 7709254864862969957
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525454
+        m_Metadata:
+          m_Items: []
+        m_Value: 'AUDIO ........ volume by group
+
+          VIDEO ........ resolution, fullscreen, pixelation
+
+          CONTROLS ..... mouse sensitivity'
+    - rid: 7709254864862969958
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525455
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Under construction: these arrive with saved games.'
+    - rid: 7709254864862969959
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525456
+        m_Metadata:
+          m_Items: []
+        m_Value: LEFT and RIGHT change the language   ESC goes back
+    - rid: 7709254864862969960
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525457
+        m_Metadata:
+          m_Items: []
+        m_Value: "A.I. BOX  \xB7  prototype\n\nConcept and direction ... Alu\xEDsio\nEngine .................. Unity 6 (URP)\nFonts ................... Workbench, DotGothic16,\n                          Pixelify Sans and VT323\n                          (SIL OFL)\nSounds .................. generated in code"
+    - rid: 7709254864862969961
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525458
+        m_Metadata:
+          m_Items: []
+        m_Value: Made only with free tools.
+    - rid: 7709254864862969962
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525459
+        m_Metadata:
+          m_Items: []
+        m_Value: "BOX/BIOS v2.07  \xB7  Box Systems Inc."
+    - rid: 7709254864862969963
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525460
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Processor: K7  900 MHz'
+    - rid: 7709254864862969964
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525461
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Memory: {0} KB'
+    - rid: 7709254864862969965
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525462
+        m_Metadata:
+          m_Items: []
+        m_Value: Detecting drives...
+    - rid: 7709254864862969966
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525463
+        m_Metadata:
+          m_Items: []
+        m_Value: Primary master ........ DISK 40 GB
+    - rid: 7709254864862969967
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525464
+        m_Metadata:
+          m_Items: []
+        m_Value: Primary slave ......... CD-ROM
+    - rid: 7709254864862969968
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525465
+        m_Metadata:
+          m_Items: []
+        m_Value: Network ............... no card found
+    - rid: 7709254864862969969
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525466
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Last shutdown: 2 years, 3 months ago'
+    - rid: 7709254864862969970
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525467
+        m_Metadata:
+          m_Items: []
+        m_Value: Starting from disk
+    - rid: 7709254864862969971
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525468
+        m_Metadata:
+          m_Items: []
+        m_Value: boot system
+    - rid: 7709254864862969972
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525469
+        m_Metadata:
+          m_Items: []
+        m_Value: "prototype  \xB7  3 nights  \xB7  the box is in the next room"
+    - rid: 7709254864862969973
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525470
+        m_Metadata:
+          m_Items: []
+        m_Value: Start
+    - rid: 7709254864862969974
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525471
+        m_Metadata:
+          m_Items: []
+        m_Value: Quit
+    - rid: 7709254864862969975
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525472
+        m_Metadata:
+          m_Items: []
+        m_Value: "WASD walk  \xB7  mouse look  \xB7  E use  \xB7  Shift run  \xB7  Esc leave a screen"
+    - rid: 7709254864862969976
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525473
+        m_Metadata:
+          m_Items: []
+        m_Value: Tickets are coding tasks (JavaScript that really compiles).
+    - rid: 7709254864862969977
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525474
+        m_Metadata:
+          m_Items: []
+        m_Value: Tickets are everyday puzzles of someone who works from home.

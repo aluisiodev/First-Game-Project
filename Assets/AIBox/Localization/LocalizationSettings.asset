@@ -1,0 +1,165 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19400, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: LocalizationSettings
+  m_EditorClassIdentifier: UnityEngine.dll::Unity.Localization.LocalizationSettings
+  m_AvailableLocales:
+  - rid: 7709254864862969925
+  - rid: 7709254864862969926
+  m_ProjectLocaleCode: en
+  m_ResourceDatabase:
+    rid: 7709254864862969922
+  m_StartupSelectors:
+  - rid: 7709254864862970017
+  - rid: 7709254864862970018
+  - rid: 7709254864862970019
+  m_PreferredLoading: 1
+  m_SmartStringsSettings: {fileID: 0}
+  m_PreloadBehavior: 1
+  m_PreloadTables: []
+  m_DeferInitialization: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 7709254864862969922
+      type: {class: ResourceDatabase, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_AssetProvider:
+          m_Providers:
+          - rid: 7709254864862969930
+          m_Selected:
+            rid: 7709254864862969930
+    - rid: 7709254864862969925
+      type: {class: Locale, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_Code: en
+        m_LocaleName: English
+        m_FallbackCode: 
+        m_Enabled: 1
+    - rid: 7709254864862969926
+      type: {class: Locale, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_Code: pt
+        m_LocaleName: "Portugu\xEAs"
+        m_FallbackCode: en
+        m_Enabled: 1
+    - rid: 7709254864862969930
+      type: {class: ReferencedAssetProvider, ns: Unity.Localization.Providers, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_ByAddress:
+        - key: 15656db906693054bb2cfa0dc7c0b856_en
+          value: {fileID: 11400000, guid: 196c72d60424b73419b19fbdf841a68f, type: 2}
+        - key: 15656db906693054bb2cfa0dc7c0b856_pt
+          value: {fileID: 11400000, guid: e494826820251f846a41dcf7bdee0a82, type: 2}
+        - key: 3e420b4c16eb3b24aaf386bfd4694743_en
+          value: {fileID: 11400000, guid: 972154b50e70a104d8f29816b3540171, type: 2}
+        - key: 3e420b4c16eb3b24aaf386bfd4694743_pt
+          value: {fileID: 11400000, guid: a4bc543f7067f8f40b50c53330299901, type: 2}
+        - key: 5fe4b8d5ae4d79445980d9289c4b3abe_en
+          value: {fileID: 11400000, guid: aefca73fca0e13d4d81121889da19581, type: 2}
+        - key: 5fe4b8d5ae4d79445980d9289c4b3abe_pt
+          value: {fileID: 11400000, guid: df8940a0de54c7044a78cb4b07b3eadb, type: 2}
+        - key: 608e77137f7dc9e4188f7df0f1d58fda_en
+          value: {fileID: 11400000, guid: 53acce8d6338f66488ee1b9dd16ed0fc, type: 2}
+        - key: 608e77137f7dc9e4188f7df0f1d58fda_pt
+          value: {fileID: 11400000, guid: bb8c76daa11bcc14983393544d29b567, type: 2}
+        - key: 857a28101075c1142a8b441e6391304f_en
+          value: {fileID: 11400000, guid: 60d04247cc4ec9149865306e5fd6e8f5, type: 2}
+        - key: 857a28101075c1142a8b441e6391304f_pt
+          value: {fileID: 11400000, guid: 5e00d0464360ec142a5bfe384df1745f, type: 2}
+        - key: House_en
+          value: {fileID: 11400000, guid: 53acce8d6338f66488ee1b9dd16ed0fc, type: 2}
+        - key: House_pt
+          value: {fileID: 11400000, guid: bb8c76daa11bcc14983393544d29b567, type: 2}
+        - key: Lume_en
+          value: {fileID: 11400000, guid: b4f8f52a12e1f3f46a7bdfb9165c9ace, type: 2}
+        - key: Lume_pt
+          value: {fileID: 11400000, guid: f3ea2066dac813748b4ca094a319cf5e, type: 2}
+        - key: Menu_en
+          value: {fileID: 11400000, guid: dceecadc01f96fa46b7f5316ca158eda, type: 2}
+        - key: Menu_pt
+          value: {fileID: 11400000, guid: 89d83ed8094e3434eb3902f5d8ab1e08, type: 2}
+        - key: Notebook_en
+          value: {fileID: 11400000, guid: b5b1975771fe1f0418820a14f829d3bc, type: 2}
+        - key: Notebook_pt
+          value: {fileID: 11400000, guid: 3ecc0248dd247e046a6f033677f5c650, type: 2}
+        - key: Pictures_en
+          value: {fileID: 11400000, guid: 196c72d60424b73419b19fbdf841a68f, type: 2}
+        - key: Pictures_pt
+          value: {fileID: 11400000, guid: e494826820251f846a41dcf7bdee0a82, type: 2}
+        - key: Sites_en
+          value: {fileID: 11400000, guid: aefca73fca0e13d4d81121889da19581, type: 2}
+        - key: Sites_pt
+          value: {fileID: 11400000, guid: df8940a0de54c7044a78cb4b07b3eadb, type: 2}
+        - key: Story_en
+          value: {fileID: 11400000, guid: 60d04247cc4ec9149865306e5fd6e8f5, type: 2}
+        - key: Story_pt
+          value: {fileID: 11400000, guid: 5e00d0464360ec142a5bfe384df1745f, type: 2}
+        - key: Work_en
+          value: {fileID: 11400000, guid: 972154b50e70a104d8f29816b3540171, type: 2}
+        - key: Work_pt
+          value: {fileID: 11400000, guid: a4bc543f7067f8f40b50c53330299901, type: 2}
+        - key: a2689ffbcd734c844893d9f7f22765a0_en
+          value: {fileID: 11400000, guid: b4f8f52a12e1f3f46a7bdfb9165c9ace, type: 2}
+        - key: a2689ffbcd734c844893d9f7f22765a0_pt
+          value: {fileID: 11400000, guid: f3ea2066dac813748b4ca094a319cf5e, type: 2}
+        - key: c2fa2a1b9f358944589b5a1e1e9a8836_en
+          value: {fileID: 11400000, guid: b5b1975771fe1f0418820a14f829d3bc, type: 2}
+        - key: c2fa2a1b9f358944589b5a1e1e9a8836_pt
+          value: {fileID: 11400000, guid: 3ecc0248dd247e046a6f033677f5c650, type: 2}
+        - key: e6b134cef767c594c8cef8f15c0654f4_en
+          value: {fileID: 11400000, guid: dceecadc01f96fa46b7f5316ca158eda, type: 2}
+        - key: e6b134cef767c594c8cef8f15c0654f4_pt
+          value: {fileID: 11400000, guid: 89d83ed8094e3434eb3902f5d8ab1e08, type: 2}
+        m_OwnedAddresses:
+        - 15656db906693054bb2cfa0dc7c0b856_en
+        - 15656db906693054bb2cfa0dc7c0b856_pt
+        - 3e420b4c16eb3b24aaf386bfd4694743_en
+        - 3e420b4c16eb3b24aaf386bfd4694743_pt
+        - 5fe4b8d5ae4d79445980d9289c4b3abe_en
+        - 5fe4b8d5ae4d79445980d9289c4b3abe_pt
+        - 608e77137f7dc9e4188f7df0f1d58fda_en
+        - 608e77137f7dc9e4188f7df0f1d58fda_pt
+        - 857a28101075c1142a8b441e6391304f_en
+        - 857a28101075c1142a8b441e6391304f_pt
+        - House_en
+        - House_pt
+        - Lume_en
+        - Lume_pt
+        - Menu_en
+        - Menu_pt
+        - Notebook_en
+        - Notebook_pt
+        - Pictures_en
+        - Pictures_pt
+        - Sites_en
+        - Sites_pt
+        - Story_en
+        - Story_pt
+        - Work_en
+        - Work_pt
+        - a2689ffbcd734c844893d9f7f22765a0_en
+        - a2689ffbcd734c844893d9f7f22765a0_pt
+        - c2fa2a1b9f358944589b5a1e1e9a8836_en
+        - c2fa2a1b9f358944589b5a1e1e9a8836_pt
+        - e6b134cef767c594c8cef8f15c0654f4_en
+        - e6b134cef767c594c8cef8f15c0654f4_pt
+    - rid: 7709254864862970017
+      type: {class: CommandLineLocaleSelector, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_CommandLineArgument: -language=
+    - rid: 7709254864862970018
+      type: {class: ChosenLanguageSelector, ns: AIBox, asm: Assembly-CSharp}
+      data: 
+    - rid: 7709254864862970019
+      type: {class: SystemLocaleSelector, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data: 

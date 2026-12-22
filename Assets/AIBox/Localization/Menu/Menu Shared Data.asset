@@ -1,0 +1,223 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19403, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: Menu Shared Data
+  m_EditorClassIdentifier: UnityEngine.dll::Unity.Localization.SharedTableData
+  m_TableCollectionName: Menu
+  m_TableCollectionNameGuid: e6b134cef767c594c8cef8f15c0654f4
+  m_KeyGenerator:
+    rid: 7709254864862969931
+  m_Entries:
+  - m_Id: 19053748224
+    m_Key: new_game
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19066331136
+    m_Key: new_game.help
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19066331137
+    m_Key: continue
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19066331138
+    m_Key: continue.help
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19070525440
+    m_Key: settings
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19070525441
+    m_Key: settings.help
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19070525442
+    m_Key: credits
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19070525443
+    m_Key: credits.help
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19070525444
+    m_Key: dev_off
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19070525445
+    m_Key: dev_off.help
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19070525446
+    m_Key: dev_on
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19070525447
+    m_Key: dev_on.help
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19070525448
+    m_Key: turn_off
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19070525449
+    m_Key: turn_off.help
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19070525450
+    m_Key: back
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19070525451
+    m_Key: subtitle
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19070525452
+    m_Key: hint
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19070525453
+    m_Key: settings.language
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19070525454
+    m_Key: settings.body
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19070525455
+    m_Key: settings.soon
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19070525456
+    m_Key: settings.hint
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19070525457
+    m_Key: credits.body
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19070525458
+    m_Key: credits.footer
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19070525459
+    m_Key: boot.bios
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19070525460
+    m_Key: boot.cpu
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19070525461
+    m_Key: boot.memory
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19070525462
+    m_Key: boot.detecting
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19070525463
+    m_Key: boot.master
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19070525464
+    m_Key: boot.slave
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19070525465
+    m_Key: boot.network
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19070525466
+    m_Key: boot.last_shutdown
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19070525467
+    m_Key: boot.starting
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19070525468
+    m_Key: boot.system
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19070525469
+    m_Key: window.subtitle
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19070525470
+    m_Key: window.start
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19070525471
+    m_Key: window.quit
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19070525472
+    m_Key: window.hint
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19070525473
+    m_Key: window.dev_on
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19070525474
+    m_Key: window.dev_off
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 7709254864862969931
+      type: {class: DistributedUIDGenerator, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_CustomEpoch: 1797909047860

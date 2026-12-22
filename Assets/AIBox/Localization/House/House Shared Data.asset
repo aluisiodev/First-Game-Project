@@ -1,0 +1,1233 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19403, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: House Shared Data
+  m_EditorClassIdentifier: UnityEngine.dll::Unity.Localization.SharedTableData
+  m_TableCollectionName: House
+  m_TableCollectionNameGuid: 608e77137f7dc9e4188f7df0f1d58fda
+  m_KeyGenerator:
+    rid: 7709254864862969932
+  m_Entries:
+  - m_Id: 6874182262784
+    m_Key: day.1
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874194845696
+    m_Key: day.1.in_text
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874194845697
+    m_Key: day.1.short
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874194845698
+    m_Key: day.2
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874194845699
+    m_Key: day.2.in_text
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874194845700
+    m_Key: day.2.short
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874194845701
+    m_Key: day.3
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874194845702
+    m_Key: day.3.in_text
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874194845703
+    m_Key: day.3.short
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874194845704
+    m_Key: object.unnamed
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874194845705
+    m_Key: object.bedroom_door
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874194845706
+    m_Key: object.bedroom_window
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874194845707
+    m_Key: object.cigarettes
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874194845708
+    m_Key: object.notebook
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874194845709
+    m_Key: object.notebook.ringing
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874194845710
+    m_Key: object.router
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874194845711
+    m_Key: object.lume_pc
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874194845712
+    m_Key: object.lume_pc.on
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040000
+    m_Key: object.lume_pc.off
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040001
+    m_Key: object.lume_pc.red
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040002
+    m_Key: object.lamp
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040003
+    m_Key: object.papers
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040004
+    m_Key: object.desk_chair
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040005
+    m_Key: object.bed
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040006
+    m_Key: object.nightstand
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040007
+    m_Key: object.printer
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040008
+    m_Key: object.filament
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040009
+    m_Key: object.tv_stand
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040010
+    m_Key: object.tv
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040011
+    m_Key: object.console
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040012
+    m_Key: object.console.playing
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040013
+    m_Key: object.controller
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040014
+    m_Key: object.beanbag
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040015
+    m_Key: object.kitchen_window
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040016
+    m_Key: object.shower
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040017
+    m_Key: object.bathroom_sink
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040018
+    m_Key: object.mirror
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040019
+    m_Key: object.medicine_cabinet
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040020
+    m_Key: object.toilet
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040021
+    m_Key: object.kitchen_sink
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040022
+    m_Key: object.stove
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040023
+    m_Key: object.coffee_maker
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040024
+    m_Key: object.fridge
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040025
+    m_Key: object.kitchen_table
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040026
+    m_Key: object.apartment_door
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040027
+    m_Key: object.elevator
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040028
+    m_Key: object.stairs
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040029
+    m_Key: object.neighbor
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040030
+    m_Key: object.calendar
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040031
+    m_Key: object.city_poster
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040032
+    m_Key: object.signal_poster
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040033
+    m_Key: object.shelf
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040034
+    m_Key: action.look
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040035
+    m_Key: action.open_door
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040036
+    m_Key: action.close_door
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040037
+    m_Key: action.open_apartment
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040038
+    m_Key: action.elevator
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040039
+    m_Key: action.stairs
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040040
+    m_Key: action.neighbor
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040041
+    m_Key: action.sleep
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040042
+    m_Key: action.nap
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040043
+    m_Key: action.eat
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040044
+    m_Key: action.coffee
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040045
+    m_Key: action.medicine
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040046
+    m_Key: action.shower
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040047
+    m_Key: action.mirror
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040048
+    m_Key: action.window
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040049
+    m_Key: action.calendar
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040050
+    m_Key: action.smoke
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040051
+    m_Key: action.no_cigarettes
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040052
+    m_Key: action.wash_face
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040053
+    m_Key: action.router
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040054
+    m_Key: action.play
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040055
+    m_Key: action.play_neon_duel
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040056
+    m_Key: action.tv
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040057
+    m_Key: action.printer
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040058
+    m_Key: action.cancel_print
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040059
+    m_Key: action.sit
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040060
+    m_Key: action.sit_notebook
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040061
+    m_Key: action.use_notebook
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040062
+    m_Key: action.answer
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040063
+    m_Key: action.sit_lume
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040064
+    m_Key: action.use_lume
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040065
+    m_Key: action.turn_on
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040066
+    m_Key: action.turn_on_again
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040067
+    m_Key: hint.leave
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040068
+    m_Key: hint.tv
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040069
+    m_Key: hint.call
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040070
+    m_Key: hint.desk
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040071
+    m_Key: hint.notebook
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040072
+    m_Key: hint.lume
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040073
+    m_Key: hint.continue
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040074
+    m_Key: hint.controls
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040075
+    m_Key: effect.palette
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040076
+    m_Key: effect.soft
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040077
+    m_Key: effect.pixel
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040078
+    m_Key: effect.off
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040079
+    m_Key: effect.resolution
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040080
+    m_Key: hud.hunger
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040081
+    m_Key: hud.hunger.0
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040082
+    m_Key: hud.hunger.1
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040083
+    m_Key: hud.hunger.2
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040084
+    m_Key: hud.sleep
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040085
+    m_Key: hud.sleep.0
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040086
+    m_Key: hud.sleep.1
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040087
+    m_Key: hud.sleep.2
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040088
+    m_Key: hud.head
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040089
+    m_Key: hud.head.0
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040090
+    m_Key: hud.head.1
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040091
+    m_Key: hud.head.2
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040092
+    m_Key: hud.warnings
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040093
+    m_Key: hud.play_again
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040094
+    m_Key: hud.quit
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040095
+    m_Key: notice.hunger
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040096
+    m_Key: notice.sleep
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040097
+    m_Key: notice.late_night
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040098
+    m_Key: notice.dawn
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040099
+    m_Key: notice.paranoia_50
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040100
+    m_Key: notice.paranoia_80
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040101
+    m_Key: notice.missed_daily
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040102
+    m_Key: notice.late_daily
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040103
+    m_Key: notice.test_hour
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040104
+    m_Key: notice.test_day
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040105
+    m_Key: notice.warning
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040106
+    m_Key: notice.power_out
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040107
+    m_Key: notice.backup_battery
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040108
+    m_Key: notice.order_placed
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040109
+    m_Key: notice.passed_out
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040110
+    m_Key: notice.panic
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040111
+    m_Key: thought.cigarettes.none_night
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040112
+    m_Key: thought.cigarettes.none
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040113
+    m_Key: thought.smoke.in_a_row
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040114
+    m_Key: thought.smoke.paranoid
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040115
+    m_Key: thought.smoke.last
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040116
+    m_Key: thought.smoke.few
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040117
+    m_Key: thought.smoke.day1
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040118
+    m_Key: thought.smoke.day2
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040119
+    m_Key: thought.smoke.day3
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040120
+    m_Key: thought.bed.daily
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040121
+    m_Key: thought.bed.no_sleep
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040122
+    m_Key: thought.bed.nap
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040123
+    m_Key: thought.fridge.not_hungry
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040124
+    m_Key: thought.fridge.day1
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040125
+    m_Key: thought.fridge.day2
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040126
+    m_Key: thought.fridge.day3
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040127
+    m_Key: thought.coffee.first
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040128
+    m_Key: thought.coffee.more
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040129
+    m_Key: thought.coffee.too_much
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040130
+    m_Key: thought.medicine.limit
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040131
+    m_Key: thought.medicine.first
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040132
+    m_Key: thought.medicine.second
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040133
+    m_Key: thought.shower.paranoid
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040134
+    m_Key: thought.shower
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040135
+    m_Key: thought.mirror.blink
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040136
+    m_Key: thought.mirror.webcam
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040137
+    m_Key: thought.mirror.who
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040138
+    m_Key: thought.mirror
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040139
+    m_Key: thought.exit.day1
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040140
+    m_Key: thought.exit.day2
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040141
+    m_Key: thought.exit.day3
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040142
+    m_Key: thought.window.leak
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040143
+    m_Key: thought.window.night
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040144
+    m_Key: thought.window.day
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040145
+    m_Key: thought.calendar
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040146
+    m_Key: thought.wash_face
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040147
+    m_Key: thought.router.leak
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040148
+    m_Key: thought.router
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040149
+    m_Key: thought.console.red
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040150
+    m_Key: thought.console
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040151
+    m_Key: thought.apartment.day1
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040152
+    m_Key: thought.apartment.day2
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040153
+    m_Key: thought.apartment.day3
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040154
+    m_Key: thought.elevator.day1
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040155
+    m_Key: thought.elevator.day2
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040156
+    m_Key: thought.elevator.day3
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040157
+    m_Key: thought.stairs.day1
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040158
+    m_Key: thought.stairs.day2
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040159
+    m_Key: thought.stairs.day3
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040160
+    m_Key: thought.neighbor.day1
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040161
+    m_Key: thought.neighbor.day2
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040162
+    m_Key: thought.neighbor.day3
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040163
+    m_Key: thought.printer.done
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040164
+    m_Key: thought.printer.done_eye
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040165
+    m_Key: thought.printer.cancelled
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040166
+    m_Key: thought.printer.empty
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040167
+    m_Key: thought.printer.eye
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040168
+    m_Key: thought.printer.half_eye
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040169
+    m_Key: thought.printer.hand
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040170
+    m_Key: thought.printer.half_hand
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040171
+    m_Key: thought.game.quit
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040172
+    m_Key: thought.game.master
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040173
+    m_Key: thought.game.promoted
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040174
+    m_Key: tv.off
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040175
+    m_Key: tv.channel
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040176
+    m_Key: tv.news
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040177
+    m_Key: tv.public
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040178
+    m_Key: tv.static
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040179
+    m_Key: tv.notice
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040180
+    m_Key: tv.headline.1
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040181
+    m_Key: tv.headline.2
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040182
+    m_Key: tv.headline.3
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040183
+    m_Key: game.title
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040184
+    m_Key: game.start
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040185
+    m_Key: game.you
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040186
+    m_Key: game.bot
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040187
+    m_Key: game.won
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040188
+    m_Key: game.lost
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040189
+    m_Key: game.footer
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040190
+    m_Key: game.rank.master
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040191
+    m_Key: game.rank.diamond
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040192
+    m_Key: game.rank.gold
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040193
+    m_Key: game.rank.silver
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6874199040194
+    m_Key: game.rank.bronze
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12022703005696
+    m_Key: notice.warning.call
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12022707200000
+    m_Key: notice.warning.missed
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12022707200001
+    m_Key: notice.warning.chat
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926656
+    m_Key: object.neighbor_2203
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926657
+    m_Key: action.neighbor_2203
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926658
+    m_Key: thought.neighbor_2203.day1
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926659
+    m_Key: thought.neighbor_2203.day2
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926660
+    m_Key: thought.neighbor_2203.day3
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926661
+    m_Key: object.neighbor_2204
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926662
+    m_Key: action.neighbor_2204
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926663
+    m_Key: thought.neighbor_2204.day1
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926664
+    m_Key: thought.neighbor_2204.day2
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926665
+    m_Key: thought.neighbor_2204.day3
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926666
+    m_Key: object.maintenance
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926667
+    m_Key: action.maintenance
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926668
+    m_Key: thought.maintenance.day1
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926669
+    m_Key: thought.maintenance.day2
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926670
+    m_Key: thought.maintenance.day3
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926671
+    m_Key: object.garbage_chute
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926672
+    m_Key: action.garbage_chute
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926673
+    m_Key: thought.garbage_chute.day1
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926674
+    m_Key: thought.garbage_chute.day2
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926675
+    m_Key: thought.garbage_chute.day3
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926676
+    m_Key: object.corridor_window
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926677
+    m_Key: action.corridor_window
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926678
+    m_Key: thought.corridor_window.day1
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926679
+    m_Key: thought.corridor_window.day2
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95844777926680
+    m_Key: thought.corridor_window.day3
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 7709254864862969932
+      type: {class: DistributedUIDGenerator, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_CustomEpoch: 1797909048606
