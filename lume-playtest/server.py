@@ -89,7 +89,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(400, {'error': 'bad request'})
 
     def message(self, data):
-        text, language = data['text'], data['language']
+        text, language, share = data['text'], data['language'], data.get('share') is True
         if not isinstance(text, str) or language not in ('en', 'pt'):
             raise ValueError
         text = text.replace('\0', '').strip()[:MAX_TEXT]
@@ -103,8 +103,8 @@ class Handler(BaseHTTPRequestHandler):
         saved = None
         try:
             saved = database(
-                'insert into messages (session, language, text, intent, score, guess, line_id, reply) values (%s,%s,%s,%s,%s,%s,%s,%s) returning id',
-                (data['session'], language, text, line['intent'], reading.get('score'), reading.get('guess'), line['id'], reply)).fetchone()[0]
+                'insert into messages (session, language, text, intent, score, guess, line_id, reply, share) values (%s,%s,%s,%s,%s,%s,%s,%s,%s) returning id',
+                (data['session'], language, text, line['intent'], reading.get('score'), reading.get('guess'), line['id'], reply, share)).fetchone()[0]
         except psycopg.Error as e:
             print('could not save:', type(e).__name__, file=sys.stderr, flush=True)
         self.send_json(200, {'id': saved, 'text': reply, 'expression': line['expression']})
@@ -127,4 +127,6 @@ if __name__ == '__main__':
         id bigint generated always as identity primary key, at timestamptz not null default now(),
         session text not null, language text not null, text text not null, intent text not null,
         score real, guess text, line_id text not null, reply text not null, good boolean)''')
+    # True only when the player agreed to have the message published.
+    database('alter table messages add column if not exists share boolean not null default false')
     ThreadingHTTPServer(('0.0.0.0', int(os.environ.get('PORT', 8000))), Handler).serve_forever()

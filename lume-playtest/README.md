@@ -1,5 +1,5 @@
 # Lume playtest
-A small web page where friends talk to Lume, the AI of the game. Every message is stored with the topic the model picked, the reply, and the player's rating.
+A small web page where friends talk to Lume, the AI of the game. Every message is stored with the topic the model picked, the reply, the player's rating, and whether they agreed to publication (`share`). Only publish messages with `share` true, after checking them for personal details.
 
 - `server.py`: page, chat API and storage. `lume_conversation.py`: Python port of the game's C# conversation code.
 - `model/`: trimmed 8-bit version of paraphrase-multilingual-MiniLM-L12-v2 (sentence-transformers, Apache 2.0) plus the layer trained for Lume.
