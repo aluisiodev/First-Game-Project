@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19401, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: Lume
+  m_EditorClassIdentifier: UnityEditor.LocalizationRuntimeModule.dll::Unity.Localization.Editor.ResourceTableCollection
+  m_SharedData: {fileID: 11400000, guid: 2df2610dbab7e174e95ee8ddd6a3d193, type: 2}
+  m_Tables:
+  - {fileID: 11400000, guid: b4f8f52a12e1f3f46a7bdfb9165c9ace, type: 2}
+  - {fileID: 11400000, guid: f3ea2066dac813748b4ca094a319cf5e, type: 2}
+  m_ProviderId: Unity.Localization.Providers.ReferencedAssetProvider
+  m_Extensions: []
+  references:
+    version: 2
+    RefIds: []
