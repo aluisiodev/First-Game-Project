@@ -19,7 +19,12 @@ It is 2031. You work from home, in an apartment on the 22nd floor, and in your b
 
 ## Languages
 
-The code is in English. The in-game texts are still in Portuguese: the English version, which will be the main language, is in progress, with Portuguese as an option.
+The code is in English. The main language of the game is English, with Portuguese as an option.
+
+- The game opens in Portuguese when Windows is in Portuguese, and in English otherwise. The language can be changed only on the start screen (**Settings > Language**), and the choice is kept.
+- Done so far: the start screen, the PC boot and the credits. The rest of the game still shows Portuguese texts in both languages.
+- The texts are in Unity's own localization tables, in `Assets/AIBox/Localization` (**Window > Localization > Resource Tables** in Unity). The code asks for a text by its key: `Loc.T("Menu/new_game")`.
+- **AI-Box > Localization > Check texts** finds missing translations and details that should exist only in the Portuguese version. **Forget the chosen language** makes the next Play open in the language of Windows again.
 
 ## Controls
 
@@ -31,6 +36,7 @@ The code is in English. The in-game texts are still in Portuguese: the English v
 | Use / interact | E |
 | Leave a screen, release the mouse | Esc |
 | Menu on the monitor | Arrows, Enter and Esc (or mouse) |
+| Change the language (Settings, on the start screen) | ← → arrows, A / D or Enter (or mouse) |
 | Notebook terminal | Enter runs, ↑ ↓ arrows go through the history, Tab completes |
 | Peep Studio (notebook IDE) | F5 runs (DEV mode only), Tab inserts 2 spaces |
 
@@ -54,8 +60,10 @@ Assets/AIBox/
     Game/        game state, day scripts, chat, AI, sites and interface
     Menu/        diegetic menu: camera, light, PC boot and menu on the monitor
     OS/          windows, icons, files and look of the notebook's system
+    Localization/ asks for the texts in the current language
     Work/        tickets and code puzzles of the notebook
     Test/        script that plays by itself for the automated tests
+  Localization/  text tables in English and Portuguese, and the localization settings
   Resources/     fonts and images loaded at runtime
   Materials/     room materials
   Textures/      room textures, posters, portraits and newspaper

@@ -84,52 +84,52 @@ namespace AIBox
             StartHum();
             yield return Wait(0.9f);
 
-            screen.WriteBoot("BOX/BIOS v2.07  ·  Caixa Sistemas Ltda.");
+            screen.WriteBoot(Loc.T("Menu/boot.bios"));
             screen.WriteBoot("");
             yield return Wait(0.45f);
-            screen.WriteBoot("Processador: K7  900 MHz");
+            screen.WriteBoot(Loc.T("Menu/boot.cpu"));
             Play(ProceduralSound.Beep(1000f, 0.12f), 0.5f);
             yield return Wait(0.35f);
 
             // Memory counting up, as in old PCs.
-            screen.WriteBoot("Memória: 0 KB");
+            screen.WriteBoot(Loc.T("Menu/boot.memory", 0));
             const int total = 262144;
             float start = Time.time, duration = 1.1f * rhythm;
             while (Time.time - start < duration)
             {
                 int kb = Mathf.RoundToInt(Mathf.Lerp(0, total, (Time.time - start) / duration) / 1024f) * 1024;
-                screen.ReplaceLastLine("Memória: " + kb + " KB");
+                screen.ReplaceLastLine(Loc.T("Menu/boot.memory", kb));
                 yield return null;
             }
-            screen.ReplaceLastLine("Memória: " + total + " KB  OK");
+            screen.ReplaceLastLine(Loc.T("Menu/boot.memory", total) + "  OK");
             Progress = 0.3f;
             yield return Wait(0.3f);
 
             Play(ProceduralSound.Disc(1.6f), 0.8f);
             screen.WriteBoot("");
-            screen.WriteBoot("Detectando unidades...");
+            screen.WriteBoot(Loc.T("Menu/boot.detecting"));
             yield return Wait(0.55f);
-            screen.WriteBoot("  Primário mestre ....... DISCO 40 GB");
+            screen.WriteBoot("  " + Loc.T("Menu/boot.master"));
             yield return Wait(0.35f);
-            screen.WriteBoot("  Primário escravo ...... CD-ROM");
+            screen.WriteBoot("  " + Loc.T("Menu/boot.slave"));
             yield return Wait(0.35f);
-            screen.WriteBoot("  Rede .................. nenhuma placa encontrada");
+            screen.WriteBoot("  " + Loc.T("Menu/boot.network"));
             Progress = 0.6f;
             yield return Wait(0.6f);
             screen.WriteBoot("");
-            screen.WriteBoot("Último desligamento: há 2 anos, 3 meses");
+            screen.WriteBoot(Loc.T("Menu/boot.last_shutdown"));
             yield return Wait(0.9f);
-            screen.WriteBoot("Iniciando a partir do disco");
+            screen.WriteBoot(Loc.T("Menu/boot.starting"));
             for (int i = 0; i < 3; i++)
             {
                 yield return Wait(0.3f);
-                screen.ReplaceLastLine("Iniciando a partir do disco" + new string('.', i + 1));
+                screen.ReplaceLastLine(Loc.T("Menu/boot.starting") + new string('.', i + 1));
             }
             yield return Wait(0.4f);
 
             screen.ShowLogo(
                 "<size=120>A.I. BOX</size>\n\n" +
-                "<color=#6b6a5e>sistema de inicialização</color>");
+                "<color=#6b6a5e>" + Loc.T("Menu/boot.system") + "</color>");
             Play(ProceduralSound.Beep(880f, 0.08f), 0.4f);
             Progress = 0.9f;
             yield return Wait(1.4f);

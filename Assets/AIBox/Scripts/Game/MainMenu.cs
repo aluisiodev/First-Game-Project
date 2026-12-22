@@ -69,7 +69,7 @@ namespace AIBox
             var title = UIKit.AddText(r, font, "A.I. BOX", 76, UIKit.Hex("dfe6ea"), TextAnchor.LowerCenter);
             title.fontStyle = FontStyle.Bold;
             UIKit.Anchor(title.rectTransform, new Vector2(0f, 0.66f), new Vector2(1f, 0.86f), Vector2.zero, Vector2.zero);
-            var sub = UIKit.AddText(r, font, "protótipo  ·  3 noites  ·  a caixa está no quarto ao lado", 17, UIKit.Hex("6b7d94"), TextAnchor.UpperCenter);
+            var sub = UIKit.AddText(r, font, Loc.T("Menu/window.subtitle"), 17, UIKit.Hex("6b7d94"), TextAnchor.UpperCenter);
             UIKit.Anchor(sub.rectTransform, new Vector2(0f, 0.6f), new Vector2(1f, 0.66f), Vector2.zero, Vector2.zero);
 
             var column = new GameObject("Buttons", typeof(RectTransform));
@@ -78,7 +78,7 @@ namespace AIBox
             UIKit.PlaceCenter(c, 360f, 260f);
             c.anchoredPosition = new Vector2(0f, -70f);
 
-            var begin = UIKit.AddButton(c, font, "Começar", Begin, UIKit.Hex("2f4a32"), UIKit.Hex("dfe6ea"), 22);
+            var begin = UIKit.AddButton(c, font, Loc.T("Menu/window.start"), Begin, UIKit.Hex("2f4a32"), UIKit.Hex("dfe6ea"), 22);
             UIKit.PlaceAt((RectTransform)begin.transform, 0f, 0f, 360f, 56f);
 
             var dev = UIKit.AddButton(c, font, "", ToggleDev, UIKit.Hex("1b2433"), UIKit.Hex("dfe6ea"), 18);
@@ -88,10 +88,10 @@ namespace AIBox
             devDescription = UIKit.AddText(c, font, "", 14, UIKit.Hex("8a96a8"), TextAnchor.UpperCenter);
             UIKit.PlaceAt(devDescription.rectTransform, -60f, 122f, 480f, 40f);
 
-            var exit = UIKit.AddButton(c, font, "Sair", Exit, UIKit.Hex("2a1d1d"), UIKit.Hex("b9ad9b"), 17);
+            var exit = UIKit.AddButton(c, font, Loc.T("Menu/window.quit"), Exit, UIKit.Hex("2a1d1d"), UIKit.Hex("b9ad9b"), 17);
             UIKit.PlaceAt((RectTransform)exit.transform, 80f, 176f, 200f, 42f);
 
-            var hint = UIKit.AddText(r, font, "WASD andar  ·  mouse olhar  ·  E usar  ·  Shift correr  ·  Esc sair de uma tela", 14, UIKit.Hex("4a5466"), TextAnchor.MiddleCenter);
+            var hint = UIKit.AddText(r, font, Loc.T("Menu/window.hint"), 14, UIKit.Hex("4a5466"), TextAnchor.MiddleCenter);
             UIKit.Anchor(hint.rectTransform, new Vector2(0f, 0.03f), new Vector2(1f, 0.08f), Vector2.zero, Vector2.zero);
         }
 
@@ -101,9 +101,7 @@ namespace AIBox
             devLabel.text = devMode ? "DEV mode: <b>on</b>" : "DEV mode: <b>off</b>";
             devLabel.color = devMode ? UIKit.Hex("e8b04a") : UIKit.Hex("dfe6ea");
             devBackground.color = devMode ? UIKit.Hex("3a2f1b") : UIKit.Hex("1b2433");
-            devDescription.text = devMode
-                ? "Chamados são tarefas de programação (JavaScript que compila de verdade)."
-                : "Chamados são puzzles do dia a dia de quem trabalha de casa.";
+            devDescription.text = Loc.T(devMode ? "Menu/window.dev_on" : "Menu/window.dev_off");
         }
 
         void ToggleDev()

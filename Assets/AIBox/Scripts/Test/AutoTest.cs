@@ -12,11 +12,15 @@ namespace AIBox
     /// Automated test: plays the prototype by itself (no keyboard or mouse), clicking the same buttons as the player,
     /// and saves screenshots + a log to Captures/test/. Only created by the editor menu "AI-Box > Automated test".
     /// Scenarios: A (normal mode, contained ending), B (DEV mode, connected ending), C (pro player), D (reported), E (breakdown),
-    /// M (menu photos), N (notebook photos), P (Peep Studio and pileunderflow).
+    /// M (menu photos), N (notebook photos), P (Peep Studio and pileunderflow),
+    /// L (the chosen language is still there in the next Play: always run it twice, "L,L").
     /// </summary>
     public class AutoTest : MonoBehaviour
     {
         public string scenario = "A";
+        /// <summary>Language of the run ("en", "pt"). Empty: the one the game would open in.</summary>
+        public string language = "";
+        string Tag => string.IsNullOrEmpty(language) ? scenario : scenario + "-" + language;
 
         GameState e;
         string folder, logFile;
@@ -26,6 +30,16 @@ namespace AIBox
         void Awake() => Application.runInBackground = true;
         void OnEnable() => Application.logMessageReceived += OnLog;
         void OnDisable() => Application.logMessageReceived -= OnLog;
+
+        // Changing the language saves it as the player's choice: the test gives back the one that was there.
+        string savedLanguage, startupLanguage;
+
+        void OnDestroy()
+        {
+            if (savedLanguage == null) return;
+            if (savedLanguage == "") PlayerPrefs.DeleteKey(Loc.ChoiceKey); else PlayerPrefs.SetString(Loc.ChoiceKey, savedLanguage);
+            PlayerPrefs.Save();
+        }
 
         void OnLog(string msg, string pile, LogType type)
         {
@@ -44,9 +58,14 @@ namespace AIBox
         {
             folder = Path.GetFullPath(Path.Combine(Application.dataPath, "../Captures/test"));
             Directory.CreateDirectory(folder);
-            foreach (var f in Directory.GetFiles(folder, scenario + "_*")) File.Delete(f);
-            logFile = Path.Combine(folder, scenario + "_log.txt");
+            foreach (var f in Directory.GetFiles(folder, Tag + "_*")) File.Delete(f);
+            logFile = Path.Combine(folder, Tag + "_log.txt");
             Write("=== Automated test · scenario " + scenario + " · " + DateTime.Now);
+
+            savedLanguage = PlayerPrefs.GetString(Loc.ChoiceKey, "");
+            startupLanguage = Loc.Language;
+            Write("language at startup: " + startupLanguage + " · saved choice: " + (savedLanguage == "" ? "(none)" : savedLanguage));
+            if (!string.IsNullOrEmpty(language)) Loc.SetLanguage(language);
 
             yield return null;
             e = FindAnyObjectByType<GameState>();
@@ -60,6 +79,7 @@ namespace AIBox
                 "D" => ScenarioD(),
                 "E" => ScenarioE(),
                 "M" => MenuScenario(),
+                "L" => LanguageScenario(),
                 "N" => NotebookScenario(),
                 "P" => PeepScenario(),
                 _ => ScenarioA(),
@@ -76,7 +96,7 @@ namespace AIBox
             if (Time.realtimeSinceStartup >= limit) Write("!! time is up");
             yield return Photo("zz_last_screen");
             Write("=== END · screen: \"" + (e.textScreen != null ? e.textScreen.CurrentTitle : "") + "\" · gameOver=" + e.gameOver + " · errors=" + errors);
-            File.WriteAllText(Path.Combine(folder, scenario + "_result.txt"),
+            File.WriteAllText(Path.Combine(folder, Tag + "_result.txt"),
                 "scenario=" + scenario + "\nending=" + (e.textScreen != null ? e.textScreen.CurrentTitle : "") + "\ngameOver=" + e.gameOver + "\nerrors=" + errors + "\n");
             yield return new WaitForSeconds(1f);
 #if UNITY_EDITOR
@@ -98,17 +118,17 @@ namespace AIBox
             yield return Photo("00b_menu_crt");
             var md = FindAnyObjectByType<DiegeticMenu>();
             var browser = md.screen.Navigation;
-            Verify(browser.Items[browser.Selected].label == "NOVO JOGO", "the menu starts on NEW GAME");
+            Verify(browser.Items[browser.Selected].label == Loc.T("Menu/new_game"), "the menu starts on NEW GAME");
             browser.Move(+1);
-            Verify(browser.Items[browser.Selected].label == "CONFIGURAÇÕES", "down arrow skips CONTINUE (no save)");
+            Verify(browser.Items[browser.Selected].label == Loc.T("Menu/settings"), "down arrow skips CONTINUE (no save)");
             browser.Move(-1);
-            Verify(browser.Items[browser.Selected].label == "NOVO JOGO", "up arrow goes back");
+            Verify(browser.Items[browser.Selected].label == Loc.T("Menu/new_game"), "up arrow goes back");
             browser.Move(-1);
-            Verify(browser.Items[browser.Selected].label == "DESLIGAR", "the list wraps around");
-            yield return Click("CRÉDITOS");
+            Verify(browser.Items[browser.Selected].label == Loc.T("Menu/turn_off"), "the list wraps around");
+            yield return Click(Loc.T("Menu/credits"));
             yield return Wait(0.3f);
             yield return Photo("00c_credits");
-            yield return Click("VOLTAR");
+            yield return Click(Loc.T("Menu/back"));
             yield return Wait(0.3f);
             Verify(md.screen.ShowingMenu, "BACK returns to the menu");
             yield return Click("DEV mode");
@@ -215,14 +235,34 @@ namespace AIBox
             md.screen.Navigation.Move(+1);
             yield return Wait(0.3f);
             yield return Photo("00b_menu_selection");
-            yield return Click("CRÉDITOS");
+            yield return Click(Loc.T("Menu/credits"));
             yield return Wait(0.3f);
             yield return Photo("00c_credits");
-            yield return Click("VOLTAR");
+            yield return Click(Loc.T("Menu/back"));
             yield return Click("DEV mode");
             yield return Wait(0.3f);
             yield return Photo("01_menu_dev_on");
-            yield return Click("NOVO JOGO");
+
+            // the language changes on the Settings page and the whole CRT follows it
+            string first = Loc.Language;
+            yield return Click(Loc.T("Menu/settings"));
+            yield return Wait(0.3f);
+            yield return Photo("01a_settings");
+            string before = Loc.T("Menu/back");
+            yield return Click(Loc.T("Menu/settings.language", Loc.LanguageName));
+            yield return Wait(0.3f);
+            Verify(Loc.Language != first && Loc.T("Menu/back") != before, "the language changed to " + Loc.LanguageName);
+            yield return Photo("01b_settings_other_language");
+            yield return Click(Loc.T("Menu/back"));
+            yield return Wait(0.3f);
+            Verify(md.screen.ShowingMenu && md.screen.Navigation.Items[0].label == Loc.T("Menu/new_game"), "the menu is in " + Loc.LanguageName);
+            yield return Photo("01c_menu_other_language");
+            yield return Click(Loc.T("Menu/settings"));
+            yield return Click(Loc.T("Menu/settings.language", Loc.LanguageName));
+            Verify(Loc.Language == first, "back to " + Loc.LanguageName);
+            yield return Click(Loc.T("Menu/back"));
+
+            yield return Click(Loc.T("Menu/new_game"));
             yield return Wait(1.2f);
             yield return Photo("02_travel");
             float limit = Time.realtimeSinceStartup + 8f;
@@ -633,7 +673,7 @@ namespace AIBox
         {
             if (name == null) yield break;
             yield return new WaitForEndOfFrame();
-            string path = Path.Combine(folder, scenario + "_" + name + ".png");
+            string path = Path.Combine(folder, Tag + "_" + name + ".png");
             ScreenCapture.CaptureScreenshot(path);
             Write("photo " + name + "  ·  " + e.Clock + "  ·  thinking: " + (e.CurrentThought ?? "-"));
             yield return null;
@@ -681,11 +721,36 @@ namespace AIBox
         }
 
         /// <summary>Picks NEW GAME on the CRT and waits for the menu camera to reach the player (the opening only starts after the travel).</summary>
+        /// <summary>First run: chooses the other language and leaves it saved. Second run: the game has to open in it.</summary>
+        IEnumerator LanguageScenario()
+        {
+            const string before = "AIBox.Test.LanguageBefore";
+            if (!PlayerPrefs.HasKey(before))
+            {
+                PlayerPrefs.SetString(before, savedLanguage);
+                Loc.SetLanguage(Loc.Language == "pt" ? "en" : "pt");
+                Write("OK    chose " + Loc.LanguageName + "; the next run has to open in it");
+                savedLanguage = null; // OnDestroy leaves the choice saved
+            }
+            else
+            {
+                string chosen = savedLanguage;
+                savedLanguage = PlayerPrefs.GetString(before); // OnDestroy gives back the player's choice, even if the test fails
+                PlayerPrefs.DeleteKey(before);
+                Verify(chosen != "" && startupLanguage == chosen, "opened in the language chosen in the last run (" + startupLanguage + ")");
+                yield return WaitForCRTMenu(true);
+                var md = FindAnyObjectByType<DiegeticMenu>();
+                string first = md.screen.Navigation.Items[0].label;
+                Verify(first == (chosen == "pt" ? "NOVO JOGO" : "NEW GAME"), "the menu is in it (" + first + ")");
+            }
+            yield return null;
+        }
+
         IEnumerator BeginFromMenu()
         {
             var md = FindAnyObjectByType<DiegeticMenu>();
             if (md != null && md.screen != null && !md.screen.ShowingMenu) yield return WaitForCRTMenu(true);
-            yield return Click("NOVO JOGO");
+            yield return Click(Loc.T("Menu/new_game"));
             float limit = Time.realtimeSinceStartup + 8f;
             while (e.textScreen != null && !e.textScreen.IsOpen && !e.started && Time.realtimeSinceStartup < limit)
                 yield return null;

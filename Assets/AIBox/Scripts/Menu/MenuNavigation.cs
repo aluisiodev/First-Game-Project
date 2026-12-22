@@ -8,7 +8,8 @@ using UnityEngine.UI;
 namespace AIBox
 {
     /// <summary>
-    /// Selection in a list of items on the CRT: arrows (or W/S) move, Enter/Space confirm, Esc goes back.
+    /// Selection in a list of items on the CRT: arrows (or W/S) move, left/right (or A/D) change a value,
+    /// Enter/Space confirm, Esc goes back.
     /// Mouse over selects and a click confirms. Disabled items are skipped.
     /// Plain class (not a component): its user is ComputerScreen, which calls ReadKeyboard() in its Update.
     /// </summary>
@@ -30,6 +31,8 @@ namespace AIBox
         public event Action<int> OnSelect;
         /// <summary>Esc pressed.</summary>
         public event Action OnReturn;
+        /// <summary>Left (-1) or right (+1) on the selected item: changes its value (the language).</summary>
+        public event Action<int> OnAdjust;
 
         public Color textColor = new Color(0.79f, 0.76f, 0.69f);
         public Color fadedColor = new Color(0.36f, 0.35f, 0.32f);
@@ -126,6 +129,8 @@ namespace AIBox
             if (t.downArrowKey.wasPressedThisFrame || t.sKey.wasPressedThisFrame) Move(+1);
             else if (t.upArrowKey.wasPressedThisFrame || t.wKey.wasPressedThisFrame) Move(-1);
             else if (t.enterKey.wasPressedThisFrame || t.numpadEnterKey.wasPressedThisFrame || t.spaceKey.wasPressedThisFrame) Confirm();
+            else if (t.leftArrowKey.wasPressedThisFrame || t.aKey.wasPressedThisFrame) OnAdjust?.Invoke(-1);
+            else if (t.rightArrowKey.wasPressedThisFrame || t.dKey.wasPressedThisFrame) OnAdjust?.Invoke(+1);
             else if (t.escapeKey.wasPressedThisFrame) OnReturn?.Invoke();
         }
     }

@@ -1,0 +1,334 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19402, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: Menu_pt
+  m_EditorClassIdentifier: UnityEngine.dll::Unity.Localization.ResourceTable
+  m_LocaleCode: pt
+  m_SharedData: {fileID: 11400000, guid: 97c7fac000a45b14abe01d57b644456b, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_Entries:
+  - rid: 7709254864862969978
+  - rid: 7709254864862969979
+  - rid: 7709254864862969980
+  - rid: 7709254864862969981
+  - rid: 7709254864862969982
+  - rid: 7709254864862969983
+  - rid: 7709254864862969984
+  - rid: 7709254864862969985
+  - rid: 7709254864862969986
+  - rid: 7709254864862969987
+  - rid: 7709254864862969988
+  - rid: 7709254864862969989
+  - rid: 7709254864862969990
+  - rid: 7709254864862969991
+  - rid: 7709254864862969992
+  - rid: 7709254864862969993
+  - rid: 7709254864862969994
+  - rid: 7709254864862969995
+  - rid: 7709254864862969996
+  - rid: 7709254864862969997
+  - rid: 7709254864862969998
+  - rid: 7709254864862969999
+  - rid: 7709254864862970000
+  - rid: 7709254864862970001
+  - rid: 7709254864862970002
+  - rid: 7709254864862970003
+  - rid: 7709254864862970004
+  - rid: 7709254864862970005
+  - rid: 7709254864862970006
+  - rid: 7709254864862970007
+  - rid: 7709254864862970008
+  - rid: 7709254864862970009
+  - rid: 7709254864862970010
+  - rid: 7709254864862970011
+  - rid: 7709254864862970012
+  - rid: 7709254864862970013
+  - rid: 7709254864862970014
+  - rid: 7709254864862970015
+  - rid: 7709254864862970016
+  references:
+    version: 2
+    RefIds:
+    - rid: 7709254864862969978
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19053748224
+        m_Metadata:
+          m_Items: []
+        m_Value: NOVO JOGO
+    - rid: 7709254864862969979
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19066331136
+        m_Metadata:
+          m_Items: []
+        m_Value: "Come\xE7a a primeira noite."
+    - rid: 7709254864862969980
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19066331137
+        m_Metadata:
+          m_Items: []
+        m_Value: CONTINUAR
+    - rid: 7709254864862969981
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19066331138
+        m_Metadata:
+          m_Items: []
+        m_Value: Nenhum progresso salvo neste computador.
+    - rid: 7709254864862969982
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525440
+        m_Metadata:
+          m_Items: []
+        m_Value: "CONFIGURA\xC7\xD5ES"
+    - rid: 7709254864862969983
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525441
+        m_Metadata:
+          m_Items: []
+        m_Value: "Idioma, \xE1udio, v\xEDdeo e controles."
+    - rid: 7709254864862969984
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525442
+        m_Metadata:
+          m_Items: []
+        m_Value: "CR\xC9DITOS"
+    - rid: 7709254864862969985
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525443
+        m_Metadata:
+          m_Items: []
+        m_Value: "Quem fez e com o qu\xEA."
+    - rid: 7709254864862969986
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525444
+        m_Metadata:
+          m_Items: []
+        m_Value: 'DEV MODE: OFF'
+    - rid: 7709254864862969987
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525445
+        m_Metadata:
+          m_Items: []
+        m_Value: "Chamados s\xE3o puzzles do dia a dia de quem trabalha de casa. ENTER liga o modo dev."
+    - rid: 7709254864862969988
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525446
+        m_Metadata:
+          m_Items: []
+        m_Value: 'DEV MODE: ON'
+    - rid: 7709254864862969989
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525447
+        m_Metadata:
+          m_Items: []
+        m_Value: "Chamados viram tarefas de programa\xE7\xE3o em JavaScript (compila de verdade)."
+    - rid: 7709254864862969990
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525448
+        m_Metadata:
+          m_Items: []
+        m_Value: DESLIGAR
+    - rid: 7709254864862969991
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525449
+        m_Metadata:
+          m_Items: []
+        m_Value: Desliga o computador e fecha o jogo.
+    - rid: 7709254864862969992
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525450
+        m_Metadata:
+          m_Items: []
+        m_Value: VOLTAR
+    - rid: 7709254864862969993
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525451
+        m_Metadata:
+          m_Items: []
+        m_Value: "BOX/BIOS 2.07  \xB7  inicializa\xE7\xE3o"
+    - rid: 7709254864862969994
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525452
+        m_Metadata:
+          m_Items: []
+        m_Value: SETAS escolhem   ENTER confirma   ESC volta
+    - rid: 7709254864862969995
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525453
+        m_Metadata:
+          m_Items: []
+        m_Value: IDIOMA  < {0} >
+    - rid: 7709254864862969996
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525454
+        m_Metadata:
+          m_Items: []
+        m_Value: "\xC1UDIO ........ volume por grupo\nV\xCDDEO ........ resolu\xE7\xE3o, tela cheia, pixeliza\xE7\xE3o\nCONTROLES .... sensibilidade do mouse"
+    - rid: 7709254864862969997
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525455
+        m_Metadata:
+          m_Items: []
+        m_Value: "Em constru\xE7\xE3o: chegam com o salvamento."
+    - rid: 7709254864862969998
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525456
+        m_Metadata:
+          m_Items: []
+        m_Value: ESQUERDA e DIREITA trocam o idioma   ESC volta
+    - rid: 7709254864862969999
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525457
+        m_Metadata:
+          m_Items: []
+        m_Value: "A.I. BOX  \xB7  prot\xF3tipo\n\nIdeia e dire\xE7\xE3o ......... Alu\xEDsio\nMotor ................... Unity 6 (URP)\nFontes .................. Workbench, DotGothic16,\n                          Pixelify Sans e VT323\n                          (SIL OFL)\nSons .................... gerados em c\xF3digo"
+    - rid: 7709254864862970000
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525458
+        m_Metadata:
+          m_Items: []
+        m_Value: "Feito s\xF3 com ferramentas gratuitas."
+    - rid: 7709254864862970001
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525459
+        m_Metadata:
+          m_Items: []
+        m_Value: "BOX/BIOS v2.07  \xB7  Caixa Sistemas Ltda."
+    - rid: 7709254864862970002
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525460
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Processador: K7  900 MHz'
+    - rid: 7709254864862970003
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525461
+        m_Metadata:
+          m_Items: []
+        m_Value: "Mem\xF3ria: {0} KB"
+    - rid: 7709254864862970004
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525462
+        m_Metadata:
+          m_Items: []
+        m_Value: Detectando unidades...
+    - rid: 7709254864862970005
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525463
+        m_Metadata:
+          m_Items: []
+        m_Value: "Prim\xE1rio mestre ....... DISCO 40 GB"
+    - rid: 7709254864862970006
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525464
+        m_Metadata:
+          m_Items: []
+        m_Value: "Prim\xE1rio escravo ...... CD-ROM"
+    - rid: 7709254864862970007
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525465
+        m_Metadata:
+          m_Items: []
+        m_Value: Rede .................. nenhuma placa encontrada
+    - rid: 7709254864862970008
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525466
+        m_Metadata:
+          m_Items: []
+        m_Value: "\xDAltimo desligamento: h\xE1 2 anos, 3 meses"
+    - rid: 7709254864862970009
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525467
+        m_Metadata:
+          m_Items: []
+        m_Value: Iniciando a partir do disco
+    - rid: 7709254864862970010
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525468
+        m_Metadata:
+          m_Items: []
+        m_Value: "sistema de inicializa\xE7\xE3o"
+    - rid: 7709254864862970011
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525469
+        m_Metadata:
+          m_Items: []
+        m_Value: "prot\xF3tipo  \xB7  3 noites  \xB7  a caixa est\xE1 no quarto ao lado"
+    - rid: 7709254864862970012
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525470
+        m_Metadata:
+          m_Items: []
+        m_Value: "Come\xE7ar"
+    - rid: 7709254864862970013
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525471
+        m_Metadata:
+          m_Items: []
+        m_Value: Sair
+    - rid: 7709254864862970014
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525472
+        m_Metadata:
+          m_Items: []
+        m_Value: "WASD andar  \xB7  mouse olhar  \xB7  E usar  \xB7  Shift correr  \xB7  Esc sair de uma tela"
+    - rid: 7709254864862970015
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525473
+        m_Metadata:
+          m_Items: []
+        m_Value: "Chamados s\xE3o tarefas de programa\xE7\xE3o (JavaScript que compila de verdade)."
+    - rid: 7709254864862970016
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19070525474
+        m_Metadata:
+          m_Items: []
+        m_Value: "Chamados s\xE3o puzzles do dia a dia de quem trabalha de casa."

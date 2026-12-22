@@ -27,7 +27,11 @@ namespace AIBox.EditorTools
         // Commands by file (to run without clicking the menus): write one line to <project>/Temp/aibox_command.txt.
         //   stop            -> leaves Play mode and clears the test queue
         //   build           -> AI-Box > Build room prototype
-        //   test A,B,C,D,E  -> runs those scenarios in sequence
+        //   test A,B,C,D,E  -> runs those scenarios in sequence (M:pt runs scenario M in Portuguese)
+        //   localization create        -> AI-Box > Localization > Create settings and tables
+        //   localization check         -> AI-Box > Localization > Check texts
+        //   localization forget        -> AI-Box > Localization > Forget the chosen language
+        //   localization import <file> -> brings the texts of a JSON file into the tables
         const string CommandFile = "Temp/aibox_command.txt";
         static double nextRead;
 
@@ -53,6 +57,10 @@ namespace AIBox.EditorTools
             {
                 RunCode(cmd.Substring(5).Trim());
             }
+            else if (cmd == "localization create") LocalizationSetup.Create();
+            else if (cmd == "localization check") LocalizationCheck.Run();
+            else if (cmd == "localization forget") LocalizationSetup.ForgetChoice();
+            else if (cmd.StartsWith("localization import ")) LocalizationSetup.Import(cmd.Substring(20).Trim());
         }
 
         [MenuItem("AI-Box/Automated test/A · normal mode, contained")] static void A() => RunCode("A");
@@ -65,7 +73,11 @@ namespace AIBox.EditorTools
 
         static void RunCode(string queue)
         {
-            if (EditorApplication.isPlaying) return;
+            if (EditorApplication.isPlaying)
+            {
+                Debug.LogWarning("[AI-Box] test ignored: Unity is already in Play mode. Send \"stop\" first.");
+                return;
+            }
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
             EditorSceneManager.OpenScene(ScenePart);
             SessionState.SetString(QueueKey, queue);
@@ -102,7 +114,10 @@ namespace AIBox.EditorTools
                 string current = SessionState.GetString(CurrentKey, "");
                 if (string.IsNullOrEmpty(current)) return;
                 var go = new GameObject("AutoTest");
-                go.AddComponent<AutoTest>().scenario = current;
+                var test = go.AddComponent<AutoTest>();
+                var parts = current.Split(':'); // scenario:language
+                test.scenario = parts[0];
+                if (parts.Length > 1) test.language = parts[1];
             }
             else if (m == PlayModeStateChange.EnteredEditMode)
             {

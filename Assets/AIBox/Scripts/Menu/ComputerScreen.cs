@@ -10,11 +10,12 @@ namespace AIBox
     /// What shows up inside the CRT in the menu: the boot text, the menu with its options, and the Settings
     /// and Credits pages. It is a world-space canvas stuck to the monitor glass (like the AI terminal),
     /// drawn by the sharp camera. Decides nothing about the game: it reports the choice through OnChoose.
+    /// The Settings page is the only place where the player changes the language.
     /// </summary>
     public class ComputerScreen : MonoBehaviour
     {
         public enum Option { NewGame, Continue, Settings, Credits, DevMode, TurnOff }
-        enum Page { Dark, Boot, Menu, Info }
+        enum Page { Dark, Boot, Menu, Settings, Credits }
 
         [Tooltip("CRT glass (the screen quad). The canvas sits right in front of it.")]
         public Renderer glass;
@@ -34,17 +35,22 @@ namespace AIBox
         static readonly Color Phosphor = new Color(0.79f, 0.76f, 0.69f);
         static readonly Color Faded = new Color(0.42f, 0.41f, 0.37f);
         static readonly Color Background = new Color(0.027f, 0.035f, 0.04f);
+        const string FadedTag = "#6b6a5e";
+        // Entry of each option in the Menu table, in the order of the enum Option. The DEV MODE one depends on being on or off.
+        static readonly string[] OptionKeys = { "new_game", "continue", "settings", "credits", "dev_off", "turn_off" };
 
         GameObject root;
         GraphicRaycaster raycaster;
         Font font;
         RectTransform bootPage, menuPage, infoPage;
-        Text bootText, logo, description, infoTitle, infoBody;
+        Text bootText, logo, subtitle, description, menuHint, infoTitle, infoBody, infoHint;
         Image curtain;
         readonly List<string> boot = new List<string>();
         readonly List<MenuNavigation.Item> menuItems = new List<MenuNavigation.Item>();
-        readonly List<MenuNavigation.Item> infoItems = new List<MenuNavigation.Item>();
-        MenuNavigation.Item devItem, continueItem;
+        readonly List<MenuNavigation.Item> settingsItems = new List<MenuNavigation.Item>();
+        readonly List<MenuNavigation.Item> creditsItems = new List<MenuNavigation.Item>();
+        MenuNavigation.Item devItem, continueItem, languageItem, backItem;
+        bool devMode;
         Page page = Page.Dark;
         float lockedUntil;
         AudioClip keyClip, confirmClip;
@@ -103,10 +109,9 @@ namespace AIBox
 
         public void RefreshDev(bool dev)
         {
-            devItem.label = dev ? "DEV MODE: ON" : "DEV MODE: OFF";
-            devItem.description = dev
-                ? "Chamados viram tarefas de programação em JavaScript (compila de verdade)."
-                : "Chamados são puzzles do dia a dia de quem trabalha de casa. ENTER liga o modo dev.";
+            devMode = dev;
+            devItem.label = Loc.T(dev ? "Menu/dev_on" : "Menu/dev_off");
+            devItem.description = Loc.T(dev ? "Menu/dev_on.help" : "Menu/dev_off.help");
             Navigation.Redraw();
             RefreshDescription(Navigation.Selected);
         }
@@ -133,8 +138,11 @@ namespace AIBox
         // =====================================================================
         void Update()
         {
-            if (page == Page.Menu || page == Page.Info) Navigation.ReadKeyboard();
+            if (page == Page.Menu || InfoOpen) Navigation.ReadKeyboard();
         }
+
+        void OnEnable() => Loc.LanguageChanged += LanguageChanged;
+        void OnDisable() => Loc.LanguageChanged -= LanguageChanged;
 
         void OnDestroy()
         {
@@ -149,26 +157,18 @@ namespace AIBox
             // The click that skipped the boot must not land on a menu item that has just shown up.
             if (Time.unscaledTime < lockedUntil) return;
             Play(confirmClip);
-            if (page == Page.Info) { BackToMenu(); return; }
+            if (page == Page.Settings && settingsItems[index] == languageItem) { ChangeLanguage(+1); return; }
+            if (InfoOpen) { BackToMenu(); return; }
             var op = (Option)index;
             switch (op)
             {
                 case Option.Settings:
-                    ShowInfo("CONFIGURAÇÕES",
-                        "ÁUDIO ........ volume por grupo\n" +
-                        "VÍDEO ........ resolução, tela cheia, pixelização\n" +
-                        "CONTROLES .... sensibilidade do mouse\n\n" +
-                        "<color=#6b6a5e>Em construção: chega com o salvamento.</color>");
+                    DrawSettings();
+                    OpenInfo(Page.Settings, settingsItems);
                     break;
                 case Option.Credits:
-                    ShowInfo("CRÉDITOS",
-                        "A.I. BOX  ·  protótipo\n\n" +
-                        "Ideia e direção ......... Aluísio\n" +
-                        "Motor ................... Unity 6 (URP)\n" +
-                        "Fontes .................. Workbench, DotGothic16,\n" +
-                        "                          Pixelify Sans e VT323 (SIL OFL)\n" +
-                        "Sons .................... gerados em código\n\n" +
-                        "<color=#6b6a5e>Feito só com ferramentas gratuitas.</color>");
+                    DrawCredits();
+                    OpenInfo(Page.Credits, creditsItems);
                     break;
                 default:
                     OnChoose?.Invoke(op);
@@ -178,7 +178,26 @@ namespace AIBox
 
         void Returned()
         {
-            if (page == Page.Info) { Play(keyClip); BackToMenu(); }
+            if (InfoOpen) { Play(keyClip); BackToMenu(); }
+        }
+
+        /// <summary>Left or right on the language line.</summary>
+        void Adjusted(int step)
+        {
+            if (page != Page.Settings || settingsItems[Navigation.Selected] != languageItem) return;
+            Play(keyClip);
+            ChangeLanguage(step);
+        }
+
+        void ChangeLanguage(int step) => Loc.StepLanguage(step);
+
+        /// <summary>Unity swapped the language: every text of the CRT is written again.</summary>
+        void LanguageChanged(Unity.Localization.Locale locale)
+        {
+            if (root == null) return;
+            WriteTexts();
+            if (page == Page.Settings) DrawSettings();
+            if (page == Page.Credits) DrawCredits();
         }
 
         void BackToMenu()
@@ -191,13 +210,48 @@ namespace AIBox
 
         MenuNavigation.Item lastInfo;
 
-        void ShowInfo(string title, string body)
+        bool InfoOpen => page == Page.Settings || page == Page.Credits;
+
+        void OpenInfo(Page p, List<MenuNavigation.Item> items)
         {
             lastInfo = Navigation.Selected >= 0 && Navigation.Selected < menuItems.Count ? menuItems[Navigation.Selected] : null;
-            infoTitle.text = title;
-            infoBody.text = body;
-            Navigation.Set(infoItems);
-            Switch(Page.Info);
+            languageItem.button.gameObject.SetActive(p == Page.Settings);
+            Navigation.Set(items);
+            Switch(p);
+        }
+
+        /// <summary>Settings page: the language line (changes with left and right) and what is still to come.</summary>
+        void DrawSettings()
+        {
+            languageItem.label = Loc.T("Menu/settings.language", Loc.LanguageName);
+            infoTitle.text = Loc.T("Menu/settings");
+            infoBody.text = Loc.T("Menu/settings.body") + "\n\n<color=" + FadedTag + ">" + Loc.T("Menu/settings.soon") + "</color>";
+            UIKit.PlaceAt(infoBody.rectTransform, 74f, 200f, 660f, 274f); // below the language line
+            infoHint.text = Loc.T("Menu/settings.hint");
+            Navigation.Redraw();
+        }
+
+        void DrawCredits()
+        {
+            infoTitle.text = Loc.T("Menu/credits");
+            infoBody.text = Loc.T("Menu/credits.body") + "\n\n<color=" + FadedTag + ">" + Loc.T("Menu/credits.footer") + "</color>";
+            UIKit.PlaceAt(infoBody.rectTransform, 74f, 134f, 660f, 340f);
+            infoHint.text = "";
+        }
+
+        /// <summary>Fixed texts of the CRT, in the current language.</summary>
+        void WriteTexts()
+        {
+            subtitle.text = Loc.T("Menu/subtitle");
+            menuHint.text = Loc.T("Menu/hint");
+            for (int i = 0; i < menuItems.Count; i++)
+            {
+                if (menuItems[i] == devItem) continue;
+                menuItems[i].label = Loc.T("Menu/" + OptionKeys[i]);
+                menuItems[i].description = Loc.T("Menu/" + OptionKeys[i] + ".help");
+            }
+            backItem.label = Loc.T("Menu/back");
+            RefreshDev(devMode);
         }
 
         void SelectionChanged(int index)
@@ -219,8 +273,8 @@ namespace AIBox
             page = p;
             bootPage.gameObject.SetActive(p == Page.Boot);
             menuPage.gameObject.SetActive(p == Page.Menu);
-            infoPage.gameObject.SetActive(p == Page.Info);
-            bool interactive = p == Page.Menu || p == Page.Info;
+            infoPage.gameObject.SetActive(InfoOpen);
+            bool interactive = p == Page.Menu || InfoOpen;
             Navigation.Active = interactive;
             if (raycaster != null)
             {
@@ -261,6 +315,7 @@ namespace AIBox
             Navigation.OnConfirm += Confirmed;
             Navigation.OnSelect += SelectionChanged;
             Navigation.OnReturn += Returned;
+            Navigation.OnAdjust += Adjusted;
 
             var r = UIKit.CreateCanvas("UI_CRT_Menu", 70, out root);
             raycaster = root.GetComponent<GraphicRaycaster>();
@@ -278,36 +333,21 @@ namespace AIBox
             menuPage = Group(r, "Page_Menu");
             var title = UIKit.AddText(menuPage, font, "A.I. BOX", 92, Phosphor, TextAnchor.UpperLeft);
             UIKit.PlaceAt(title.rectTransform, 70f, 30f, 660f, 96f);
-            var sub = UIKit.AddText(menuPage, font, "BOX/BIOS 2.07  ·  inicialização", 24, Faded, TextAnchor.UpperLeft);
-            UIKit.PlaceAt(sub.rectTransform, 74f, 118f, 660f, 30f);
+            subtitle = UIKit.AddText(menuPage, font, "", 24, Faded, TextAnchor.UpperLeft);
+            UIKit.PlaceAt(subtitle.rectTransform, 74f, 118f, 660f, 30f);
             var line = UIKit.AddPanel(menuPage, "Row", Faded);
             UIKit.PlaceAt(line, 72f, 156f, 656f, 2f);
 
-            string[] labels = { "NOVO JOGO", "CONTINUAR", "CONFIGURAÇÕES", "CRÉDITOS", "DEV MODE: OFF", "DESLIGAR" };
-            string[] descriptions =
-            {
-                "Começa a primeira noite.",
-                "Nenhum progresso salvo neste computador.",
-                "Áudio, vídeo e controles.",
-                "Quem fez e com o quê.",
-                "",
-                "Desliga o computador e fecha o jogo.",
-            };
-            for (int i = 0; i < labels.Length; i++)
-            {
-                var it = CreateItem(menuPage, labels[i], 72f, 178f + i * 46f, 440f);
-                it.description = descriptions[i];
-                menuItems.Add(it);
-            }
+            for (int i = 0; i < OptionKeys.Length; i++) menuItems.Add(CreateItem(menuPage, 72f, 178f + i * 46f, 440f));
             continueItem = menuItems[(int)Option.Continue];
             devItem = menuItems[(int)Option.DevMode];
 
             description = UIKit.AddText(menuPage, font, "", 24, Faded, TextAnchor.UpperLeft);
             UIKit.PlaceAt(description.rectTransform, 74f, 466f, 650f, 60f);
-            var hint = UIKit.AddText(menuPage, font, "SETAS escolhem   ENTER confirma   ESC volta", 22, Faded, TextAnchor.UpperLeft);
-            UIKit.PlaceAt(hint.rectTransform, 74f, 540f, 650f, 28f);
+            menuHint = UIKit.AddText(menuPage, font, "", 22, Faded, TextAnchor.UpperLeft);
+            UIKit.PlaceAt(menuHint.rectTransform, 74f, 540f, 650f, 28f);
 
-            // Text page (Settings, Credits) with a single item: BACK.
+            // Settings (language and BACK) and Credits (only BACK) share the same page.
             infoPage = Group(r, "Page_Info");
             infoTitle = UIKit.AddText(infoPage, font, "", 56, Phosphor, TextAnchor.UpperLeft);
             UIKit.PlaceAt(infoTitle.rectTransform, 70f, 40f, 660f, 64f);
@@ -315,7 +355,14 @@ namespace AIBox
             UIKit.PlaceAt(infoLine, 72f, 112f, 656f, 2f);
             infoBody = UIKit.AddText(infoPage, font, "", 26, Phosphor, TextAnchor.UpperLeft);
             UIKit.PlaceAt(infoBody.rectTransform, 74f, 134f, 660f, 340f);
-            infoItems.Add(CreateItem(infoPage, "VOLTAR", 72f, 500f, 220f));
+            languageItem = CreateItem(infoPage, 72f, 134f, 560f);
+            backItem = CreateItem(infoPage, 72f, 474f, 220f);
+            settingsItems.Add(languageItem);
+            settingsItems.Add(backItem);
+            creditsItems.Add(backItem);
+            infoHint = UIKit.AddText(infoPage, font, "", 22, Faded, TextAnchor.UpperLeft);
+            UIKit.PlaceAt(infoHint.rectTransform, 74f, 540f, 650f, 28f);
+            WriteTexts();
 
             // Very light scanlines (no VHS, no chromatic aberration) and the curtain used to fade out.
             var lines = new Texture2D(1, 3, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Repeat, name = "CRT_Scanlines" };
@@ -331,9 +378,9 @@ namespace AIBox
             root.SetActive(false);
         }
 
-        MenuNavigation.Item CreateItem(RectTransform parent, string label, float x, float y, float width)
+        MenuNavigation.Item CreateItem(RectTransform parent, float x, float y, float width)
         {
-            var b = UIKit.AddButton(parent, font, label, null, new Color(0f, 0f, 0f, 0f), Phosphor, 34);
+            var b = UIKit.AddButton(parent, font, "", null, new Color(0f, 0f, 0f, 0f), Phosphor, 34);
             var rt = (RectTransform)b.transform;
             UIKit.PlaceAt(rt, x, y, width, 42f);
             // The inverted strip already marks the selection: no default button highlight.
@@ -344,7 +391,7 @@ namespace AIBox
             var text = b.GetComponentInChildren<Text>();
             text.alignment = TextAnchor.MiddleLeft;
             UIKit.Anchor(text.rectTransform, Vector2.zero, Vector2.one, new Vector2(10, 0), new Vector2(-6, 0));
-            return new MenuNavigation.Item { label = label, button = b, background = b.GetComponent<Image>(), text = text };
+            return new MenuNavigation.Item { button = b, background = b.GetComponent<Image>(), text = text };
         }
 
         static RectTransform Group(RectTransform parent, string name)
