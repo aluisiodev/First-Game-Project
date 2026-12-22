@@ -1,4 +1,4 @@
-"""Lume playtest: serves the chat page, answers messages and stores them in Postgres."""
+"""Lume playtest: serves the chat page, answers messages and stores them, without personal data, in Postgres."""
 import collections
 import json
 import os
@@ -12,6 +12,7 @@ import psycopg
 
 from lume_conversation import Brain, Conversation
 from lume_nlp import Encoder
+from lume_privacy import mask
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATIC = HERE + '/static'
@@ -104,7 +105,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             saved = database(
                 'insert into messages (session, language, text, intent, score, guess, line_id, reply, share) values (%s,%s,%s,%s,%s,%s,%s,%s,%s) returning id',
-                (data['session'], language, text, line['intent'], reading.get('score'), reading.get('guess'), line['id'], reply, share)).fetchone()[0]
+                (data['session'], language, mask(text), line['intent'], reading.get('score'), reading.get('guess'), line['id'], reply, share)).fetchone()[0]
         except psycopg.Error as e:
             print('could not save:', type(e).__name__, file=sys.stderr, flush=True)
         self.send_json(200, {'id': saved, 'text': reply, 'expression': line['expression']})

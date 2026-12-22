@@ -5,6 +5,7 @@ import unicodedata
 import numpy as np
 
 from lume_nlp import clean
+from lume_privacy import mask
 
 SHORT_ANSWERS = {word: answer for answer, words in {
     'Yes': 'yes|y|yeah|yep|yup|sure|of course|i do|okay|ok|please do|yes please|sim|s|ss|claro|quero|aham|uhum|pode|pode ser|com certeza|sim quero|lembro',
@@ -66,6 +67,10 @@ class Conversation:
         if not text or not clean(message):
             return self.say(self.line('Unsure2'), portuguese, None)
 
+        if mask(message) != message:
+            self.unsure = 0
+            return self.say(self.line('Private2' if self.last and self.last['id'] == 'Private1' else 'Private1'), portuguese, None)
+
         meaning = self.brain.encoder([message])[0]
         r = self.brain.classify(meaning)
         intent = r['guess'] if r['score'] >= self.brain.min_score else 'Unknown'
@@ -83,7 +88,7 @@ class Conversation:
         if intent == 'Greeting' and self.told_about_care:
             self.told_about_care = False
             return self.say(self.line('Remember1'), portuguese, r)
-        if intent == 'Care':
+        if intent in ('Hunger', 'Sleep', 'Medicine'):
             self.told_about_care = True
         options = [l for l in self.brain.lines if l['intent'] == intent and not l.get('parent')]
         if all(l['id'] in self.said for l in options):

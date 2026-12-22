@@ -1,9 +1,27 @@
 # Lume playtest
-A small web page where friends talk to Lume, the AI of the game. Every message is stored with the topic the model picked, the reply, the player's rating, and whether they agreed to publication (`share`). Only publish messages with `share` true, after checking them for personal details.
 
-- `server.py`: page, chat API and storage. `lume_conversation.py`: Python port of the game's C# conversation code.
-- `model/`: trimmed 8-bit version of paraphrase-multilingual-MiniLM-L12-v2 (sentence-transformers, Apache 2.0) plus the layer trained for Lume.
-- Run locally: `pip install -r requirements.txt`, then `DATABASE_URL=postgresql://... python server.py`.
-- `render.yaml` creates the free Render service and database. The free database expires 30 days after it is created, so export the messages first.
+A small web page where people chat with Lume, the AI of a game in development. Lume understands English and Portuguese with a small language model that runs offline, and answers with hand-written lines. No large language model is involved.
 
-Trained with data from OpenAssistant oasst2 and Aya Dataset (Apache 2.0), Tatoeba (tatoeba.org, CC BY 2.0 FR) and WildChat-1M (Allen Institute for AI, ODC-BY).
+## How it works
+
+1. `lume_privacy.py` looks for e-mails and long numbers. They are erased before anything is saved.
+2. `lume_nlp.py` turns the message into a vector, and a small layer trained for Lume picks one of its topics.
+3. `lume_conversation.py` chooses a line, remembers what was said and asks when it is not sure.
+4. `server.py` serves the page and stores the message, topic, reply, rating and consent in Postgres.
+
+## Run it
+
+```
+pip install -r requirements.txt
+DATABASE_URL=postgresql://... python server.py
+```
+
+`render.yaml` creates a free service and database on Render. The free database expires 30 days after it is created.
+
+## Privacy
+
+There are no accounts, and the app does not store names or network addresses. Messages are not in this repository. Only messages from people who agreed (`share`) may ever be published, after a manual check for personal details.
+
+## License
+
+The code is under the [MIT License](LICENSE). **Lume's lines, face and character are not**: see [LICENSE-LUME.md](LICENSE-LUME.md). Third-party work is listed in [THIRD_PARTY.md](THIRD_PARTY.md).
