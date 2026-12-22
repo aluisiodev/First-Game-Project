@@ -20,4 +20,10 @@ databases:
   - name: lume-playtest-db
     plan: free
     region: virginia
-    ipAllowList: []
+    ipAllowList: # Render's own MCP server, used to read the messages
+      - source: 216.24.60.108/32
+        description: Render MCP
+      - source: 216.24.60.109/32
+        description: Render MCP
+      - source: 216.24.60.110/32
+        description: Render MCP
