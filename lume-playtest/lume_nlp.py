@@ -1,8 +1,21 @@
 """Reference implementation of what the C# code does."""
 import re, unicodedata, numpy as np, onnxruntime as ort
+SHORTHAND = dict(p.split('=') for p in (
+    "vc=você|vcs=vocês|q=que|oq=o que|pq=por que|n=não|ñ=não|hj=hoje|blz=beleza|"
+    "vlw=valeu|vlww=valeu|obg=obrigado|obgd=obrigado|brigado=obrigado|brigadao=obrigado|brigadão=obrigado|tmj=valeu|cmg=comigo|"
+    "ctg=contigo|ngm=ninguém|msm=mesmo|vdd=verdade|dms=demais|mt=muito|mto=muito|tb=também|tbm=também|"
+    "qm=quem|qnd=quando|qro=quero|aq=aqui|vo=vou|iae=e aí|eae=e aí|iai=e aí|eai=e aí|"
+    "cê=você|fds=fim de semana|pfv=por favor|pf=por favor|sdds=saudades|vsf=vai se ferrar|x1=jogar uma partida|u=you|r=are|"
+    "ur=you're|youre=you're|im=i'm|dont=don't|cant=can't|whats=what's|thats=that's|idk=i don't know|rn=right now|"
+    "pls=please|plz=please|ty=thank you|thx=thank you|tysm=thank you so much|tyvm=thank you very much|sup=what's up|wassup=what's up|wtf=what the hell|"
+    "gimme=give me|1v1=play a match|gg=good game").split('|'))
+LAUGH = re.compile(r"(k{3,}|(rs){2,}|rs|(ks){2,}k?|a?(ha){2,}h?|(he){2,}|lo+l|(lol)+|lma+o+|rofl)")
 def clean(s):
+    """Lowercase, known characters only, chat shorthand written out and laughter removed."""
     s = unicodedata.normalize('NFC', s).lower().replace('’', "'")
-    return ' '.join(re.sub(r"[^a-z0-9áàâãéêíóôõúüç.,!?;:'\"()\-/+*=%&#@_$]", ' ', s).split())
+    s = re.sub(r"[^a-z0-9áàâãéêíóôõúüç.,!?;:'\"()\-/+*=%&#@_$]", ' ', s)
+    s = re.sub(r"[a-z0-9áàâãéêíóôõúüç]+", lambda m: '' if LAUGH.fullmatch(m[0]) else SHORTHAND.get(m[0], m[0]), s)
+    return ' '.join(s.split())
 def no_accents(s): return ''.join(c for c in unicodedata.normalize('NFD', s) if unicodedata.category(c) != 'Mn')
 class Tok:
     def __init__(s, path):

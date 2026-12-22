@@ -4,6 +4,8 @@ import unicodedata
 
 import numpy as np
 
+from lume_nlp import clean
+
 SHORT_ANSWERS = {word: answer for answer, words in {
     'Yes': 'yes|y|yeah|yep|yup|sure|of course|i do|okay|ok|please do|yes please|sim|s|ss|claro|quero|aham|uhum|pode|pode ser|com certeza|sim quero|lembro',
     'No': 'no|n|nope|nah|never|i dont|no way|no thanks|nao|nn|nem|nunca|nao quero|de jeito nenhum',
@@ -61,7 +63,7 @@ class Conversation:
             self.unsure, answer = 0, SHORT_ANSWERS[text]
             line = next((l for l in self.brain.lines if self.last and l.get('parent') == self.last['id'] and l.get('answer') == answer), None)
             return self.say(line or next(l for l in self.brain.lines if l['intent'] == 'Loose' and l.get('answer') == answer), portuguese, None)
-        if not text:
+        if not text or not clean(message):
             return self.say(self.line('Unsure2'), portuguese, None)
 
         meaning = self.brain.encoder([message])[0]
